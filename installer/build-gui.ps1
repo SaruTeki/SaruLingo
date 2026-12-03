@@ -1,9 +1,10 @@
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
+. (Join-Path $root '..\scripts\hash-file.ps1')
 & (Join-Path $root 'build-icon.ps1')
 $release=Join-Path $root '..\build'
 $cmd=(Resolve-Path -LiteralPath (Join-Path $release 'Installer-SaruLingo.cmd')).Path
-$hash=(Get-FileHash -LiteralPath $cmd -Algorithm SHA256).Hash.ToLowerInvariant()
+$hash=Get-SaruHash $cmd
 $code=[IO.File]::ReadAllText((Join-Path $root 'Installer.cs')).Replace('__CMD_SHA256__',$hash)
 $generated=Join-Path $release 'Installer.generated.cs'
 [IO.File]::WriteAllText($generated,$code,[Text.UTF8Encoding]::new($true))
