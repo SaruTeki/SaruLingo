@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react",
+    "baseUrl": ".",
+    "paths": {
+      "@utils/text": [
+        "tests/upstream/text.ts"
+      ],
+      "@utils/onlyOnce": [
+        "tests/upstream/onlyOnce.ts"
+      ]
+    },
+    "jsxFactory": "globalThis.__jsx"
+  }
+}

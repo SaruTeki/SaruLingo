@@ -1,0 +1,165 @@
+SaruLingo 1.0.0
+
+GETTING STARTED
+Extract the ZIP, then run Installer-SaruLingo.exe normally.
+Do not run it as administrator. Use the installer from this ZIP rather than an
+older extracted copy.
+
+Choose Equicord or Vencord, an action, and your installed Discord client:
+Discord Stable, Discord Canary, or Discord PTB.
+
+INSTALL
+Uses compatible local source code when available; otherwise downloads the
+selected mod's official sources. Node.js and Git are required and offered if
+missing. SaruLingo is compiled together with the other plugins in those sources.
+A standard binary installation must become a custom build to add this plugin.
+An existing loader belonging to another mod is not automatically overwritten.
+
+ADD OR UPDATE SARULINGO
+Requires a custom installation already loading the detected source folder.
+Adds or replaces SaruLingo and recompiles while preserving other plugins and
+settings. No reinjection is performed when the loader already uses those sources.
+When compatible local sources are missing, the installer can offer official source recovery. It stops if detected custom plugins are missing their own sources.
+
+REPAIR DISCORD STARTUP
+Close Discord completely. The installer backs up preferences and repairs only
+the startup chain, using a valid local original Discord archive or a verified
+backup matching that same Discord version and path.
+Without a valid original, repair stops without resetting settings. If the custom
+build is unavailable, Discord is restored without the mod; use Install afterward.
+This mode does not guarantee fixes for network, graphics, or account problems.
+
+BACKUPS
+Before compilation, the installer backs up Discord's local preferences, including
+microphone, keybinds and appearance data, plus mod settings, themes, plugin sources
+and the previous build. Clients sharing that build must also be closed.
+The original Discord archive is checked before and after loader changes.
+
+Logs and backups: %LOCALAPPDATA%\SaruTranslate\installations\
+Backups may contain personal data. Do not share them.
+Keep the source folder after installation: Discord loads its compiled files.
+
+PLUGIN FEATURES
+Automatic incoming translations, manual or automatic translation before sending,
+up to four language buttons, protected words and passages, a custom glossary,
+per-server profiles and per-channel rules. Search and add text channels directly.
+Interface languages: French, English, German, Spanish and Brazilian Portuguese.
+Temporary cache: up to 500 translations and about 2 MiB of estimated content.
+Providers: Google Translate, DeepL and Kagi. Quality depends on the provider.
+Text is sent to the selected provider after protected content is masked.
+The 1.0.0 version number does not reset existing settings.
+
+VALIDATION
+Development builds and TypeScript checks passed on isolated Equicord and Vencord
+sources. Plugin tests use simulated provider responses. Installer menus, loaders,
+backups and repair are tested in isolated folders. No live Discord, Canary or PTB
+installation was performed while preparing this release.
+
+CREDITS AND LICENSE
+Customized by SaruTeki_. Based on Translate from Vencord and Equicord.
+GPL-3.0-or-later. License and original attribution are included in the sources.
+
+Choose French, English, German, Spanish or Brazilian Portuguese when starting the installer. Menus, prompts and installer messages follow this choice. External tools (Git, npm, pnpm or Windows) may use their own language.
+
+The selected installer language is applied to the SaruLingo interface when installing or updating. Other plugin preferences are kept. The plugin has clickable flag buttons with native language names.
+
+Visible message translations refresh when the message text is edited, including manually translated messages. Late results for older text are ignored. Metadata-only changes do not trigger another translation.
+
+
+Before installing or updating, invalid startup files are repaired only when a verified original archive for the same Discord installation is available. Otherwise installation stops before changing plugin sources or compiled files.
+
+
+SaruLingo includes 20 visual themes selected with circular swatches. Themes change colors, backgrounds, corner shapes and effects. The choice is saved automatically, shared across profiles and included in settings backups. Theme names and controls are available in all five interface languages.
+
+
+Quick language buttons can keep their neutral appearance (default), follow the plugin theme or use any of the 20 themes independently. This choice is saved and included in settings backups.
+
+
+CUSTOM BACKGROUNDS
+Optional local images, GIFs and videos inside the SaruLingo panel only. Settings are collapsed by default; click the optional custom background heading to expand them. Your choice is remembered.
+Images: PNG, JPEG, WebP, GIF, up to 25 MB. Videos: MP4 or WebM, up to 250 MB, subject to Chromium codec support. A 1920 x 1080 MP4 of about 72 MB was tested in the isolated browser preview.
+Media files are stored locally in IndexedDB and are not uploaded by this feature. Files are excluded from JSON backups; background preferences are included. Removing a background deletes its locally stored copy, without modifying your original file.
+Videos loop without sound and pause when the panel closes or Discord is hidden. Brightness, blur, card opacity, fitting, nine anchor positions, horizontal/vertical position, zoom, mirroring and video speed can be adjusted. A button resets framing.
+Custom backgrounds are now included in the main release.
+
+Background enhancements: drag the marker in the framing preview (or use arrow keys), save up to eight favorite backgrounds with their framing preferences (500 MB combined), choose video loop start/end times, switch to a still image with Economy mode, and preview the full panel without settings. Exit preview with its button or Escape. Favorites and media are local, not included in JSON backups. New backgrounds include a small static poster for Economy mode. The palette contains 20 themes in one ordered grid, with no category headings.
+
+COMPACT SETTINGS
+The main panel uses a compact header and always-accessible tabs. Themes, backgrounds, favorites and video controls are in Appearance. Translation mode is shown only in Translation. Content scrolls inside a bounded panel so expanding advanced settings does not stretch the entire window. Interface language remains available in the header flags.
+
+
+UI fixes: cancelling the native background picker releases the importing state and keeps the current background. The panel uses one themed content scrollbar with a fixed header and tabs. Card borders are neutral and section spacing is consistent.
+
+
+Fixed a settings crash on Discord Canary caused by the modal scroller API returning a controller instead of a DOM element. Both forms are now handled. Navigation labels remain whole and buttons wrap to another row on smaller windows.
+
+
+PEOPLE AND CHANNEL RULES
+Channels includes a searchable friend selector and compact person cards. Configure an incoming language or ignore a person's automatic translations across servers and DMs. Their outgoing language and ignore rule apply only to individual DMs. Group DMs retain their channel settings. Manual translation remains available and an explicit language button takes priority. Channel exclusions are still respected.
+Right-click a channel or message to ignore or resume automatic translation. Right-click a person or message to open their SaruLingo settings. Rules are global, saved automatically and included in JSON backups.
+Use the single Configure selector above the tabs to choose a server or the common base and private messages. It controls both the settings being edited and the channels shown. Saved legacy rules remain visible when Discord has not loaded their channel. These controls support all five interface languages.
+
+UNIFIED INTERFACE
+One Configure selector controls the profile and channel list. Channels appear as compact cards with a search field and an inherited/custom/ignored status. Click the gear to expand the channel settings; opening a card does not create a rule or contact a translation provider. Language detection runs only when explicitly adding a rule. Existing rules and backups are preserved. The interface follows the selected theme and supports all five interface languages.
+
+FORUMS AND SIDE PANELS
+Translation controls are available in normal chats and sidebar threads, including forum publications. Manual draft translation and undo target the composer used to click the button. Forum and media channels appear in Channels, with currently loaded publications indented underneath. Publications inherit their parent channel translation rules; a publication can override those settings. Explicit manual language buttons remain available in ignored forums. Archived or unloaded publications are not fetched automatically; open a publication in Discord to load it. Existing settings and backups keep their format.
+Forum groups can be expanded with the arrow next to the forum icon. Publications are collapsed by default and matching publications are revealed while searching. Forum rules are inherited dynamically: changing the forum updates every publication without an explicit override. A customized publication keeps its own value; choose the default option naming its parent forum to inherit again. Removing a publication rule restores all inherited values.
+
+SHARED PROTECTED WORDS AND PROFILE SELECTION
+Protected words are now shared across all servers, forum publications and DMs. On startup, legacy lists from the common base and server profiles are combined with the global list before their old profile fields are removed. Other profile settings are retained. The selected editing profile is kept when reopening settings instead of switching automatically to the current channel's profile. Server language and mode overrides still apply to their respective servers.
+
+COMPACT THREAD GROUPS
+Threads now use compact discussion rows under their parent forum or text channel. Every channel with loaded threads has an arrow and a count to expand or hide its discussions. Groups start collapsed. Search reveals matching threads. A loaded thread also brings its parent channel into this list if it was missing from the channel catalog. Individual settings remain accessible using each row's settings button; collapsing a group does not change its translation rules.
+
+OPTIONAL COMPACT MODE
+Appearance includes an optional Compact mode switch, disabled by default. It reduces header, card and row spacing. The preference is shared across profiles, saved normally and included in JSON backups. Turning it off restores the regular layout. Forum groups are still collapsed when settings reopen; their open state is not saved.
+
+RULE ORIGINS AND BULK CHANNEL EDITING
+Channel rows display whether their rules are custom, inherited from a parent channel/forum, or inherited from the server. Expanded settings show the source separately for each setting. Channels includes Edit multiple channels: select visible channels or individual threads, choose incoming/outgoing languages and/or ignore status, then Apply. Keep unchanged preserves unrelated fields. Use inherited setting removes that override. A settings snapshot is kept in the existing previous-backup slot before bulk changes.
+
+OPTIONAL PRE-SEND REVIEW
+Translation includes Preview before sending, disabled by default. When enabled, manual quick-language buttons open an original/translation comparison before replacing the draft. The translation can be edited, accepted or cancelled. Automatic outgoing translation requests the same review before sending. Cancelling stops the send or leaves the draft untouched. If the draft or channel changes during manual review, the pending result is discarded.
+
+INSTALLER SOURCE RECOVERY
+If Add or update SaruLingo cannot find compatible local source files, the installer offers to fetch official Equicord or Vencord sources into a new managed folder. Existing settings and themes are preserved by the existing backup and activation process. Recovery stops when detected custom plugins have missing sources; those plugins cannot be reconstructed from a public repository. Cancelling or failed source validation leaves Discord unchanged. Recovery prompts are available in all five installer languages.
+
+DENSER OPTIONAL COMPACT LAYOUT
+Compact mode now uses a short combined identity/language bar, an inline profile selector, smaller navigation and channel rows, and source/target selectors side by side inside each language card. Switch descriptions remain readable and controls remain accessible. Layout adapts to narrow windows. In the isolated desktop preview, the header measured 60 px instead of 174 px and language cards measured 114 px instead of 246 px. Compact mode remains optional and off by default; disabling it restores the original layout.
+
+REFINED NARROW COMPACT PANEL
+Compact mode now opens an optional narrow 560 px panel with a single-column layout, two-row tab navigation, side-by-side source/target controls and a smaller theme palette. Normal mode retains its original width. Both modes adapt to smaller windows and keep all five interface languages.
+
+CLEANER INSTALLER
+The CMD installer now uses consistent numbered menus, short explanations and a setup summary before any Discord changes. Invalid menu entries and unavailable client selections can be corrected without restarting. Installation progress is grouped into six named stages. Detailed tool output is saved separately in commandes.log; failures display the last useful lines and preserve the actual exit code. Set SARULINGO_VERBOSE=1 to display full tool output. Existing backups, source checks, recovery and repair behavior remain in place.
+
+ILLUSTRATED OFFLINE GUIDE
+Open Guide-SaruLingo.html in a browser. Switch between French, English, German, Spanish and Brazilian Portuguese directly in the page. The self-contained guide includes localized screenshots, search, image zoom and printing. No network access is required to read it.
+
+CLEAN INSTALLER
+The installer now presents explained menus, a review before changing Discord, six installation stages and concise progress messages. Invalid selections are retried. Command output is stored in commandes.log and useful details are shown on failure. Existing backup, update and repair behavior is retained.
+
+NATIVE GRAPHICAL INSTALLER
+Installer-SaruLingo.exe is the main installer. It opens a native Windows graphical window with the SaruLingo gradient, language flags, client detection, mod and action cards, and a review screen before execution. The existing installation, source recovery, backup and startup repair engine runs as a hidden background process. Additional questions are answered inside the window; there is no need to use a terminal. The interface stays responsive while the engine runs. You can minimize it, but closing is blocked during an active operation to avoid interrupting file changes.
+The installer reports completion only after the backend exit code is known. A stopped operation shows its logs instead of a success screen. The Logs button opens the detected installation log folder, or the GUI session folder if startup failed before a log folder was created. The graphical interface does not edit Discord settings itself. The embedded engine is checked for integrity before execution.
+All five interface languages are supported. The console fallback is available in tools/Installer-SaruLingo.cmd for troubleshooting. The EXE contains its engine and plugin package and does not require the CMD beside it. Windows PowerShell and .NET Framework 4.8/WPF are required.
+
+IMAGE RECOGNITION REMOVED
+Image recognition and image translation are no longer included. There is no image context menu, Windows OCR process or language model download. Text translation and custom appearance backgrounds remain available.
+
+COMPARISON AND VOCABULARY TOOLS
+The optional pre-send review keeps original and editable translation side by side. Correct a glossary term opens a small inline editor. Save and translate again stores the source/replacement for the shared glossary and target language, then refreshes the comparison. Sending still requires confirmation. Cancelling leaves the draft unchanged; an explicitly saved glossary rule remains saved.
+Select a single-line term in a message and right-click Add selection to protected words to protect it globally. Duplicates are avoided and the existing 12,000-character limit is enforced.
+Share your vocabulary under Protected words exports only global protected words and the shared glossary to SaruLingo-vocabulary.json. It contains no credentials, settings or message history. Import shows counts and conflicting rules before merging. Existing destination rules win conflicts; unrelated settings and other server glossaries are preserved. Imports are limited to 1,900,000 bytes, 12,000 protected-word characters and 1,000 glossary rules.
+
+VISIBLE MESSAGE TRANSLATION QUEUE
+Automatic incoming translations wait for message visibility and prioritize messages near the center of the window. A shared visibility observer avoids one observer per message. At most two incoming translations run concurrently. Offscreen queued requests and requests for unmounted messages are removed. A provider request already sent can finish and populate the temporary cache, but it does not update an unmounted message. Existing bounded cache, retries, message edit detection and explicit manual translation remain available.
+
+CURRENT OFFLINE GUIDE
+The illustrated guide now supports French, English, German, Spanish and Brazilian Portuguese, includes the graphical installer and new vocabulary tools, and is rebuilt during packaging. Screenshots are from an isolated demonstration interface. Image recognition remains removed.
+
+SHARED GLOSSARY AND SERVER EXCEPTIONS
+SaruLingo now stores one shared glossary for every server and direct messages. New rules default to Everywhere. Selected servers allows multiple server choices and an optional Direct messages scope. For the same term and target language, a scoped rule overrides the shared rule. Edit changes an existing rule without duplicating it; changing overlapping server scopes preserves rules for the other servers. Protected words remain higher priority.
+Legacy per-server glossaries are migrated on startup and after restoring older backups, retaining their server scopes. Identical rules from multiple servers are grouped. A backup is saved before migration. Limits are 1,000 rules and 600,000 stored characters. If legacy data exceeds the shared limit, it is retained without deletion and remains active; the panel displays a warning.
+Vocabulary sharing now includes the shared glossary and its server scopes. Unknown server IDs are displayed and can be reassigned in the scope editor. Imported conflicts keep existing local rules, including partially overlapping server selections. No credentials or unrelated settings are exported. The pre-send glossary editor also offers Everywhere or Selected servers. All controls and the illustrated HTML guide support FR, EN, DE, ES and PT-BR.
+The vocabulary file now uses format version 2 so older plugin versions reject it instead of treating scoped rules as unrestricted rules. This version can still import version 1 vocabulary files. Friends should update SaruLingo before importing a new shared vocabulary file.

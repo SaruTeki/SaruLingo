@@ -1,0 +1,236 @@
+{
+  "title": "Tudo explicado de forma simples.",
+  "tag": "GUIA SARULINGO",
+  "lead": "Da instalação às regras de fóruns: configure a tradução com um guia ilustrado.",
+  "start": "Começar",
+  "search": "Pesquisar: canal, palavras, backup…",
+  "toc": "Capítulos",
+  "steps": "Passo a passo",
+  "remember": "Lembrete",
+  "view": "Ampliar captura",
+  "close": "Fechar",
+  "empty": "Nenhum capítulo encontrado. Tente outra palavra.",
+  "print": "Imprimir / PDF",
+  "offline": "Guia offline · Sem downloads para consultar",
+  "credit": "SaruLingo 1.0.0 · Criado por SaruTeki_ · Discord 282203638540009482",
+  "demo": "Capturas de uma interface de demonstração com nomes fictícios. O tema e as dimensões podem variar no Discord.",
+  "flow": [
+    "Idioma",
+    "Equicord ou Vencord",
+    "Ação",
+    "Cliente Discord",
+    "Resumo"
+  ],
+  "captions": {
+    "translation": "Idiomas separados para mensagens recebidas e enviadas.",
+    "buttons": "De zero a quatro botões de idioma.",
+    "channels": "Fóruns e tópicos agrupados sob o canal principal.",
+    "rule": "Regras próprias da publicação e sua origem.",
+    "bulk": "Editar vários canais de uma vez.",
+    "words": "Palavras protegidas globais para servidores e mensagens diretas.",
+    "preview": "Testar sem enviar uma mensagem.",
+    "profiles": "Perfis de servidor e backups.",
+    "appearance": "Temas e fundo personalizado opcional.",
+    "compact": "Painel estreito no modo compacto.",
+    "review": "Comparar, corrigir o glossário e confirmar.",
+    "languages": "Origem e destino em cada direção.",
+    "backup": "Exportar, importar e restaurar backup.",
+    "sharing": "Compartilhar e mesclar somente o vocabulário.",
+    "installer": "Instalador gráfico com cinco idiomas e confirmação.",
+    "glossary": "Uma lista para servidores e mensagens diretas."
+  },
+  "sections": [
+    {
+      "id": "install",
+      "title": "Instalar ou atualizar",
+      "intro": "Use o ZIP com o instalador gráfico.",
+      "steps": [
+        "Extraia o ZIP e execute Installer-SaruLingo.exe. A alternativa de console fica em tools/Installer-SaruLingo.cmd.",
+        "Escolha o idioma, Equicord ou Vencord e o cliente instalado: Discord, Canary ou PTB.",
+        "Escolha instalar, atualizar somente SaruLingo ou reparar a inicialização. Confira o resumo antes de continuar.",
+        "As configurações são salvas antes das alterações. Se faltarem fontes de plugins personalizados, a recuperação para para preservá-los. Consulte os logs em caso de falha."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "installer"
+    },
+    {
+      "id": "first",
+      "title": "Primeiros passos",
+      "intro": "Escolha o perfil que deseja configurar.",
+      "steps": [
+        "Escolha o idioma da interface pelas bandeiras. Isso não altera o idioma das mensagens.",
+        "Em Tradução, escolha o serviço e defina origem e destino das mensagens recebidas e enviadas separadamente.",
+        "Teste uma frase na aba Prévia antes de ativar o modo automático."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "translation",
+      "extra": "languages"
+    },
+    {
+      "id": "received",
+      "title": "Traduzir mensagens recebidas",
+      "intro": "A tradução aparece abaixo da mensagem original.",
+      "steps": [
+        "Ative a tradução automática de mensagens recebidas e escolha o destino. Seus próprios textos e as regras de exclusão são respeitados.",
+        "A fila espera mensagens visíveis e prioriza as próximas ao centro da janela. Até duas traduções são executadas em paralelo.",
+        "Sair do canal remove pedidos pendentes. Uma solicitação já enviada pode terminar, mas não atualiza mensagens desmontadas.",
+        "Em caso de falha, use Tentar novamente. A opção de ignorar bots continua disponível."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar."
+    },
+    {
+      "id": "draft",
+      "title": "Traduzir sem enviar",
+      "intro": "Os botões de idioma alteram o rascunho.",
+      "steps": [
+        "Escolha de zero a quatro botões na aba Botões e defina seus idiomas.",
+        "Clique em um botão para traduzir o rascunho. Isso não envia a mensagem.",
+        "Use Desfazer para recuperar o original enquanto o rascunho não foi alterado. Mudanças feitas durante a tradução são preservadas."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "buttons"
+    },
+    {
+      "id": "automatic",
+      "title": "Modo automático e revisão",
+      "intro": "Revise antes de confirmar se preferir.",
+      "steps": [
+        "Ative o modo automático para traduzir antes de enviar. A prévia antes do envio é opcional.",
+        "Compare o original e a tradução, edite o resultado e confirme ou cancele.",
+        "A regra é salva no perfil do servidor do rascunho, mesmo se você estava editando outro perfil. Cancelar não envia a mensagem.",
+        "Na prévia antes de enviar, Corrigir um termo do glossário abre o editor. A regra é compartilhada por padrão; Servidores escolhidos permite uma exceção. Salvar e traduzir novamente não envia a mensagem."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "review"
+    },
+    {
+      "id": "profiles",
+      "title": "Perfis de servidor",
+      "intro": "Uma configuração para cada comunidade.",
+      "steps": [
+        "Use Configurar para escolher a base comum ou um servidor.",
+        "Idiomas, modo e botões seguem o perfil. Palavras protegidas e glossário são compartilhados.",
+        "Regras de canal e pessoa podem substituir os idiomas do perfil. Editar um perfil não altera o servidor aberto no Discord."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "profiles"
+    },
+    {
+      "id": "channels",
+      "title": "Canais, fóruns e tópicos",
+      "intro": "Organize as regras pela hierarquia.",
+      "steps": [
+        "Pesquise canais do servidor selecionado. Use a seta para abrir ou recolher fóruns e tópicos.",
+        "A regra do fórum é herdada por suas publicações. Uma regra própria substitui apenas aquela publicação.",
+        "Ignorar canal desativa as traduções automáticas; os botões manuais continuam disponíveis.",
+        "Ao adicionar um canal, a sugestão de idioma pode usar seu nome e até três mensagens já carregadas. Você pode corrigir o idioma."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "channels",
+      "extra": "rule"
+    },
+    {
+      "id": "bulk",
+      "title": "Editar vários canais",
+      "intro": "Aplique somente os campos desejados.",
+      "steps": [
+        "Entre no modo de seleção e marque os canais.",
+        "Escolha idiomas ou exclusão. Manter não modifica campos existentes.",
+        "Confira a seleção antes de aplicar. O plugin salva as regras anteriores para permitir restauração."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "bulk"
+    },
+    {
+      "id": "people",
+      "title": "Pessoas e mensagens diretas",
+      "intro": "Evite criar regras para cada conversa.",
+      "steps": [
+        "Use as regras por pessoa para ignorar alguém ou escolher os idiomas de entrada e saída.",
+        "O menu de contexto permite abrir as regras da pessoa ou ignorar o canal.",
+        "Escolha a base comum para organizar mensagens diretas. Grupos mantêm suas regras de conversa."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar."
+    },
+    {
+      "id": "words",
+      "title": "Palavras protegidas e glossário",
+      "intro": "Mantenha os termos que você usa.",
+      "steps": [
+        "Palavras protegidas não são traduzidas e valem em todos os servidores e mensagens diretas. Cada entrada ocupa uma linha.",
+        "Selecione uma palavra ou expressão em uma linha e use o menu de contexto para adicioná-la à proteção global. Duplicatas são evitadas.",
+        "O glossário é compartilhado. Escolha Em todo lugar ou vários servidores por regra. Passagens protegidas continuam seguindo o perfil.",
+        "O arquivo compartilha palavras protegidas e o glossário comum com as restrições de servidor. Não inclui configurações, chaves nem mensagens.",
+        "Importe o JSON, confira quantidades e conflitos e clique em Mesclar. Regras existentes têm prioridade e outras configurações não mudam."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "words",
+      "extra": "sharing"
+    },
+    {
+      "id": "glossary",
+      "title": "Um glossário compartilhado com exceções",
+      "intro": "Uma lista para servidores e mensagens diretas.",
+      "steps": [
+        "Informe o texto original, a tradução e o idioma de destino. Em todo lugar é o padrão.",
+        "Para uma exceção, escolha Servidores escolhidos e selecione vários servidores. Mensagens diretas também podem ser selecionadas.",
+        "Uma regra específica tem prioridade para o mesmo termo e idioma. Exemplo: salon → channel em todo lugar, salon → lobby no Gaming.",
+        "Editar altera o texto e os servidores de uma regra. As outras regras são preservadas.",
+        "Os glossários antigos são reunidos automaticamente. Regras de perfis antigos continuam limitadas ao servidor original. Um backup é salvo antes.",
+        "O arquivo de vocabulário preserva as restrições de servidor. Na importação, regras existentes têm prioridade. Servidores desconhecidos aparecem por ID; ajuste a seleção se necessário."
+      ],
+      "note": "Palavras protegidas têm prioridade. Até 1.000 regras e 600.000 caracteres. Glossários antigos que ultrapassem o limite são preservados e continuam ativos; um aviso é exibido.",
+      "image": "glossary"
+    },
+    {
+      "id": "test",
+      "title": "Prévia e memória de tradução",
+      "intro": "Teste sem publicar.",
+      "steps": [
+        "Digite uma frase na aba Prévia para conferir termos e resultado.",
+        "A memória temporária reutiliza traduções com os mesmos idiomas e regras. Alterar o glossário invalida os resultados antigos.",
+        "A memória é limitada a 500 entradas e 2 MiB. Ela não é um histórico de mensagens."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "preview"
+    },
+    {
+      "id": "appearance",
+      "title": "Temas, compacto e fundos",
+      "intro": "Personalize apenas SaruLingo.",
+      "steps": [
+        "Escolha um tema pelos círculos. O modo compacto é opcional e abre um painel estreito.",
+        "Os botões de idioma podem ficar neutros ou usar um tema separado.",
+        "Abra o fundo personalizado opcional para importar uma imagem, GIF ou vídeo local, ajustar posição, brilho, tamanho e reprodução.",
+        "Arquivos de mídia ficam neste computador e não são incluídos nos backups JSON."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "appearance",
+      "extra": "compact"
+    },
+    {
+      "id": "backup",
+      "title": "Backup e restauração",
+      "intro": "Guarde suas preferências.",
+      "steps": [
+        "Exporte um backup dos ajustes em Perfis e guarde em local seguro.",
+        "Confira o arquivo antes de importar ou restaurar. Não confunda backup completo com o JSON de vocabulário.",
+        "Para amigos, prefira exportar apenas o vocabulário para preservar todos os outros ajustes."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",
+      "image": "backup"
+    },
+    {
+      "id": "fix",
+      "title": "Resolver problemas",
+      "intro": "Verifique antes de reinstalar.",
+      "steps": [
+        "Confira o serviço, os idiomas disponíveis e as regras de canal e pessoa.",
+        "Se uma tradução falhar, tente novamente. Google não exige chave neste plugin; outros serviços podem exigir credenciais.",
+        "Se Discord não iniciar, use Reparar no instalador e consulte os logs. Não apague suas configurações.",
+        "O plugin não inclui reconhecimento nem tradução de imagens. Fundos personalizados continuam disponíveis."
+      ],
+      "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar."
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "title": "Alles einfach erklärt.",
+  "tag": "DER SARULINGO-LEITFADEN",
+  "lead": "Von der ersten Installation bis zu Forumregeln: eine bebilderte Anleitung, mit der du Übersetzungen und Einstellungen sicher verwenden kannst.",
+  "start": "Loslegen",
+  "search": "Suchen: Kanäle, Wörter, Sicherung…",
+  "toc": "Kapitel",
+  "steps": "Schritt für Schritt",
+  "remember": "Gut zu wissen",
+  "view": "Bild vergrößern",
+  "close": "Schließen",
+  "empty": "Keine passenden Kapitel. Versuche einen anderen Suchbegriff.",
+  "print": "Drucken / PDF",
+  "offline": "Offline-Anleitung · Zum Lesen ist kein Download nötig",
+  "credit": "SaruLingo 1.0.0 · Erstellt von SaruTeki_ · Discord 282203638540009482",
+  "demo": "Die Bilder zeigen die Demo-Oberfläche des Plugins mit erfundenen Namen. Theme und Abmessungen können in Discord abweichen.",
+  "flow": [
+    "Sprache",
+    "Equicord oder Vencord",
+    "Aktion",
+    "Discord-Client",
+    "Übersicht"
+  ],
+  "captions": {
+    "translation": "Empfangene und eigene Nachrichten getrennt einstellen.",
+    "buttons": "Null bis vier Sprachschaltflächen konfigurieren.",
+    "channels": "Foren und Diskussionen unter ihrem übergeordneten Kanal.",
+    "rule": "Eigene Einstellungen eines Beitrags und deren Herkunft.",
+    "bulk": "Mehrere Kanäle vor einer gemeinsamen Änderung auswählen.",
+    "words": "Eine gemeinsame Wortliste für alle Server und DMs.",
+    "preview": "Einen Satz testen, ohne eine Discord-Nachricht zu senden.",
+    "profiles": "Serverprofile und Sicherungen.",
+    "appearance": "Themes und optionale eigene Hintergründe.",
+    "compact": "Der Kompaktmodus verwendet ein schmales Fenster.",
+    "review": "Übersetzung vergleichen, bearbeiten und bestätigen.",
+    "languages": "Quell- und Zielsprachen für beide Richtungen.",
+    "backup": "Eine Sicherung exportieren, importieren oder wiederherstellen.",
+    "sharing": "Vokabular exportieren und zusammenführen, ohne andere Einstellungen zu ersetzen.",
+    "installer": "Grafischer Installer mit fünf Sprachen und Prüfung vor der Ausführung.",
+    "glossary": "Eine Liste für alle Server und Direktnachrichten."
+  },
+  "sections": [
+    {
+      "id": "install",
+      "title": "Installieren oder aktualisieren",
+      "intro": "Die ZIP enthält das Plugin und den Windows-Installer. Wähle die tatsächlich verwendete Modifikation: Equicord oder Vencord.",
+      "steps": [
+        "Starte Installer-SaruLingo.exe für die grafische Installation. Der Konsolenstarter liegt unter tools/Installer-SaruLingo.cmd.",
+        "Wähle die Sprache des Installers. Sie wird bei der Aktivierung auch für die Plugin-Oberfläche übernommen.",
+        "Wähle Equicord oder Vencord und die Aktion: Installieren für die erste Einrichtung; nur SaruLingo hinzufügen oder aktualisieren für ein bereits modifiziertes Discord; Reparieren bei Startproblemen.",
+        "Wähle den installierten Client: Discord, Discord Canary oder Discord PTB. Prüfe die Übersicht vor der Bestätigung.",
+        "Schließe Discord, wenn du dazu aufgefordert wirst. Der Installer sichert Einstellungen, bereitet Werkzeuge vor, sucht Quellen, erstellt die Version und aktiviert das Plugin. Starte Discord nach der Erfolgsmeldung neu."
+      ],
+      "note": "Bewahre den angegebenen Quellordner auf: Discord lädt diese Version. Fehlende Quellen können offiziell wiederhergestellt werden. Fehlen auch Quellen erkannter eigener Plugins, wird die Wiederherstellung gestoppt. Befehlsdetails stehen in commandes.log neben Protokoll und Sicherungen.",
+      "image": "installer"
+    },
+    {
+      "id": "first",
+      "title": "In drei Minuten starten",
+      "intro": "Ein einfaches Beispiel: empfangene Übersetzungen auf Französisch lesen und eigene Entwürfe ins Englische übersetzen. Danach kannst du andere unterstützte Sprachen wählen.",
+      "steps": [
+        "Öffne SaruLingo über das Symbol am Nachrichtenfeld oder über die Plugin-Einstellungen von Equicord/Vencord.",
+        "Wähle unter Konfigurieren die gemeinsame Basis und Direktnachrichten oder einen bestimmten Server.",
+        "Beginne unter Übersetzung mit Google Translate. Für empfangene Nachrichten: Von = automatische Erkennung, Nach = Französisch. Aktiviere die automatische Übersetzung empfangener Nachrichten.",
+        "Für eigene Nachrichten: Von = automatische Erkennung, Nach = Englisch. Beginne im manuellen Modus.",
+        "Behalte unter Schaltflächen mindestens eine Sprache. Schreibe einen Entwurf, klicke auf EN und lies das Ergebnis vor dem Senden."
+      ],
+      "note": "Die Flaggen ändern die Oberflächensprache, nicht die Zielsprache der Nachrichten. Änderungen werden automatisch gespeichert. Das angezeigte Profil wird bearbeitet; seine Auswahl wechselt nicht den geöffneten Chat.",
+      "image": "translation",
+      "extra": "languages"
+    },
+    {
+      "id": "received",
+      "title": "Empfangene Nachrichten übersetzen",
+      "intro": "Übersetzungen erscheinen unter geeigneten Nachrichten. Du kannst auch einzelne Nachrichten manuell übersetzen.",
+      "steps": [
+        "Wähle unter Übersetzung die Zielsprache empfangener Nachrichten und aktiviere deren automatische Übersetzung.",
+        "Öffne eine Unterhaltung mit einer fremdsprachigen Nachricht. Das Plugin verarbeitet angezeigte Nachrichten, nicht den gesamten Serververlauf.",
+        "Klicke für eine manuelle Übersetzung rechts auf eine Nachricht und wähle die SaruLingo-Übersetzung. Du kannst vorher einen Ausschnitt markieren.",
+        "Ausblenden entfernt die angezeigte Übersetzung. Bei einem Fehler kannst du die angebotene Wiederholung verwenden.",
+        "Aktiviere bei Bedarf den Ausschluss von Bots. Eine Änderung der Originalnachricht kann die Übersetzung aktualisieren.",
+        "Die Warteschlange wartet auf sichtbare Nachrichten und bevorzugt die Nähe zur Fenstermitte. Höchstens zwei Übersetzungen laufen gleichzeitig. Beim Kanalwechsel werden wartende Aufträge entfernt. Bereits gesendete Anfragen können enden, aktualisieren aber keine entfernte Nachricht."
+      ],
+      "note": "Eigene Nachrichten werden nicht nochmals automatisch als empfangene Nachrichten übersetzt. Kanal- und Personenausschlüsse betreffen die Automatik; manuelle Übersetzungen bleiben möglich."
+    },
+    {
+      "id": "draft",
+      "title": "Entwürfe übersetzen, ohne sie zu senden",
+      "intro": "EN, DE, ES und andere Sprachschaltflächen ersetzen den Entwurf durch seine Übersetzung. Sie senden ihn nicht.",
+      "steps": [
+        "Wähle Manuell für eigene Nachrichten. Stelle unter Schaltflächen eine Anzahl größer als null ein.",
+        "Schreibe deinen Satz in das Nachrichtenfeld von Discord.",
+        "Klicke auf die gewünschte Sprache: EN für Englisch, DE für Deutsch, ES für Spanisch oder eine selbst konfigurierte Sprache.",
+        "Prüfe das Ergebnis. Der angebotene Rückgängig-Pfeil stellt den ursprünglichen Entwurf wieder her, solange der übersetzte Entwurf unverändert ist.",
+        "Sende die Nachricht selbst, wenn sie fertig ist. Die Schaltflächen funktionieren auch in unterstützten seitlichen Diskussionen und Forumbeiträgen."
+      ],
+      "note": "Du kannst null bis vier Sprachen einstellen, die Leiste ohne Verlust der Auswahl ausblenden und ihr Theme ändern. Eine angeklickte Sprache hat bei dieser manuellen Übersetzung Vorrang vor Profil- und Kanalzielen.",
+      "image": "buttons"
+    },
+    {
+      "id": "automatic",
+      "title": "Automatik und Vorschau vor dem Senden",
+      "intro": "Der automatische Modus übersetzt neue eigene Nachrichten beim Senden. Die optionale Vorschau ergänzt einen Bestätigungsschritt.",
+      "steps": [
+        "Wähle Automatisch für eigene Nachrichten und prüfe die ausgehende Zielsprache.",
+        "Aktiviere bei Bedarf Vorschau vor dem Senden unter Übersetzung. Sie ist standardmäßig ausgeschaltet.",
+        "Links steht das Original, rechts die bearbeitbare Übersetzung. Korrigiere sie bei Bedarf.",
+        "Bestätigen übernimmt den Text: manuell wird der Entwurf ersetzt; bei automatischer Übersetzung wird die übersetzte Nachricht gesendet.",
+        "Abbrechen lässt den manuellen Entwurf unverändert oder bricht den automatischen Versand ab. Ein während der manuellen Prüfung geänderter Entwurf wird nicht mit einem alten Ergebnis überschrieben.",
+        "In der Sendevorschau öffnet Glossarbegriff korrigieren den Editor. Die Regel gilt standardmäßig überall. Gewählte Server erstellt eine Ausnahme. Speichern und neu übersetzen sendet keine Nachricht."
+      ],
+      "note": "Dieses Fenster ist nicht die Registerkarte Vorschau. Diese dient nur zum Testen eines Satzes, ohne ihn zu veröffentlichen.",
+      "image": "review"
+    },
+    {
+      "id": "profiles",
+      "title": "Profile verstehen",
+      "intro": "Die gemeinsame Basis ist der Ausgangspunkt. Server können Sprachen, Modus, Schaltflächen und einige Vokabulareinstellungen überschreiben.",
+      "steps": [
+        "Wähle die gemeinsame Basis und Direktnachrichten für Standardwerte von Servern ohne Ausnahmen und für DMs.",
+        "Wähle einen Server unter Konfigurieren, um ihn anzupassen. Diese Auswahl bestimmt auch die unter Kanäle angezeigte Liste.",
+        "Unter Profile öffnet Bearbeiten den Server. Zur Basis zurückkehren entfernt seine eigenen Einstellungen.",
+        "Das zuletzt bearbeitete Profil bleibt beim erneuten Öffnen ausgewählt. In einem Chat gilt immer das Profil seines tatsächlichen Servers."
+      ],
+      "note": "Geschützte Wörter gelten überall. Dienst, Zugangsdaten, Oberflächensprache, Theme, Kompaktmodus, Sendevorschau und Cache sind ebenfalls gemeinsam. Glossar und geschützte Ausschnitte folgen dem Profil.",
+      "image": "profiles"
+    },
+    {
+      "id": "channels",
+      "title": "Kanäle, Foren und Beiträge",
+      "intro": "Du musst nicht jeden Kanal einzeln öffnen: Wähle seinen Server und suche nach seinem Namen.",
+      "steps": [
+        "Öffne Kanäle, wähle den Server unter Konfigurieren und suche den Kanal.",
+        "Klicke auf das Zahnrad. Wähle Ziele für empfangene und eigene Nachrichten oder aktiviere Diesen Kanal ignorieren.",
+        "Eine Herkunftsanzeige unterscheidet Servereinstellungen, Vererbung und Anpassungen. Geöffnete Felder zeigen ihre Herkunft einzeln.",
+        "Foren und Kanäle mit Threads haben Pfeil und Zähler. Klappe sie auf, um die kompakten Diskussionszeilen zu sehen.",
+        "Forumregeln gelten für Beiträge ohne eigene Ausnahme. Ein angepasster Beitrag behält seinen Wert; die anderen folgen weiter dem Forum.",
+        "Wähle zum erneuten Erben die Standardeinstellung mit dem Namen des übergeordneten Kanals oder entferne die lokale Regel. Per Rechtsklick auf Kanal oder Nachricht kannst du den Kanal auch ignorieren oder wieder aktivieren."
+      ],
+      "note": "Beispiel: Forum auf Deutsch, Beitrag A auf Spanisch. Wird das Forum auf Englisch gestellt, bleibt A auf Spanisch; andere Beiträge folgen Englisch. Es erscheinen nur von Discord geladene Beiträge. Öffne einen fehlenden Beitrag, um ihn zu laden. Gruppen sind beim erneuten Öffnen wieder eingeklappt.",
+      "image": "channels",
+      "extra": "rule"
+    },
+    {
+      "id": "bulk",
+      "title": "Mehrere Kanäle gemeinsam ändern",
+      "intro": "Die Mehrfachauswahl übernimmt gemeinsame Änderungen und lässt nicht gewählte Felder unverändert.",
+      "steps": [
+        "Wähle unter Kanäle den Server und Mehrere Kanäle bearbeiten.",
+        "Markiere die gewünschten Zeilen. Klappe Gruppen für ihre Threads auf. Alle auswählen umfasst die aktuell sichtbaren Ergebnisse.",
+        "Wähle für empfangene und eigene Nachrichten eine Sprache, Nicht ändern oder Geerbte Einstellung verwenden.",
+        "Wähle beim automatischen Ausschluss Ignorieren, Aktivieren, Beibehalten oder Vererbung.",
+        "Prüfe die Auswahl und klicke auf Anwenden. Nicht ausgewählte Zeilen bleiben unverändert. Vorher wird ein Zustand gesichert, den du unter Profile wiederherstellen kannst."
+      ],
+      "note": "Wird dieselbe Sprache auf einen übergeordneten Kanal und einen ausgewählten Beitrag angewendet, erhält auch der Beitrag eine eigene Ausnahme. Stelle ihn wieder auf Vererbung, wenn er dem übergeordneten Kanal weiter folgen soll.",
+      "image": "bulk"
+    },
+    {
+      "id": "people",
+      "title": "Personen und Direktnachrichten",
+      "intro": "Eine Personenregel spart wiederholte Einstellungen in verschiedenen Unterhaltungen.",
+      "steps": [
+        "Wähle die gemeinsame Basis und Direktnachrichten, dann Kanäle. Öffne Personen und DMs.",
+        "Wähle einen Freund und Konfigurieren. Auch per Rechtsklick auf Profil oder Nachricht sind seine SaruLingo-Einstellungen erreichbar.",
+        "Wähle die Zielsprache seiner empfangenen Nachrichten und getrennt davon die Sprache deiner Einzel-DMs an ihn.",
+        "Diese Person ignorieren überspringt die automatische Übersetzung ihrer Nachrichten auf Servern und in DMs sowie deiner automatischen Sendungen im Einzel-DM.",
+        "Entferne die Regel für normale Einstellungen. Gruppen-DMs verwenden Gruppenregeln, nicht die Sprache eines einzelnen Empfängers."
+      ],
+      "note": "Die empfangene Zielsprache einer Person hat Vorrang vor dem Kanalziel. Ein ignorierter Kanal bleibt jedoch automatisch ausgeschlossen. Manuelle Sprachschaltflächen bleiben verfügbar."
+    },
+    {
+      "id": "words",
+      "title": "Geschützte Wörter, Ausschnitte und Glossar",
+      "intro": "Drei Werkzeuge: ein Wort unverändert lassen, einen ganzen Ausschnitt bewahren oder eine bevorzugte Übersetzung erzwingen.",
+      "steps": [
+        "Trage unter Geschützte Wörter einen Begriff pro Zeile ein: np, gg, SaruLingo… Die Liste gilt für alle Server und DMs.",
+        "Mit Groß-/Kleinschreibung beachten wird der Schutz abhängig von der Schreibweise. Der Discord-Schutz erhält unterstützte technische Syntax. Die Wortliste lässt sich als Text importieren und exportieren.",
+        "Markiere für einen ganzen Ausschnitt Text in einer Nachricht und verwende den Ausschluss im Rechtsklickmenü. Gespeicherte Ausschnitte verwaltest du in dieser Registerkarte.",
+        "Markiere einen Begriff oder einzeiligen Ausdruck in einer Nachricht und wähle per Rechtsklick Auswahl zu geschützten Wörtern hinzufügen. Der Schutz gilt global; Duplikate werden vermieden.",
+        "Das Glossar ist gemeinsam. Wähle Überall oder mehrere Server pro Regel. Geschützte Ausschnitte folgen weiter dem Profil.",
+        "Der Vokabularexport enthält geschützte Wörter und das gemeinsame Glossar samt Serverbeschränkungen. Keine Einstellungen, Schlüssel oder Nachrichten.",
+        "Importiere JSON, prüfe Anzahl und Konflikte und führe zusammen. Bestehende Regeln haben Vorrang; andere Einstellungen bleiben erhalten."
+      ],
+      "note": "Beispiel: Très bien np kann zu Very good np werden. Der Dienst kann den übersetzten Teil anders formulieren; np soll unverändert bleiben. Alte Wortlisten der Server werden beim Update zusammengeführt.",
+      "image": "words",
+      "extra": "sharing"
+    },
+    {
+      "id": "glossary",
+      "title": "Ein gemeinsames Glossar mit Ausnahmen",
+      "intro": "Eine Liste für alle Server und Direktnachrichten.",
+      "steps": [
+        "Gib Ausgangstext, Übersetzung und Zielsprache ein. Überall ist voreingestellt.",
+        "Wähle für eine Ausnahme Gewählte Server und mehrere Server. Auch Direktnachrichten sind wählbar.",
+        "Eine spezifische Regel hat für denselben Begriff und dieselbe Sprache Vorrang. Beispiel: salon → channel überall, salon → lobby auf Gaming.",
+        "Bearbeiten ändert den Text und die Serverauswahl einer Regel. Andere Regeln bleiben erhalten.",
+        "Alte Glossare werden zusammengeführt. Regeln alter Serverprofile bleiben auf ihren Server beschränkt. Vorher wird ein Backup gesichert.",
+        "Der Vokabularexport erhält Serverbeschränkungen. Beim Import haben bestehende Regeln Vorrang. Unbekannte Server erscheinen als ID; passe die Auswahl bei Bedarf an."
+      ],
+      "note": "Geschützte Wörter haben Vorrang. Bis zu 1.000 Regeln und 600.000 Zeichen. Zu große alte Glossare bleiben unverändert aktiv; eine Warnung erscheint.",
+      "image": "glossary"
+    },
+    {
+      "id": "test",
+      "title": "Testen und Übersetzungsspeicher verstehen",
+      "intro": "Die Registerkarte Vorschau testet Sätze, ohne eine Nachricht in Discord zu veröffentlichen.",
+      "steps": [
+        "Wähle Profil und ausgehende Zielsprache. Öffne Vorschau und schreibe einen Satz.",
+        "Die lokale Markierung zeigt geschützte Teile. Starte den Test für eine echte Übersetzung durch den gewählten Dienst.",
+        "Kopiere das Ergebnis bei Bedarf. Ein Testfehler ersetzt keine Chatnachricht.",
+        "Der Speicher hält vorübergehend bis zu 500 Sätze, ungefähr 2 MB. Sprachen und Einstellungen werden berücksichtigt; einzelne Wörter werden nicht beliebig in anderen Sätzen wiederverwendet.",
+        "Fehler werden nicht gespeichert. Beim Neustart wird der Speicher geleert; er ist keine dauerhafte Sicherung."
+      ],
+      "note": "Ohne Nachricht zu senden bedeutet ohne Veröffentlichung in Discord. Ein echter Übersetzungstest überträgt trotzdem den übersetzbaren Text an den gewählten Dienst.",
+      "image": "preview"
+    },
+    {
+      "id": "appearance",
+      "title": "Themes, Kompaktmodus und Hintergründe",
+      "intro": "Diese Optionen gestalten SaruLingo, nicht das allgemeine Discord-Theme.",
+      "steps": [
+        "Wähle unter Aussehen einen der zwanzig Theme-Kreise. Deine Auswahl wird gespeichert.",
+        "Der Kompaktmodus verwendet ein schmales Fenster, zwei Navigationszeilen und dichtere Bedienelemente. Ausschalten stellt die normale Ansicht wieder her.",
+        "Unter Schaltflächen bleiben Sprachbuttons neutral, folgen dem Plugin-Theme oder bekommen ein eigenes Theme.",
+        "Öffne Eigener Hintergrund und importiere ein lokales Bild, GIF oder Video. Bilder/GIFs: bis 25 MB; MP4/WebM: bis 250 MB, abhängig von verfügbaren Codecs.",
+        "Passe Ausschnitt, Position, Zoom, Spiegelung, Helligkeit, Unschärfe und Deckkraft an. Videos bieten zusätzlich Geschwindigkeit und Schleifengrenzen.",
+        "Speichere bis zu 8 Favoriten mit insgesamt höchstens 500 MB, nutze den Sparmodus oder die vollständige Vorschau. Escape beendet diese Vorschau."
+      ],
+      "note": "Medien bleiben auf diesem Computer. Videos sind stumm und pausieren bei geschlossenem oder verborgenem Fenster. Das Einklappen der Bedienung entfernt den Hintergrund nicht.",
+      "image": "appearance",
+      "extra": "compact"
+    },
+    {
+      "id": "backup",
+      "title": "Sichern und wiederherstellen",
+      "intro": "Eine JSON-Sicherung überträgt oder rettet Plugin-Einstellungen.",
+      "steps": [
+        "Suche unter Profile den Sicherungsbereich. Exportiere JSON und bewahre die Datei auffindbar auf.",
+        "Importiere zum Wiederherstellen die Datei, prüfe die Übersicht und bestätige die Anwendung.",
+        "Wiederherstellung rückgängig lädt den verfügbaren vorherigen Zustand. Mehrfachänderungen sichern ebenfalls einen vorherigen Zustand.",
+        "Profile, Kanal-/Personenregeln, Wörter, Glossare und visuelle Einstellungen sind enthalten.",
+        "Dienstschlüssel/-Tokens, Cache und Bild-/GIF-/Videodateien sind ausgeschlossen. Importiere Medien auf einem anderen Computer erneut und ergänze nötige Zugangsdaten."
+      ],
+      "note": "SaruLingo-JSON stellt weder Discord-Mikrofon noch Tastenkürzel oder den allgemeinen Hintergrund wieder her. Installer-Sicherungen sind getrennt. JSON kann Vokabular und Kanal-IDs enthalten.",
+      "image": "backup"
+    },
+    {
+      "id": "fix",
+      "title": "Schnelle Fehlerhilfe",
+      "intro": "Prüfe das Symptom, bevor du alles neu installierst oder zurücksetzt.",
+      "steps": [
+        "Keine Sprachbuttons: Stelle unter Schaltflächen eine Anzahl größer als null ein und öffne ein unterstütztes Nachrichtenfeld.",
+        "Keine empfangene Übersetzung: Prüfe Aktivierung, Ziel, Serverprofil, Kanal-/Personenausschlüsse und die Bot-Option.",
+        "Falsche Sprache oder scheinbares Zurücksetzen: Prüfe das angezeigte Profil und die Herkunft der Felder. Ein Beitrag kann das Forum überschreiben.",
+        "Sprache nicht verfügbar: Wähle eine vom aktuellen Dienst angebotene Sprache. Prüfe Ziele und Buttons nach einem Dienstwechsel.",
+        "Übersetzungsfehler: Wiederhole den Versuch und prüfe Verbindung und Dienst. DeepL und Kagi benötigen passende Zugangsdaten; ein Kagi-Suchlink ist kein Übersetzungszugang.",
+        "Quellen fehlen: Verwende den aktuellen Installer und lies sein Wiederherstellungsangebot. Discord startet nicht: Wähle Reparieren für den richtigen Client und behalte die Protokolle."
+      ],
+      "note": "Übersetzbarer Text geht an den gewählten Dienst; eigene Hintergrundmedien bleiben lokal. Nenne bei einer Fehlermeldung die Schritte und den Fehler, aber niemals Schlüssel oder Tokens."
+    }
+  ]
+}

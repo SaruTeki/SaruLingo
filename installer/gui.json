@@ -1,0 +1,275 @@
+{
+  "tagline": [
+    "Tes mots. Sans frontières.",
+    "Your words. Without borders.",
+    "Deine Worte. Ohne Grenzen.",
+    "Tus palabras. Sin fronteras.",
+    "Suas palavras. Sem fronteiras."
+  ],
+  "creator": [
+    "Créé par SaruTeki_",
+    "Created by SaruTeki_",
+    "Erstellt von SaruTeki_",
+    "Creado por SaruTeki_",
+    "Criado por SaruTeki_"
+  ],
+  "title": [
+    "Prépare ton installation",
+    "Prepare your installation",
+    "Bereite deine Installation vor",
+    "Prepara tu instalación",
+    "Prepare sua instalação"
+  ],
+  "hint": [
+    "Choisis ton client et laisse SaruLingo faire le reste.",
+    "Choose your client and let SaruLingo handle the rest.",
+    "Wähle deinen Client. SaruLingo erledigt den Rest.",
+    "Elige tu cliente y deja que SaruLingo haga el resto.",
+    "Escolha seu cliente e deixe o SaruLingo fazer o resto."
+  ],
+  "mod": [
+    "Modification",
+    "Mod",
+    "Modifikation",
+    "Modificación",
+    "Modificação"
+  ],
+  "client": [
+    "Client Discord",
+    "Discord client",
+    "Discord-Client",
+    "Cliente Discord",
+    "Cliente Discord"
+  ],
+  "action": [
+    "Que souhaites-tu faire ?",
+    "What would you like to do?",
+    "Was möchtest du tun?",
+    "¿Qué quieres hacer?",
+    "O que você deseja fazer?"
+  ],
+  "update": [
+    "Mettre à jour SaruLingo",
+    "Update SaruLingo",
+    "SaruLingo aktualisieren",
+    "Actualizar SaruLingo",
+    "Atualizar SaruLingo"
+  ],
+  "updateHint": [
+    "Ajouter le plugin à ton installation existante.",
+    "Add the plugin to your existing installation.",
+    "Das Plugin zur bestehenden Installation hinzufügen.",
+    "Añadir el plugin a tu instalación existente.",
+    "Adicionar o plugin à sua instalação existente."
+  ],
+  "install": [
+    "Installer {mod} + SaruLingo",
+    "Install {mod} + SaruLingo",
+    "{mod} + SaruLingo installieren",
+    "Instalar {mod} + SaruLingo",
+    "Instalar {mod} + SaruLingo"
+  ],
+  "installHint": [
+    "Préparer une nouvelle installation.",
+    "Prepare a new installation.",
+    "Eine neue Installation vorbereiten.",
+    "Preparar una nueva instalación.",
+    "Preparar uma nova instalação."
+  ],
+  "repair": [
+    "Réparer Discord",
+    "Repair Discord",
+    "Discord reparieren",
+    "Reparar Discord",
+    "Reparar Discord"
+  ],
+  "repairHint": [
+    "Retrouver un démarrage fonctionnel.",
+    "Restore a working startup.",
+    "Den Start von Discord wiederherstellen.",
+    "Restaurar el inicio de Discord.",
+    "Restaurar a inicialização do Discord."
+  ],
+  "backup": [
+    "Tes réglages et tes thèmes sont sauvegardés avant modification.",
+    "Your settings and themes are backed up before changes.",
+    "Einstellungen und Themes werden vor Änderungen gesichert.",
+    "Tus ajustes y temas se guardan antes de realizar cambios.",
+    "Suas configurações e temas são salvos antes de alterações."
+  ],
+  "review": [
+    "Vérifie ton installation",
+    "Review your setup",
+    "Prüfe deine Auswahl",
+    "Revisa tu configuración",
+    "Confira sua configuração"
+  ],
+  "reviewHint": [
+    "Rien ne sera modifié avant de cliquer sur Démarrer.",
+    "Nothing changes until you click Start.",
+    "Vor dem Klick auf Start wird nichts geändert.",
+    "No se modificará nada hasta que pulses Iniciar.",
+    "Nada será alterado antes de clicar em Iniciar."
+  ],
+  "log": [
+    "Détails de l’opération",
+    "Operation details",
+    "Details zum Vorgang",
+    "Detalles de la operación",
+    "Detalhes da operação"
+  ],
+  "configuration": [
+    "Configuration",
+    "Configuration",
+    "Konfiguration",
+    "Configuración",
+    "Configuração"
+  ],
+  "installation": [
+    "Installation",
+    "Installation",
+    "Installation",
+    "Instalación",
+    "Instalação"
+  ],
+  "done": [
+    "Terminé",
+    "Done",
+    "Fertig",
+    "Finalizado",
+    "Concluído"
+  ],
+  "reply": [
+    "Répondre",
+    "Reply",
+    "Antworten",
+    "Responder",
+    "Responder"
+  ],
+  "detected": [
+    "Détecté",
+    "Detected",
+    "Erkannt",
+    "Detectado",
+    "Detectado"
+  ],
+  "absent": [
+    "Absent",
+    "Not installed",
+    "Nicht installiert",
+    "No instalado",
+    "Não instalado"
+  ],
+  "ready": [
+    "Prêt à démarrer",
+    "Ready to start",
+    "Bereit zum Start",
+    "Listo para comenzar",
+    "Pronto para começar"
+  ],
+  "footer": [
+    "Un récapitulatif est affiché avant toute modification.",
+    "Review your choices before any changes.",
+    "Vor Änderungen wird deine Auswahl angezeigt.",
+    "Revisa tus opciones antes de cualquier cambio.",
+    "Confira suas escolhas antes de qualquer alteração."
+  ],
+  "start": [
+    "Démarrer",
+    "Start",
+    "Starten",
+    "Iniciar",
+    "Iniciar"
+  ],
+  "continue": [
+    "Continuer →",
+    "Continue →",
+    "Weiter →",
+    "Continuar →",
+    "Continuar →"
+  ],
+  "back": [
+    "Retour",
+    "Back",
+    "Zurück",
+    "Volver",
+    "Voltar"
+  ],
+  "close": [
+    "Fermer",
+    "Close",
+    "Schließen",
+    "Cerrar",
+    "Fechar"
+  ],
+  "language": [
+    "Langue",
+    "Language",
+    "Sprache",
+    "Idioma",
+    "Idioma"
+  ],
+  "working": [
+    "Opération en cours",
+    "Operation in progress",
+    "Vorgang läuft",
+    "Operación en curso",
+    "Operação em andamento"
+  ],
+  "preparing": [
+    "Préparation et vérifications…",
+    "Preparing and checking…",
+    "Vorbereitung und Prüfung…",
+    "Preparando y comprobando…",
+    "Preparando e verificando…"
+  ],
+  "keepOpen": [
+    "Garde cette fenêtre ouverte pendant l’opération.",
+    "Keep this window open during the operation.",
+    "Lass dieses Fenster während des Vorgangs geöffnet.",
+    "Mantén esta ventana abierta durante la operación.",
+    "Mantenha esta janela aberta durante a operação."
+  ],
+  "waiting": [
+    "Une réponse est nécessaire",
+    "Your input is needed",
+    "Eine Antwort ist erforderlich",
+    "Se necesita una respuesta",
+    "Uma resposta é necessária"
+  ],
+  "failed": [
+    "Opération interrompue",
+    "Operation stopped",
+    "Vorgang angehalten",
+    "Operación interrumpida",
+    "Operação interrompida"
+  ],
+  "doneHint": [
+    "L’opération est terminée. Tu peux relancer Discord.",
+    "The operation is complete. You can restart Discord.",
+    "Der Vorgang ist abgeschlossen. Du kannst Discord neu starten.",
+    "La operación ha finalizado. Puedes reiniciar Discord.",
+    "A operação foi concluída. Você pode reiniciar o Discord."
+  ],
+  "failedHint": [
+    "Consulte les détails et les sauvegardes avant de réessayer.",
+    "Check the details and backups before trying again.",
+    "Prüfe Details und Sicherungen vor einem neuen Versuch.",
+    "Revisa los detalles y las copias antes de volver a intentarlo.",
+    "Confira os detalhes e backups antes de tentar novamente."
+  ],
+  "savedLogs": [
+    "Les journaux sont conservés sur cet ordinateur.",
+    "Logs are saved on this computer.",
+    "Protokolle bleiben auf diesem Computer gespeichert.",
+    "Los registros se guardan en este equipo.",
+    "Os registros são salvos neste computador."
+  ],
+  "logs": [
+    "Journaux",
+    "Logs",
+    "Protokolle",
+    "Registros",
+    "Registros"
+  ]
+}

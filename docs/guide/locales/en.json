@@ -1,0 +1,262 @@
+{
+  "title": "Everything explained, simply.",
+  "tag": "THE SARULINGO GUIDE",
+  "lead": "From your first installation to forum rules: an illustrated guide to translating the way you want, without getting lost in settings.",
+  "start": "Get started",
+  "search": "Search: channels, words, backups…",
+  "toc": "Chapters",
+  "steps": "Step by step",
+  "remember": "Remember",
+  "view": "Enlarge screenshot",
+  "close": "Close",
+  "empty": "No matching chapters. Try another word.",
+  "print": "Print / PDF",
+  "offline": "Offline guide · No downloads required to read it",
+  "credit": "SaruLingo 1.0.0 · Created by SaruTeki_ · Discord 282203638540009482",
+  "demo": "Screenshots show the plugin demonstration interface with fictional names. Themes and dimensions may differ in Discord.",
+  "flow": [
+    "Language",
+    "Equicord or Vencord",
+    "Action",
+    "Discord client",
+    "Review"
+  ],
+  "captions": {
+    "translation": "Set incoming and outgoing languages separately.",
+    "buttons": "Configure zero to four language buttons.",
+    "channels": "Forums and discussions grouped under their parent.",
+    "rule": "A publication’s overrides and their origin.",
+    "bulk": "Select several channels before applying changes.",
+    "words": "One protected word list shared across all servers and DMs.",
+    "preview": "Test a phrase without posting a Discord message.",
+    "profiles": "Server profiles and backups.",
+    "appearance": "Themes and optional custom backgrounds.",
+    "compact": "Compact mode uses a narrow panel.",
+    "review": "Compare, edit and confirm the translation.",
+    "languages": "Source and target languages in both directions.",
+    "backup": "Export, import or restore a backup.",
+    "sharing": "Export and merge vocabulary without replacing other settings.",
+    "installer": "The graphical installer with five languages and a review before execution.",
+    "glossary": "A single list for all servers and DMs."
+  },
+  "sections": [
+    {
+      "id": "install",
+      "title": "Install or update",
+      "intro": "The ZIP contains the plugin and its Windows installer. Select the mod you actually use: Equicord or Vencord.",
+      "steps": [
+        "Run Installer-SaruLingo.exe to open the graphical installer. The console fallback is tools/Installer-SaruLingo.cmd.",
+        "Choose the installer language. It is also applied to the plugin interface during activation.",
+        "Choose Equicord or Vencord, then the action: Install for a first installation; Add or update SaruLingo only for an already modified Discord; Repair if Discord no longer starts.",
+        "Select the installed client: Discord, Discord Canary or Discord PTB. Review the summary before confirming.",
+        "Close Discord when asked. The installer backs up preferences, prepares tools, locates sources, builds and activates the plugin. Wait for success, then restart Discord."
+      ],
+      "note": "Keep the source folder shown: Discord loads that build. Missing sources may trigger an official recovery offer. Recovery stops if detected custom plugins cannot be rebuilt. Command details are in commandes.log beside the installation log and backups.",
+      "image": "installer"
+    },
+    {
+      "id": "first",
+      "title": "Get started in three minutes",
+      "intro": "Example setup: read translations in French and translate your drafts into English. You can choose any supported languages afterward.",
+      "steps": [
+        "Open SaruLingo from its icon beside the message box, or through Equicord/Vencord plugin settings.",
+        "In Configure, select Common base and direct messages to edit defaults, or select a server to customize only that server.",
+        "In Translation, start with Google Translate. For incoming messages: From = automatic detection, To = French. Enable automatic incoming translation.",
+        "For your messages: From = automatic detection, To = English. Start in Manual mode.",
+        "In Buttons, keep at least one language button. Type a draft in chat, click EN and review the result before sending."
+      ],
+      "note": "Flags change the interface language, not message targets. Settings save automatically. The displayed profile is the one being edited; choosing a profile does not move the chat where you are typing.",
+      "image": "translation",
+      "extra": "languages"
+    },
+    {
+      "id": "received",
+      "title": "Translate messages you read",
+      "intro": "Incoming translations appear below eligible messages. You can also translate just one message on demand.",
+      "steps": [
+        "In Translation, select the incoming target and enable automatic incoming translation.",
+        "Open a conversation with a foreign-language message. The plugin processes displayed messages, not the server’s entire history.",
+        "For a manual translation, right-click a message and choose the SaruLingo translation action. Select a passage first if desired.",
+        "Hide dismisses a displayed translation. Use the retry button when a failed translation offers one.",
+        "Enable the bot exclusion if needed. Changes to the original message can refresh its translation.",
+        "The queue waits until messages are visible and prioritizes those near the center of the window. At most two translations run concurrently. Leaving a channel removes waiting requests; an already submitted request can finish, but its result will not update an unmounted message."
+      ],
+      "note": "Your own messages are not automatically translated again as incoming messages. Channel and person exclusions affect automatic translation; manual translation remains available."
+    },
+    {
+      "id": "draft",
+      "title": "Translate a draft without sending it",
+      "intro": "EN, DE, ES and other language buttons replace the draft with a translation. They do not send it.",
+      "steps": [
+        "Select Manual under Mode for my messages. In Buttons, set a button count above zero.",
+        "Write your phrase in Discord’s message box.",
+        "Click the desired language: EN for English, DE for German, ES for Spanish, or a language you configured.",
+        "Review the result. The undo arrow offered afterward restores the original draft while that draft remains unchanged.",
+        "Send the message yourself when ready. Buttons also work in supported sidebar discussions and forum publications."
+      ],
+      "note": "Buttons lets you choose zero to four languages, hide the bar without forgetting them, and customize its theme. A manually clicked language takes priority over the profile or channel target for that translation.",
+      "image": "buttons"
+    },
+    {
+      "id": "automatic",
+      "title": "Automatic translation and pre-send review",
+      "intro": "Automatic mode translates new outgoing messages as you send them. Review adds an optional confirmation step.",
+      "steps": [
+        "Select Automatic under Mode for my messages and check the outgoing target.",
+        "Enable Preview before sending in Translation if you want to review first. It is disabled by default.",
+        "The dialog shows the original on the left and an editable translation on the right. Correct it if needed.",
+        "Confirm to use the text: manual translation replaces the draft; automatic translation confirms sending the translated message.",
+        "Cancel keeps a manual draft untouched or cancels automatic sending. A changed manual draft will not be replaced by a stale review result.",
+        "In pre-send review, Correct a glossary term opens the editor. The rule is shared by default; use Selected servers for an exception. Save and translate again updates the result without sending."
+      ],
+      "note": "This dialog is different from the Preview tab, which only tests a phrase without posting it.",
+      "image": "review"
+    },
+    {
+      "id": "profiles",
+      "title": "Understand profiles",
+      "intro": "The common base is the starting point. Each server can override languages, mode, buttons and some vocabulary settings.",
+      "steps": [
+        "Select Common base and direct messages to edit defaults used by servers without overrides and by DMs.",
+        "Select a server in Configure to customize it. This choice also determines the channels shown in Channels.",
+        "In Profiles, Edit opens the selected server. Return to base removes its server-specific overrides.",
+        "The last edited profile stays selected when reopening settings. Actual chat translation always follows that chat’s server profile."
+      ],
+      "note": "Protected words are shared everywhere. Provider credentials, interface language, theme, compact mode, pre-send review and cache are also shared. Glossary entries and protected passages follow the profile.",
+      "image": "profiles"
+    },
+    {
+      "id": "channels",
+      "title": "Channels, forums and publications",
+      "intro": "You do not need to open every channel individually: select its server, then search its name.",
+      "steps": [
+        "Open Channels, choose the server in Configure and find the channel.",
+        "Click its gear. Choose incoming and outgoing targets, or enable Ignore this channel.",
+        "An origin label shows server settings, parent inheritance or customization. Expanded fields also explain their own origin.",
+        "Forums and channels with threads have an arrow and a count. Expand them to display compact discussion rows.",
+        "Forum settings apply to publications without overrides. A customized publication keeps its value; the others continue following the forum.",
+        "To inherit again, choose the default option naming the parent or remove the local rule. Right-click a channel or message to ignore or resume that channel quickly."
+      ],
+      "note": "Example: a forum targets German and publication A targets Spanish. Switching the forum to English leaves A in Spanish; other publications follow English. Only publications loaded by Discord are listed: open a missing publication to load it. Groups start collapsed again when settings reopen.",
+      "image": "channels",
+      "extra": "rule"
+    },
+    {
+      "id": "bulk",
+      "title": "Edit several channels together",
+      "intro": "Bulk selection applies shared choices while preserving fields you do not want to change.",
+      "steps": [
+        "In Channels, select the server and click Edit multiple channels.",
+        "Tick the relevant rows. Expand groups to select their threads. Select all includes currently visible results.",
+        "For incoming and outgoing targets, choose a language, Keep unchanged, or Use inherited setting.",
+        "For automatic exclusions, choose Ignore, Resume, keep the field or inherit it.",
+        "Review the selection and Apply. Unselected rows stay untouched. A previous snapshot is saved before applying and can be restored from Profiles."
+      ],
+      "note": "Applying a language to both a parent and a selected publication creates an explicit publication override too. Restore inheritance on that publication if it should keep following the parent.",
+      "image": "bulk"
+    },
+    {
+      "id": "people",
+      "title": "People and direct messages",
+      "intro": "A person rule avoids repeating the same setup across conversations.",
+      "steps": [
+        "Select Common base and direct messages, then Channels. Expand People and DMs.",
+        "Choose a friend and Configure. You can also open their SaruLingo settings by right-clicking their profile or one of their messages.",
+        "Choose an incoming target for their messages and a separate outgoing target for your one-to-one DMs to them.",
+        "Ignore this person skips their automatic incoming translations across servers and DMs, plus your automatic outgoing translation in their individual DM.",
+        "Remove their rule to restore normal settings. Group DMs follow group rules, not one recipient’s language."
+      ],
+      "note": "A person’s incoming target takes priority over the channel target, but an ignored channel stays excluded automatically. Manual language buttons remain available."
+    },
+    {
+      "id": "words",
+      "title": "Protected words, passages and glossary",
+      "intro": "Three tools: preserve a word, preserve an entire excerpt, or require a preferred translation.",
+      "steps": [
+        "In Protected words, enter one word or phrase per line: np, gg, SaruLingo… This list is shared across all servers and DMs.",
+        "Case matching makes protection case-sensitive. Discord protection preserves supported technical syntax. Import and export your list as text.",
+        "To preserve an excerpt, select it in a message and use the passage exclusion in the right-click menu. Manage saved excerpts in this tab.",
+        "Select a word or single-line phrase in a message, then right-click → Add selection to protected words. Protection is global and duplicates are avoided.",
+        "The glossary is shared. Choose Everywhere or several servers for each rule. Protected passages still follow the profile.",
+        "Share your vocabulary exports protected words and the shared glossary, including server restrictions. No settings, keys or messages are included.",
+        "Import the JSON, review counts and conflicts, then Merge. Existing rules take priority and other settings are unchanged."
+      ],
+      "note": "Illustrative example: Très bien np may become Very good np. The provider can phrase the translated part differently; np should stay unchanged. Legacy server word lists are merged during the update.",
+      "image": "words",
+      "extra": "sharing"
+    },
+    {
+      "id": "glossary",
+      "title": "One shared glossary, selected exceptions",
+      "intro": "A single list for all servers and DMs.",
+      "steps": [
+        "Enter source text, replacement and target language. Everywhere is selected by default.",
+        "For an exception, choose Selected servers and select several servers. Direct messages can also be selected.",
+        "A specific rule overrides Everywhere for the same term and language. Example: salon → channel everywhere, salon → lobby on Gaming.",
+        "Edit changes the text and server selection of an existing rule. Other rules remain intact.",
+        "Legacy glossaries are merged automatically. Rules from an old server profile remain limited to that server. A backup is saved before migration.",
+        "Vocabulary sharing exports the shared glossary including server restrictions. Imports keep existing rules on conflicts. Unknown servers appear by ID; edit the selection when needed."
+      ],
+      "note": "Protected words take priority. Up to 1,000 rules and 600,000 characters. If legacy glossaries exceed this limit, they remain intact and active and a warning is shown.",
+      "image": "glossary"
+    },
+    {
+      "id": "test",
+      "title": "Test translations and understand memory",
+      "intro": "The Preview tab tests a phrase without posting a message to Discord.",
+      "steps": [
+        "Select the profile and outgoing target to test. Open Preview and enter a phrase.",
+        "Local highlighting shows protected portions. Run the test for a real translation from the selected provider.",
+        "Copy the result if useful. A test failure does not replace any chat message.",
+        "Memory temporarily keeps up to 500 phrases, about 2 MB. It accounts for languages and settings; it does not reuse isolated words in every sentence.",
+        "Errors are not cached. Memory clears on restart and is not a permanent backup."
+      ],
+      "note": "Without sending a message means without posting to Discord. A real translation test still sends translatable text to the selected provider.",
+      "image": "preview"
+    },
+    {
+      "id": "appearance",
+      "title": "Themes, compact mode and backgrounds",
+      "intro": "These settings customize SaruLingo, not Discord’s general theme.",
+      "steps": [
+        "In Appearance, choose one of twenty circular theme swatches. Your choice is saved.",
+        "Enable Compact mode for a narrow panel, two-row navigation and denser controls. Disable it to restore the regular layout.",
+        "In Buttons, keep language buttons neutral, follow the plugin theme or choose a separate theme.",
+        "Expand Custom background and import a local image, GIF or video. Images/GIFs: up to 25 MB; MP4/WebM: up to 250 MB, depending on available codecs.",
+        "Adjust framing, position, zoom, mirror, brightness, blur and opacity. Video options also include playback speed and loop boundaries.",
+        "Save up to 8 favorites within 500 MB total, use Economy mode or open the full-panel preview. Escape exits that preview."
+      ],
+      "note": "Media stays on this computer. Videos are muted and pause when the panel closes or is hidden. Collapsing the controls does not remove the background.",
+      "image": "appearance",
+      "extra": "compact"
+    },
+    {
+      "id": "backup",
+      "title": "Back up and restore",
+      "intro": "A JSON backup lets you transfer or recover plugin settings.",
+      "steps": [
+        "In Profiles, find the backup area. Export JSON and keep it somewhere accessible.",
+        "To restore, import the file, review the summary and confirm applying it.",
+        "Undo restore reloads the available previous snapshot. Bulk changes also retain a previous state.",
+        "Profiles, channel/person rules, words, glossaries and visual preferences are included.",
+        "Service keys/tokens, cache and image/GIF/video files are excluded. On another computer, reimport media and enter required credentials."
+      ],
+      "note": "SaruLingo JSON does not restore Discord microphone settings, keybinds or its general background. Installer backups are separate. JSON may contain vocabulary and channel identifiers.",
+      "image": "backup"
+    },
+    {
+      "id": "fix",
+      "title": "Quick troubleshooting",
+      "intro": "Check the symptom before reinstalling or resetting everything.",
+      "steps": [
+        "No buttons: choose a count above zero in Buttons and open a supported composer.",
+        "No incoming translation: check activation, target, server profile, channel/person exclusions and the bot option.",
+        "Wrong language or apparent reset: check the displayed profile and each field’s origin. A publication override can take priority over its forum.",
+        "Language unavailable: choose one offered by the current provider. Recheck targets and buttons after changing providers.",
+        "Translation failure: retry, check connectivity and provider. DeepL and Kagi need appropriate credentials; a Kagi search link is not a translation credential.",
+        "Missing sources: use the updated installer and review its recovery offer. Discord will not start: choose Repair for the correct client and keep the logs."
+      ],
+      "note": "Translatable text goes to the chosen provider; appearance media stays local. To report a persistent issue, include the error and steps without keys or tokens."
+    }
+  ]
+}

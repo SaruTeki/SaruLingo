@@ -1,0 +1,262 @@
+{
+  "title": "Tout comprendre, simplement.",
+  "tag": "LE GUIDE SARULINGO",
+  "lead": "De la première installation aux règles de forum : un guide illustré pour traduire comme tu le souhaites, sans te perdre dans les réglages.",
+  "start": "Commencer",
+  "search": "Rechercher : salon, mots, sauvegarde…",
+  "toc": "Les chapitres",
+  "steps": "Étape par étape",
+  "remember": "À retenir",
+  "view": "Agrandir la capture",
+  "close": "Fermer",
+  "empty": "Aucun chapitre trouvé. Essaie un autre mot.",
+  "print": "Imprimer / PDF",
+  "offline": "Guide hors ligne · Aucun téléchargement nécessaire pour le consulter",
+  "credit": "SaruLingo 1.0.0 · Créé par SaruTeki_ · Discord 282203638540009482",
+  "demo": "Captures de l’interface de démonstration du plugin, avec des noms fictifs. Le thème et les dimensions peuvent varier dans Discord.",
+  "flow": [
+    "Langue",
+    "Equicord ou Vencord",
+    "Action",
+    "Client Discord",
+    "Récapitulatif"
+  ],
+  "captions": {
+    "translation": "Choisir séparément la langue des messages reçus et celle de tes messages.",
+    "buttons": "Configurer de zéro à quatre boutons de langue.",
+    "channels": "Forums et discussions regroupés sous leur parent.",
+    "rule": "Les réglages propres à une publication et leur origine.",
+    "bulk": "Sélectionner plusieurs salons avant d’appliquer des changements.",
+    "words": "Une liste de mots protégés commune à tous les serveurs et MP.",
+    "preview": "Tester une phrase sans publier de message dans Discord.",
+    "profiles": "Les profils de serveur et les sauvegardes.",
+    "appearance": "Les thèmes et le fond personnalisé optionnel.",
+    "compact": "Le mode compact utilise un panneau étroit.",
+    "review": "Comparer, corriger, puis confirmer la traduction.",
+    "languages": "Les langues source et cible, pour les deux directions.",
+    "backup": "Exporter, importer ou restaurer une sauvegarde.",
+    "sharing": "Exporter et fusionner un vocabulaire sans remplacer les autres réglages.",
+    "installer": "L’installateur graphique avec les cinq langues et un récapitulatif avant exécution.",
+    "glossary": "Une seule liste pour tous tes serveurs et MP."
+  },
+  "sections": [
+    {
+      "id": "install",
+      "title": "Installer ou mettre à jour",
+      "intro": "Le ZIP contient le plugin et son installateur Windows. Choisis la modification que tu utilises réellement : Equicord ou Vencord.",
+      "steps": [
+        "Lance Installer-SaruLingo.exe pour ouvrir l’installateur graphique. Le lanceur de secours est dans tools/Installer-SaruLingo.cmd.",
+        "Choisis la langue de l’installateur. Elle sera également utilisée pour l’interface du plugin lors de l’activation.",
+        "Choisis Equicord ou Vencord, puis l’action : Installer pour une première installation ; Ajouter ou mettre à jour seulement SaruLingo pour un Discord déjà modifié ; Réparer si Discord ne démarre plus.",
+        "Sélectionne le client installé : Discord, Discord Canary ou Discord PTB. Vérifie le récapitulatif avant de confirmer.",
+        "Ferme Discord quand l’installateur le demande. Il sauvegarde les préférences, prépare les outils, trouve les sources, compile et active le plugin. Patiente jusqu’au message de réussite, puis relance Discord."
+      ],
+      "note": "Garde le dossier de sources indiqué : Discord utilise cette compilation. Si les sources manquent, une récupération officielle peut être proposée. Elle s’arrête si des plugins personnalisés détectés ne peuvent pas être reconstruits. Les détails sont dans commandes.log, à côté du journal et des sauvegardes.",
+      "image": "installer"
+    },
+    {
+      "id": "first",
+      "title": "Démarrer en trois minutes",
+      "intro": "Exemple simple : lire les traductions en français et traduire tes brouillons vers l’anglais. Tu pourras ensuite choisir les langues de ton choix.",
+      "steps": [
+        "Ouvre SaruLingo depuis son icône près de la zone de message, ou depuis les réglages des plugins Equicord/Vencord.",
+        "Dans Configurer, choisis Base commune et messages privés pour régler la base, ou un serveur pour ne personnaliser que celui-ci.",
+        "Dans Traduction, garde Google Translate pour commencer. Pour les messages reçus : Depuis = Détection automatique, Vers = français. Active leur traduction automatique.",
+        "Pour tes messages : Depuis = Détection automatique, Vers = anglais. Commence en mode Manuel.",
+        "Dans Boutons, garde au moins un bouton de langue. Écris un brouillon dans le chat, clique sur EN et relis le résultat avant d’envoyer."
+      ],
+      "note": "Les drapeaux changent la langue de l’interface, pas celle des messages. Les réglages sont enregistrés automatiquement. Le profil affiché est celui que tu modifies ; changer de profil dans le panneau ne déplace pas le chat où tu écris.",
+      "image": "translation",
+      "extra": "languages"
+    },
+    {
+      "id": "received",
+      "title": "Traduire les messages que tu lis",
+      "intro": "La traduction reçue s’affiche sous les messages éligibles. Tu peux également traduire un seul message à la demande.",
+      "steps": [
+        "Dans Traduction, règle la langue cible des messages reçus et active Traduire automatiquement les messages reçus.",
+        "Ouvre une conversation avec un message dans une autre langue. Le plugin traite les messages affichés, pas tout l’historique du serveur.",
+        "Pour une traduction manuelle, fais clic droit sur un message et choisis la traduction SaruLingo. Tu peux sélectionner un passage avant le clic droit.",
+        "Masquer cache une traduction affichée. En cas d’échec, utilise le bouton de nouvelle tentative lorsqu’il apparaît.",
+        "Active l’option d’exclusion des bots si nécessaire. Une modification du message original peut actualiser sa traduction.",
+        "La file attend que les messages soient visibles et donne la priorité à ceux près du centre de la fenêtre. Deux traductions au maximum travaillent en parallèle. Quitter un salon retire les demandes en attente ; une demande déjà envoyée peut finir, mais son résultat ne sera pas affiché dans un ancien message démonté."
+      ],
+      "note": "Tes propres messages ne sont pas retraduits automatiquement comme des messages reçus. Les exclusions de salon ou de personne concernent l’automatique ; la traduction manuelle reste disponible."
+    },
+    {
+      "id": "draft",
+      "title": "Traduire un brouillon sans l’envoyer",
+      "intro": "Les boutons EN, DE, ES… remplacent le brouillon par sa traduction. Ils ne l’envoient pas.",
+      "steps": [
+        "Choisis Manuel dans Mode pour mes messages. Dans Boutons, choisis un nombre de boutons supérieur à zéro.",
+        "Rédige ta phrase dans la zone de message de Discord.",
+        "Clique sur la langue voulue : EN pour anglais, DE pour allemand, ES pour espagnol, ou une langue que tu as configurée.",
+        "Relis. La flèche d’annulation proposée après la traduction permet de retrouver le brouillon original tant qu’il n’a pas été changé.",
+        "Envoie le message toi-même quand il est prêt. Les boutons fonctionnent aussi dans les discussions latérales prises en charge et les publications de forum."
+      ],
+      "note": "Dans Boutons, tu peux choisir de zéro à quatre langues, masquer la barre sans perdre leurs choix, ou personnaliser son thème. Une langue cliquée manuellement est prioritaire sur la cible du profil ou du salon pour cette traduction.",
+      "image": "buttons"
+    },
+    {
+      "id": "automatic",
+      "title": "Automatique et aperçu avant envoi",
+      "intro": "Le mode Automatique traduit tes nouveaux messages à l’envoi. L’aperçu ajoute une relecture optionnelle.",
+      "steps": [
+        "Choisis Automatique dans Mode pour mes messages et vérifie Traduire mes messages → Vers.",
+        "Pour relire avant utilisation, active Aperçu avant envoi dans Traduction. Il est désactivé par défaut.",
+        "La fenêtre présente l’original à gauche et la traduction modifiable à droite. Corrige-la si nécessaire.",
+        "Valide pour utiliser le texte : en manuel, il remplace le brouillon ; lors d’un envoi automatique, il confirme l’envoi traduit.",
+        "Annuler laisse le brouillon manuel intact ou annule l’envoi automatique. Si le brouillon change pendant la relecture manuelle, l’ancienne traduction n’est pas appliquée.",
+        "Dans l’aperçu avant envoi, Corriger un terme du glossaire ouvre la correction. La règle est commune par défaut ; utilise Serveurs choisis pour une exception. Enregistrer et retraduire actualise le résultat sans envoyer la phrase."
+      ],
+      "note": "Cette fenêtre est différente de l’onglet Aperçu, qui sert uniquement à tester une phrase sans la publier.",
+      "image": "review"
+    },
+    {
+      "id": "profiles",
+      "title": "Comprendre les profils",
+      "intro": "La base commune sert de point de départ. Chaque serveur peut avoir ses propres langues, son mode, ses boutons et certains réglages de vocabulaire.",
+      "steps": [
+        "Choisis Base commune et messages privés pour modifier les valeurs utilisées par les serveurs sans exception et les MP.",
+        "Choisis un serveur dans Configurer pour personnaliser celui-ci. Ce choix détermine aussi les salons affichés dans Salons.",
+        "Dans Profils, Modifier ouvre le serveur choisi. Revenir à la base retire ses personnalisations.",
+        "Le dernier profil modifié reste sélectionné à la réouverture. Dans un chat, le plugin applique toujours le profil du serveur de ce chat."
+      ],
+      "note": "Les mots protégés sont communs partout. Le service, ses identifiants, la langue d’interface, le thème, le mode compact, l’aperçu avant envoi et le cache sont aussi communs. Glossaire et passages protégés suivent le profil.",
+      "image": "profiles"
+    },
+    {
+      "id": "channels",
+      "title": "Salons, forums et publications",
+      "intro": "Tu n’as pas besoin d’ouvrir tous les salons un par un : choisis leur serveur, puis recherche leur nom.",
+      "steps": [
+        "Ouvre Salons, choisis le serveur dans Configurer et recherche le salon.",
+        "Clique sur son engrenage. Choisis les langues reçues et envoyées, ou active Ignorer ce salon.",
+        "L’étiquette indique l’origine du réglage : serveur, héritage d’un parent ou personnalisation. Les champs dépliés précisent leur origine.",
+        "Les forums et les salons avec des threads ont une flèche et un compteur. Déplie-les pour afficher les discussions compactes.",
+        "Un réglage du forum s’applique aux publications sans exception. Une publication personnalisée garde sa valeur ; les autres suivent le forum.",
+        "Pour reprendre l’héritage, remets le champ sur Réglage général avec le nom du parent, ou retire la règle locale. Au clic droit sur un salon ou un message, tu peux aussi ignorer ou réactiver ce salon."
+      ],
+      "note": "Exemple : forum en allemand, publication A en espagnol. Si le forum passe en anglais, A reste en espagnol et les autres passent en anglais. Seules les publications chargées par Discord sont listées : ouvre une publication absente pour la charger. Les groupes se rouvrent repliés.",
+      "image": "channels",
+      "extra": "rule"
+    },
+    {
+      "id": "bulk",
+      "title": "Modifier plusieurs salons ensemble",
+      "intro": "La sélection groupée applique les mêmes choix à plusieurs lignes tout en conservant les champs que tu ne souhaites pas changer.",
+      "steps": [
+        "Dans Salons, choisis le serveur puis Modifier plusieurs salons.",
+        "Coche les lignes concernées. Déplie les groupes pour sélectionner leurs threads. Tout sélectionner prend les résultats actuellement visibles.",
+        "Pour les langues reçues et envoyées, choisis une cible, Ne pas modifier, ou Reprendre le réglage hérité.",
+        "Pour l’exclusion, choisis Ignorer, Réactiver, ne rien modifier ou reprendre l’héritage.",
+        "Vérifie la sélection et clique sur Appliquer. Les lignes non sélectionnées restent intactes. Une sauvegarde précédente est conservée avant l’application et peut être restaurée dans Profils."
+      ],
+      "note": "Appliquer une langue au parent et à une publication sélectionnée crée aussi une exception sur cette publication. Pour qu’elle suive encore le parent, remets sa règle sur l’héritage.",
+      "image": "bulk"
+    },
+    {
+      "id": "people",
+      "title": "Personnes et messages privés",
+      "intro": "Une règle par personne évite de refaire les mêmes choix dans plusieurs conversations.",
+      "steps": [
+        "Choisis Base commune et messages privés, puis Salons. Déplie Personnes et MP.",
+        "Choisis un ami puis Configurer. Tu peux aussi ouvrir ses réglages SaruLingo au clic droit sur son profil ou un de ses messages.",
+        "Choisis la langue de ses messages reçus et, séparément, la langue de tes MP vers cette personne.",
+        "Ignorer cette personne évite la traduction automatique de ses messages sur les serveurs et dans les MP, ainsi que de tes envois automatiques dans son MP individuel.",
+        "Retire sa règle pour retrouver les réglages habituels. Les MP de groupe suivent leurs règles de groupe, pas la langue d’un seul destinataire."
+      ],
+      "note": "La langue reçue d’une personne passe avant celle du salon, mais un salon ignoré reste exclu automatiquement. Les boutons manuels restent disponibles."
+    },
+    {
+      "id": "words",
+      "title": "Mots protégés, passages et glossaire",
+      "intro": "Trois outils : garder un mot identique, préserver un extrait entier ou imposer une traduction.",
+      "steps": [
+        "Dans Mots protégés, écris un mot ou une expression par ligne : np, gg, SaruLingo… La liste est commune à tous les serveurs et MP.",
+        "Respecter les majuscules rend la protection sensible à la casse. La protection Discord conserve la syntaxe technique prise en charge. Tu peux importer et exporter ta liste en texte.",
+        "Pour préserver un extrait, sélectionne-le dans un message et utilise l’exclusion de passage au clic droit. Les extraits enregistrés sont gérables dans cet onglet.",
+        "Sélectionne un mot ou une expression sur une seule ligne dans un message, puis clic droit → Ajouter la sélection aux mots protégés. La protection est globale ; les doublons sont évités.",
+        "Le glossaire est commun. Choisis Partout ou plusieurs serveurs pour chaque règle. Les passages protégés continuent à suivre le profil.",
+        "Partager ton vocabulaire exporte les mots protégés et le glossaire commun, y compris les restrictions de serveur. Aucun réglage, clé ou message n’est inclus.",
+        "Importe le JSON, vérifie les quantités et conflits, puis Fusionner. Tes règles existantes ont priorité et les autres réglages ne changent pas."
+      ],
+      "note": "Exemple illustratif : Très bien np peut devenir Very good np. Le moteur peut formuler autrement la partie traduite ; np doit rester identique. Les anciennes listes de mots par serveur sont réunies à la mise à jour.",
+      "image": "words",
+      "extra": "sharing"
+    },
+    {
+      "id": "glossary",
+      "title": "Un glossaire commun, des exceptions choisies",
+      "intro": "Une seule liste pour tous tes serveurs et MP.",
+      "steps": [
+        "Ajoute le terme original, la traduction et la langue cible. Partout est sélectionné par défaut.",
+        "Pour une exception, choisis Serveurs choisis puis coche plusieurs serveurs. Messages privés peut aussi être sélectionné.",
+        "Une règle spécifique remplace la règle Partout pour le même terme et la même langue. Exemple : salon → channel partout, salon → lobby sur Gaming.",
+        "Modifier permet de changer le texte et les serveurs d’une règle existante. Les autres règles sont conservées.",
+        "Les anciens glossaires sont regroupés automatiquement : les règles d’un ancien profil restent limitées à son serveur. Une sauvegarde est conservée avant migration.",
+        "Le partage exporte le glossaire commun avec ses restrictions de serveur. À l’import, tes règles existantes restent prioritaires. Les serveurs inconnus apparaissent avec leur identifiant ; modifie la sélection si nécessaire."
+      ],
+      "note": "Les mots protégés restent prioritaires. Jusqu’à 1 000 règles et 600 000 caractères. Si les anciens glossaires dépassent cette limite, ils sont conservés sans suppression et un avertissement apparaît.",
+      "image": "glossary"
+    },
+    {
+      "id": "test",
+      "title": "Tester et comprendre la mémoire",
+      "intro": "L’onglet Aperçu permet de tester une phrase sans publier de message sur Discord.",
+      "steps": [
+        "Choisis le profil et la langue d’envoi à tester. Ouvre Aperçu et saisis une phrase.",
+        "Le marquage local montre les portions protégées. Lance le test pour demander une traduction réelle au service choisi.",
+        "Copie le résultat si besoin. Une erreur de test ne remplace aucun message dans un chat.",
+        "La mémoire conserve temporairement jusqu’à 500 phrases, pour environ 2 Mo. Elle tient compte des langues et réglages ; elle ne réutilise pas un mot isolé dans toutes les phrases.",
+        "Les erreurs ne sont pas conservées. La mémoire est vidée au redémarrage : ce n’est pas une sauvegarde durable."
+      ],
+      "note": "Sans envoyer de message signifie sans publication dans Discord. Un test réel transmet tout de même le texte traduisible au service choisi.",
+      "image": "preview"
+    },
+    {
+      "id": "appearance",
+      "title": "Thèmes, compact et fonds personnalisés",
+      "intro": "Ces options personnalisent SaruLingo, pas le thème général de Discord.",
+      "steps": [
+        "Dans Apparence, clique sur l’un des vingt cercles pour choisir un thème. Le choix est enregistré.",
+        "Active Mode compact pour un panneau étroit, des onglets sur deux lignes et des contrôles resserrés. Désactive-le pour retrouver le mode normal.",
+        "Dans Boutons, garde les boutons neutres, applique le thème du plugin ou choisis un thème indépendant.",
+        "Déplie Fond personnalisé et importe une image, un GIF ou une vidéo locale. Images/GIF : jusqu’à 25 Mo ; MP4/WebM : jusqu’à 250 Mo, selon les codecs disponibles.",
+        "Ajuste le cadrage, la position, le zoom, le miroir, la luminosité, le flou et l’opacité. Pour la vidéo, règle aussi la vitesse et les bornes de boucle.",
+        "Enregistre jusqu’à 8 favoris dans la limite de 500 Mo au total, utilise le mode économie ou l’aperçu plein panneau. Échap quitte cet aperçu."
+      ],
+      "note": "Les médias restent sur cet ordinateur. Les vidéos sont muettes et se mettent en pause quand le panneau est fermé ou masqué. Replier les contrôles ne supprime pas le fond.",
+      "image": "appearance",
+      "extra": "compact"
+    },
+    {
+      "id": "backup",
+      "title": "Sauvegarder et restaurer",
+      "intro": "Une sauvegarde JSON permet de transférer ou de retrouver les réglages du plugin.",
+      "steps": [
+        "Dans Profils, repère la zone de sauvegarde. Exporte le JSON et conserve-le dans un dossier que tu retrouveras.",
+        "Pour restaurer, importe le fichier, lis son récapitulatif puis valide l’application.",
+        "Annuler la restauration recharge l’état précédent disponible. Les opérations groupées conservent aussi un état précédent.",
+        "Profils, règles de salon/personne, mots, glossaires et préférences visuelles sont inclus.",
+        "Les clés et jetons des services, le cache et les fichiers image/GIF/vidéo sont exclus. Sur un autre ordinateur, réimporte tes médias et renseigne les identifiants nécessaires."
+      ],
+      "note": "Le JSON SaruLingo ne restaure pas le micro, les raccourcis ni le fond général de Discord. Les sauvegardes de l’installateur sont distinctes. Un JSON peut contenir ton vocabulaire et des identifiants de salons.",
+      "image": "backup"
+    },
+    {
+      "id": "fix",
+      "title": "Dépannage rapide",
+      "intro": "Vérifie le symptôme avant de réinstaller ou de tout remettre à zéro.",
+      "steps": [
+        "Pas de boutons : dans Boutons, choisis un nombre supérieur à zéro et ouvre une zone de saisie prise en charge.",
+        "Pas de traduction reçue : vérifie l’activation, la cible, le profil du serveur, les exclusions de salon/personne et l’option des bots.",
+        "Mauvaise langue ou impression de remise à zéro : vérifie le profil affiché et l’origine des champs. Une exception de publication peut primer sur le forum.",
+        "Langue indisponible : choisis une langue proposée par le service courant. Revérifie cibles et boutons après un changement de service.",
+        "Traduction en panne : réessaie, vérifie connexion et service. DeepL et Kagi demandent des identifiants adaptés ; un lien de recherche Kagi n’est pas un identifiant de traduction.",
+        "Sources introuvables : utilise l’installateur à jour et lis sa récupération proposée. Discord ne démarre plus : choisis Réparer pour le bon client et garde les journaux."
+      ],
+      "note": "Le texte traduisible est transmis au fournisseur choisi ; les médias de personnalisation restent locaux. Pour signaler un problème, donne l’erreur et les étapes suivies, sans clé ni jeton."
+    }
+  ]
+}

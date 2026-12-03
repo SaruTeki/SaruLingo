@@ -1,0 +1,1052 @@
+[
+  [
+    "Modification utilisee (1 ou 2)",
+    "Choose your mod (1 or 2)",
+    "Mod auswählen (1 oder 2)",
+    "Elige la modificación (1 o 2)",
+    "Escolha seu mod (1 ou 2)"
+  ],
+  [
+    "Choix de modification invalide.",
+    "Invalid mod choice.",
+    "Ungültige Mod-Auswahl.",
+    "Modificación no válida.",
+    "Escolha de mod inválida."
+  ],
+  [
+    "1. Installer la modification choisie et SaruLingo",
+    "1. Install the selected mod and SaruLingo",
+    "1. Gewählten Mod und SaruLingo installieren",
+    "1. Instalar la modificación y SaruLingo",
+    "1. Instale o mod selecionado e SaruLingo"
+  ],
+  [
+    "2. Ajouter ou mettre a jour seulement SaruLingo",
+    "2. Add or update SaruLingo only",
+    "2. Nur SaruLingo hinzufügen oder aktualisieren",
+    "2. Añadir o actualizar solo SaruLingo",
+    "2. Adicione ou atualize apenas SaruLingo"
+  ],
+  [
+    "3. Reparer le demarrage de Discord",
+    "3. Repair Discord startup",
+    "3. Discord-Start reparieren",
+    "3. Reparar el inicio de Discord",
+    "3. Repare a inicialização do Discord"
+  ],
+  [
+    "Action (1, 2 ou 3)",
+    "Action (1, 2 or 3)",
+    "Aktion (1, 2 oder 3)",
+    "Acción (1, 2 o 3)",
+    "Ação (1, 2 ou 3)"
+  ],
+  [
+    "Action invalide.",
+    "Invalid action.",
+    "Ungültige Aktion.",
+    "Acción no válida.",
+    "Ação inválida."
+  ],
+  [
+    "Version Discord (1, 2 ou 3)",
+    "Discord version (1, 2 or 3)",
+    "Discord-Version (1, 2 oder 3)",
+    "Versión de Discord (1, 2 o 3)",
+    "Versão Discord (1, 2 ou 3)"
+  ],
+  [
+    "Choix Discord invalide.",
+    "Invalid Discord choice.",
+    "Ungültige Discord-Auswahl.",
+    "Selección de Discord no válida.",
+    "Escolha inválida do Discord."
+  ],
+  [
+    "Cette version Discord n est pas installee. Aucun fichier modifie.",
+    "This Discord version is not installed. No files changed.",
+    "Diese Discord-Version ist nicht installiert. Keine Dateien geändert.",
+    "Esta versión de Discord no está instalada. No se modificó ningún archivo.",
+    "Esta versão do Discord não está instalada. Nenhum arquivo foi alterado."
+  ],
+  [
+    "[installe]",
+    "[installed]",
+    "[installiert]",
+    "[instalado]",
+    "[instalado]"
+  ],
+  [
+    "[absent]",
+    "[not installed]",
+    "[nicht installiert]",
+    "[no instalado]",
+    "[não instalado]"
+  ],
+  [
+    "Appuie sur Entree une fois Discord ferme",
+    "Press Enter once Discord is fully closed",
+    "Nach dem vollständigen Schließen von Discord Enter drücken",
+    "Pulsa Intro cuando Discord esté cerrado completamente",
+    "Pressione Enter quando o Discord estiver totalmente fechado"
+  ],
+  [
+    "Ferme completement ",
+    "Completely close ",
+    "Vollständig schließen: ",
+    "Cierra completamente ",
+    "Completamente perto "
+  ],
+  [
+    ", y compris son icone pres de l horloge Windows.",
+    ", including its icon next to the Windows clock.",
+    ", einschließlich des Symbols neben der Windows-Uhr.",
+    ", incluido su icono junto al reloj de Windows.",
+    ", incluindo seu ícone próximo ao relógio do Windows."
+  ],
+  [
+    "Micro, raccourcis, apparence et reglages Equicord sauvegardes avant la compilation.",
+    "Microphone, keybinds, appearance and mod settings backed up before building.",
+    "Mikrofon, Tastenkürzel, Darstellung und Mod-Einstellungen vor dem Build gesichert.",
+    "Micrófono, atajos, apariencia y ajustes guardados antes de compilar.",
+    "Backup de configurações de microfone, teclas, aparência e mod antes da construção."
+  ],
+  [
+    "Les informations de la compilation active sont indisponibles. Recherche des sources sur les disques.",
+    "Active build information unavailable. Searching disks for sources.",
+    "Informationen zum aktiven Build fehlen. Quellen werden auf den Laufwerken gesucht.",
+    "No hay información de la compilación activa. Buscando fuentes en los discos.",
+    "Informações de compilação ativa indisponíveis. Procurando fontes em discos."
+  ],
+  [
+    "Recherche automatique : ",
+    "Automatic search: ",
+    "Automatische Suche: ",
+    "Búsqueda automática: ",
+    "Pesquisa automática: "
+  ],
+  [
+    " dossiers examines...",
+    " folders checked...",
+    " Ordner geprüft...",
+    " carpetas examinadas...",
+    " pastas verificadas..."
+  ],
+  [
+    "Limite de recherche atteinte. Les dossiers deja trouves sont conserves.",
+    "Search limit reached. Previously found folders are kept.",
+    "Suchlimit erreicht. Bereits gefundene Ordner bleiben erhalten.",
+    "Límite de búsqueda alcanzado. Se conservan las carpetas encontradas.",
+    "Limite de pesquisa atingido. As pastas encontradas anteriormente são mantidas."
+  ],
+  [
+    "Plusieurs copies Equicord compatibles ont ete trouvees automatiquement.",
+    "Multiple compatible source copies were found.",
+    "Mehrere kompatible Quellkopien gefunden.",
+    "Se encontraron varias copias compatibles de las fuentes.",
+    "Várias cópias de origem compatíveis foram encontradas."
+  ],
+  [
+    "Numero de la copie contenant ton autre plugin (aucun chemin a saisir)",
+    "Number of the copy containing your other plugins (no path needed)",
+    "Nummer der Kopie mit deinen anderen Plugins (kein Pfad nötig)",
+    "Número de la copia con tus otros plugins (sin escribir rutas)",
+    "Número da cópia que contém seus outros plug-ins (nenhum caminho necessário)"
+  ],
+  [
+    "Selection de sources invalide.",
+    "Invalid source selection.",
+    "Ungültige Quellenauswahl.",
+    "Selección de fuentes no válida.",
+    "Seleção de fonte inválida."
+  ],
+  [
+    "Le plugin integre est absent ou incomplet. Telecharge de nouveau le .cmd.",
+    "Embedded plugin missing or incomplete. Download the CMD again.",
+    "Eingebettetes Plugin fehlt oder ist unvollständig. CMD erneut herunterladen.",
+    "El plugin integrado falta o está incompleto. Descarga de nuevo el CMD.",
+    "Plug-in incorporado ausente ou incompleto. Baixe o CMD novamente."
+  ],
+  [
+    "Archive integree endommagee. Installation arretee.",
+    "Embedded archive damaged. Installation stopped.",
+    "Eingebettetes Archiv beschädigt. Installation gestoppt.",
+    "Archivo integrado dañado. Instalación detenida.",
+    "Arquivo incorporado danificado. A instalação foi interrompida."
+  ],
+  [
+    "Chemin non autorise dans le plugin integre.",
+    "Unauthorized path in the embedded plugin.",
+    "Unzulässiger Pfad im eingebetteten Plugin.",
+    "Ruta no permitida en el plugin integrado.",
+    "Caminho não autorizado no plugin incorporado."
+  ],
+  [
+    "Le plugin integre est incomplet.",
+    "The embedded plugin is incomplete.",
+    "Das eingebettete Plugin ist unvollständig.",
+    "El plugin integrado está incompleto.",
+    "O plugin incorporado está incompleto."
+  ],
+  [
+    "Ce dossier ne contient pas des sources de la modification choisie completes.",
+    "This folder does not contain complete sources for the selected mod.",
+    "Dieser Ordner enthält keine vollständigen Quellen des gewählten Mods.",
+    "Esta carpeta no contiene las fuentes completas de la modificación elegida.",
+    "Esta pasta não contém fontes completas do mod selecionado."
+  ],
+  [
+    "Le dossier fourni ne contient pas les sources de la modification choisie attendues.",
+    "The supplied folder does not contain the expected mod sources.",
+    "Der angegebene Ordner enthält nicht die erwarteten Mod-Quellen.",
+    "La carpeta indicada no contiene las fuentes esperadas.",
+    "A pasta fornecida não contém as fontes de mod esperadas."
+  ],
+  [
+    "Recherche automatique des sources de la modification choisie, sans selection de dossier...",
+    "Automatically finding the selected mod sources, no folder selection needed...",
+    "Quellen des gewählten Mods werden automatisch gesucht...",
+    "Buscando automáticamente las fuentes de la modificación elegida...",
+    "Encontrar automaticamente as fontes de mod selecionadas, sem necessidade de seleção de pasta..."
+  ],
+  [
+    "Recherche etendue sur les disques locaux. Cela peut prendre quelques minutes.",
+    "Extended search on local disks. This may take a few minutes.",
+    "Erweiterte Suche auf lokalen Laufwerken. Dies kann einige Minuten dauern.",
+    "Búsqueda ampliada en discos locales. Puede tardar unos minutos.",
+    "Pesquisa estendida em discos locais. Isso pode levar alguns minutos."
+  ],
+  [
+    "Aucune source Equicord compatible trouvee sur les disques locaux. Les sources peuvent avoir ete supprimees ou etre sur un disque debranche. Aucune nouvelle copie ne remplace ton plugin personnalise.",
+    "No compatible mod sources found. They may have been deleted or be on a disconnected drive. Your custom plugins will not be replaced.",
+    "Keine kompatiblen Mod-Quellen gefunden. Sie wurden möglicherweise gelöscht oder liegen auf einem getrennten Laufwerk. Eigene Plugins werden nicht ersetzt.",
+    "No se encontraron fuentes compatibles. Pueden haberse eliminado o estar en una unidad desconectada. No se reemplazarán tus plugins personalizados.",
+    "Nenhuma fonte de mod compatível encontrada. Eles podem ter sido excluídos ou estar em uma unidade desconectada. Seus plug-ins personalizados não serão substituídos."
+  ],
+  [
+    "Plugins personnalises a conserver : ",
+    "Custom plugins to preserve: ",
+    "Zu erhaltende eigene Plugins: ",
+    "Plugins personalizados que conservar: ",
+    "Plug-ins personalizados para preservar: "
+  ],
+  [
+    "Sources conservees : ",
+    "Sources kept: ",
+    "Beibehaltene Quellen: ",
+    "Fuentes conservadas: ",
+    "Fontes mantidas: "
+  ],
+  [
+    "Installation des dependances ",
+    "Installing dependencies for ",
+    "Abhängigkeiten werden installiert: ",
+    "Instalando dependencias de ",
+    "Instalando dependências para "
+  ],
+  [
+    "Compilation ",
+    "Building ",
+    "Build: ",
+    "Compilando ",
+    "Edifício "
+  ],
+  [
+    " avec tes plugins existants...",
+    " with your existing plugins...",
+    " mit deinen vorhandenen Plugins...",
+    " con tus plugins existentes...",
+    " com seus plug-ins existentes..."
+  ],
+  [
+    " utilise la meme compilation : ferme-le aussi avant la mise a jour.",
+    " shares this build: close it before updating too.",
+    " verwendet denselben Build: vor dem Update ebenfalls schließen.",
+    " comparte esta compilación: ciérralo también antes de actualizar.",
+    " compartilha esta compilação: feche-a antes de atualizar também."
+  ],
+  [
+    "Lance ce .cmd normalement, sans Executer en tant qu administrateur.",
+    "Run this CMD normally, not as administrator.",
+    "CMD normal starten, nicht als Administrator.",
+    "Ejecuta este CMD normalmente, no como administrador.",
+    "Execute este CMD normalmente, não como administrador."
+  ],
+  [
+    "Discord desktop est introuvable dans LocalAppData. Cet installateur est destine a Discord Windows classique.",
+    "Discord Desktop was not found in LocalAppData. This installer supports classic Discord for Windows.",
+    "Discord Desktop wurde nicht in LocalAppData gefunden. Unterstützt wird das klassische Discord für Windows.",
+    "No se encontró Discord Desktop en LocalAppData. Este instalador es para Discord clásico de Windows.",
+    "Discord Desktop não foi encontrado em LocalAppData. Este instalador oferece suporte ao Discord clássico para Windows."
+  ],
+  [
+    "Dossier de sources deja present mais incompatible. Aucun remplacement automatique.",
+    "Source folder already exists but is incompatible. No automatic replacement.",
+    "Quellordner vorhanden, aber inkompatibel. Kein automatisches Ersetzen.",
+    "La carpeta de fuentes existe pero es incompatible. No se reemplazará automáticamente.",
+    "A pasta de origem já existe, mas é incompatível. Sem substituição automática."
+  ],
+  [
+    "La mise a jour seule necessite une installation personnalisee chargeant ces sources. Choisis Installer pour une installation standard.",
+    "Update-only requires a custom installation already loading these sources. Choose Install for a standard installation.",
+    "Nur aktualisieren erfordert eine angepasste Installation mit diesen Quellen. Bei einer Standardinstallation Installieren wählen.",
+    "Solo actualizar requiere una instalación personalizada que use estas fuentes. Para una instalación estándar, elige Instalar.",
+    "Somente atualização requer uma instalação personalizada que já carregue essas fontes. Escolha Instalar para uma instalação padrão."
+  ],
+  [
+    "La version de pnpm est absente de package.json.",
+    "The pnpm version is missing from package.json.",
+    "Die pnpm-Version fehlt in package.json.",
+    "Falta la versión de pnpm en package.json.",
+    "A versão pnpm está faltando em package.json."
+  ],
+  [
+    "SaruLingo est absent de la compilation. Aucune injection lancee.",
+    "SaruLingo is missing from the build. No injection performed.",
+    "SaruLingo fehlt im Build. Keine Injection ausgeführt.",
+    "SaruLingo no está en la compilación. No se realizó ninguna inyección.",
+    "SaruLingo está faltando na compilação. Nenhuma injeção realizada."
+  ],
+  [
+    "Discord utilise deja ces sources. Mise a jour sans reinjection.",
+    "Discord already uses these sources. Updating without reinjection.",
+    "Discord verwendet bereits diese Quellen. Update ohne erneute Injection.",
+    "Discord ya usa estas fuentes. Actualizando sin reinyección.",
+    "O Discord já usa essas fontes. Atualizando sem reinjeção."
+  ],
+  [
+    "L installateur est termine mais le chargeur Discord ne pointe pas vers ces sources. Consulte le journal.",
+    "The loader does not point to these sources. Check the log.",
+    "Der Loader verweist nicht auf diese Quellen. Protokoll prüfen.",
+    "El cargador no apunta a estas fuentes. Consulta el registro.",
+    "O carregador não aponta para essas fontes. Verifique o registro."
+  ],
+  [
+    "Installation terminee. Relance Discord.",
+    "Installation complete. Restart Discord.",
+    "Installation abgeschlossen. Discord neu starten.",
+    "Instalación terminada. Reinicia Discord.",
+    "Instalação concluída. Reinicie o Discord."
+  ],
+  [
+    "SaruLingo est active, Translate d origine est desactive.",
+    "SaruLingo is enabled; the original Translate plugin is disabled.",
+    "SaruLingo ist aktiviert; das ursprüngliche Translate-Plugin ist deaktiviert.",
+    "SaruLingo está activado; el Translate original está desactivado.",
+    "SaruLingo está habilitado; o plugin Tradutor original está desabilitado."
+  ],
+  [
+    "Tes langues et ton service Translate sont repris si SaruLingo n avait pas encore de reglages.",
+    "Existing Translate languages and provider are reused if SaruLingo had no settings yet.",
+    "Vorhandene Translate-Sprachen und Dienst werden übernommen, falls SaruLingo noch keine Einstellungen hatte.",
+    "Se reutilizan los idiomas y el servicio de Translate si SaruLingo no tenía ajustes.",
+    "Os idiomas e provedores de tradução existentes serão reutilizados se o SaruLingo ainda não tiver configurações."
+  ],
+  [
+    "Ton autre plugin personnalise reste dans les sources compilees.",
+    "Your other custom plugins remain in the compiled sources.",
+    "Deine anderen eigenen Plugins bleiben im Build enthalten.",
+    "Tus otros plugins personalizados se conservan en la compilación.",
+    "Seus outros plugins personalizados permanecem nas fontes compiladas."
+  ],
+  [
+    "Sauvegardes et journal : ",
+    "Backups and log: ",
+    "Sicherungen und Protokoll: ",
+    "Copias y registro: ",
+    "Backups e registro: "
+  ],
+  [
+    "Journal et sauvegardes disponibles dans : ",
+    "Log and backups available at: ",
+    "Protokoll und Sicherungen unter: ",
+    "Registro y copias disponibles en: ",
+    "Log e backups disponíveis em: "
+  ],
+  [
+    "Conserve ton dossier de sources de la modification choisie, Discord charge cette compilation.",
+    "Keep the selected mod's source folder; Discord loads this build.",
+    "Quellordner des gewählten Mods behalten; Discord lädt diesen Build.",
+    "Conserva la carpeta de fuentes; Discord carga esta compilación.",
+    "Mantenha a pasta de origem do mod selecionado; Discord carrega esta compilação."
+  ],
+  [
+    "Installation arretee : ",
+    "Installation stopped: ",
+    "Installation gestoppt: ",
+    "Instalación detenida: ",
+    "Instalação interrompida: "
+  ],
+  [
+    "Compilation precedente restauree apres echec.",
+    "Previous build restored after failure.",
+    "Vorheriger Build nach Fehler wiederhergestellt.",
+    "Se restauró la compilación anterior tras el error.",
+    "Compilação anterior restaurada após falha."
+  ],
+  [
+    "Le retour de compilation demande une restauration depuis la sauvegarde indiquee ci-dessous.",
+    "Restore the previous build from the backup below.",
+    "Vorherigen Build aus der unten genannten Sicherung wiederherstellen.",
+    "Restaura la compilación anterior desde la copia indicada abajo.",
+    "Restaure a compilação anterior do backup abaixo."
+  ],
+  [
+    "La compilation est installee. Active SaruLingo manuellement dans Equicord > Plugins et desactive Translate.",
+    "The build is installed. Enable SaruLingo in your mod's Plugins settings and disable Translate.",
+    "Build installiert. SaruLingo in den Plugin-Einstellungen aktivieren und Translate deaktivieren.",
+    "Compilación instalada. Activa SaruLingo en los ajustes de plugins y desactiva Translate.",
+    "A compilação está instalada. Ative o SaruLingo nas configurações de plug-ins do seu mod e desative o Traduzir."
+  ],
+  [
+    "Aucun autre dossier de plugin n est supprime. Corrige l erreur puis relance.",
+    "No other plugin folder was deleted. Fix the error and run again.",
+    "Kein anderer Plugin-Ordner wurde gelöscht. Fehler beheben und erneut starten.",
+    "No se eliminó ninguna otra carpeta de plugins. Corrige el error y vuelve a ejecutar.",
+    "Nenhuma outra pasta de plugin foi excluída. Corrija o erro e execute novamente."
+  ],
+  [
+    "L archive Discord d origine est absente. Mise a jour annulee avant toute modification.",
+    "Original Discord archive missing. Update cancelled before changes.",
+    "Originales Discord-Archiv fehlt. Update vor Änderungen abgebrochen.",
+    "Falta el archivo original de Discord. Actualización cancelada antes de modificar archivos.",
+    "Arquivo original do Discord ausente. Atualização cancelada antes das alterações."
+  ],
+  [
+    "L archive Discord d origine est invalide : ",
+    "The original Discord archive is invalid: ",
+    "Das originale Discord-Archiv ist ungültig: ",
+    "El archivo original de Discord no es válido: ",
+    "O arquivo original do Discord é inválido: "
+  ],
+  [
+    " Aucune compilation ni injection ne doit etre lancee dans cet etat.",
+    " Building and injection are blocked in this state.",
+    " Build und Injection sind in diesem Zustand gesperrt.",
+    " La compilación e inyección están bloqueadas en este estado.",
+    " A construção e a injeção estão bloqueadas neste estado."
+  ],
+  [
+    "Format ASAR invalide.",
+    "Invalid ASAR format.",
+    "Ungültiges ASAR-Format.",
+    "Formato ASAR no válido.",
+    "Formato ASAR inválido."
+  ],
+  [
+    "En tete ASAR invalide.",
+    "Invalid ASAR header.",
+    "Ungültiger ASAR-Header.",
+    "Cabecera ASAR no válida.",
+    "Cabeçalho ASAR inválido."
+  ],
+  [
+    "Paquet Discord absent.",
+    "Discord package missing.",
+    "Discord-Paket fehlt.",
+    "Falta el paquete de Discord.",
+    "Pacote Discord ausente."
+  ],
+  [
+    "Archive incomplete.",
+    "Incomplete archive.",
+    "Unvollständiges Archiv.",
+    "Archivo incompleto.",
+    "Arquivo incompleto."
+  ],
+  [
+    "Point de demarrage Discord invalide.",
+    "Invalid Discord entry point.",
+    "Ungültiger Discord-Einstiegspunkt.",
+    "Punto de inicio de Discord no válido.",
+    "Ponto de entrada do Discord inválido."
+  ],
+  [
+    "Demarrage Discord absent.",
+    "Discord entry point missing.",
+    "Discord-Einstiegspunkt fehlt.",
+    "Falta el punto de inicio de Discord.",
+    "Ponto de entrada do Discord ausente."
+  ],
+  [
+    "Demarrage Discord incomplet.",
+    "Incomplete Discord entry point.",
+    "Unvollständiger Discord-Einstiegspunkt.",
+    "Punto de inicio de Discord incompleto.",
+    "Ponto de entrada incompleto do Discord."
+  ],
+  [
+    "Le faux original renvoie vers Equicord et bloque Discord.",
+    "The fake original redirects to a mod and blocks Discord.",
+    "Das falsche Original verweist auf einen Mod und blockiert Discord.",
+    "El falso original redirige a una modificación y bloquea Discord.",
+    "O original falso redireciona para um mod e bloqueia o Discord."
+  ],
+  [
+    "Chemin de lancement inattendu.",
+    "Unexpected launch path.",
+    "Unerwarteter Startpfad.",
+    "Ruta de inicio inesperada.",
+    "Caminho de lançamento inesperado."
+  ],
+  [
+    "Chemin du lanceur inattendu.",
+    "Unexpected loader path.",
+    "Unerwarteter Loader-Pfad.",
+    "Ruta del cargador inesperada.",
+    "Caminho inesperado do carregador."
+  ],
+  [
+    "Compilation du lanceur absente.",
+    "Loader build missing.",
+    "Loader-Build fehlt.",
+    "Falta la compilación del cargador.",
+    "Compilação do carregador ausente."
+  ],
+  [
+    "Une autre modification est deja installee. Choisis celle-ci ou retire-la avec son installateur officiel.",
+    "Another mod is already installed. Select it or remove it using its official installer.",
+    "Ein anderer Mod ist bereits installiert. Diesen auswählen oder mit dessen offiziellem Installer entfernen.",
+    "Ya hay otra modificación instalada. Elígela o elimínala con su instalador oficial.",
+    "Outro mod já está instalado. Selecione-o ou remova-o usando seu instalador oficial."
+  ],
+  [
+    "Sauvegarde du lanceur deja presente.",
+    "Loader backup already exists.",
+    "Loader-Sicherung bereits vorhanden.",
+    "La copia del cargador ya existe.",
+    "O backup do carregador já existe."
+  ],
+  [
+    "Retour arriere interrompu : chemin inattendu.",
+    "Rollback stopped: unexpected path.",
+    "Rücksetzung gestoppt: unerwarteter Pfad.",
+    "Restauración detenida: ruta inesperada.",
+    "A reversão foi interrompida: caminho inesperado."
+  ],
+  [
+    "Retour arriere interrompu : lien inattendu.",
+    "Rollback stopped: unexpected link.",
+    "Rücksetzung gestoppt: unerwartete Verknüpfung.",
+    "Restauración detenida: enlace inesperado.",
+    "A reversão foi interrompida: link inesperado."
+  ],
+  [
+    "Echec de l installation du lanceur : ancien lanceur restaure.",
+    "Loader installation failed: previous loader restored.",
+    "Loader-Installation fehlgeschlagen: vorheriger Loader wiederhergestellt.",
+    "Falló la instalación del cargador: se restauró el anterior.",
+    "Falha na instalação do carregador: carregador anterior restaurado."
+  ],
+  [
+    "Aucune archive d origine valide ni sauvegarde verifiee pour cette version Discord. Reparation arretee sans reinitialisation ni remplacement du lanceur.",
+    "No valid original or verified backup for this Discord version. Repair stopped without resetting settings or replacing the loader.",
+    "Kein gültiges Original und keine geprüfte Sicherung für diese Discord-Version. Reparatur ohne Zurücksetzen oder Loader-Austausch gestoppt.",
+    "No hay un original válido ni copia verificada para esta versión de Discord. Reparación detenida sin restablecer ajustes ni reemplazar el cargador.",
+    "Nenhum backup original ou verificado válido para esta versão do Discord. O reparo foi interrompido sem redefinir as configurações ou substituir o carregador."
+  ],
+  [
+    "Discord restaure sans modification. Relance Installer pour remettre la modification choisie.",
+    "Discord restored without a mod. Run Install to add the selected mod again.",
+    "Discord ohne Mod wiederhergestellt. Installieren ausführen, um den Mod erneut hinzuzufügen.",
+    "Discord restaurado sin modificación. Ejecuta Instalar para añadirla de nuevo.",
+    "Discord restaurado sem mod. Execute Instalar para adicionar o mod selecionado novamente."
+  ],
+  [
+    "Lanceur repare. Tes parametres sont conserves. Tu peux relancer Discord.",
+    "Loader repaired. Settings preserved. You can restart Discord.",
+    "Loader repariert. Einstellungen beibehalten. Discord kann neu gestartet werden.",
+    "Cargador reparado. Ajustes conservados. Ya puedes reiniciar Discord.",
+    "Carregador reparado. Configurações preservadas. Você pode reiniciar o Discord."
+  ],
+  [
+    "Verification reussie : archive integree intacte, sources du plugin disponibles.",
+    "Verification passed: embedded archive intact, plugin sources available.",
+    "Prüfung erfolgreich: eingebettetes Archiv intakt, Plugin-Quellen verfügbar.",
+    "Verificación correcta: archivo integrado intacto y fuentes disponibles.",
+    "Verificação aprovada: arquivo incorporado intacto, fontes de plugins disponíveis."
+  ],
+  [
+    "Fichiers du plugin : ",
+    "Plugin files: ",
+    "Plugin-Dateien: ",
+    "Archivos del plugin: ",
+    "Arquivos de plug-in: "
+  ],
+  [
+    "Aucun telechargement, aucune compilation, aucune injection.",
+    "No download, build or injection.",
+    "Kein Download, Build oder Injection.",
+    "Sin descargas, compilación ni inyección.",
+    "Sem download, compilação ou injeção."
+  ],
+  [
+    "Node.js 22 ou plus recent est necessaire. Mets Node.js a jour puis relance.",
+    "Node.js 22 or later is required. Update Node.js and run again.",
+    "Node.js 22 oder neuer erforderlich. Node.js aktualisieren und erneut starten.",
+    "Se necesita Node.js 22 o posterior. Actualízalo y vuelve a ejecutar.",
+    "É necessário Node.js 22 ou posterior. Atualize o Node.js e execute novamente."
+  ],
+  [
+    "npm est introuvable. Reinstalle Node.js LTS avec npm.",
+    "npm not found. Reinstall Node.js LTS with npm.",
+    "npm nicht gefunden. Node.js LTS mit npm erneut installieren.",
+    "No se encontró npm. Reinstala Node.js LTS con npm.",
+    "npm não encontrado. Reinstale o Node.js LTS com npm."
+  ],
+  [
+    "Reparation locale de pnpm ",
+    "Repairing local pnpm ",
+    "Lokales pnpm reparieren: ",
+    "Reparando pnpm local ",
+    "Reparando pnpm local "
+  ],
+  [
+    "Preparation locale de pnpm ",
+    "Preparing local pnpm ",
+    "Lokales pnpm vorbereiten: ",
+    "Preparando pnpm local ",
+    "Preparando pnpm local "
+  ],
+  [
+    "Le lanceur pnpm est absent apres preparation. Aucune compilation lancee.",
+    "pnpm launcher missing after setup. No build started.",
+    "pnpm-Startdatei fehlt nach Einrichtung. Kein Build gestartet.",
+    "Falta el lanzador de pnpm tras prepararlo. No se inició la compilación.",
+    "Lançador pnpm ausente após a configuração. Nenhuma compilação foi iniciada."
+  ],
+  [
+    "La verification de pnpm a echoue. Aucune compilation lancee.",
+    "pnpm verification failed. No build started.",
+    "pnpm-Prüfung fehlgeschlagen. Kein Build gestartet.",
+    "Falló la verificación de pnpm. No se inició la compilación.",
+    "A verificação do pnpm falhou. Nenhuma compilação foi iniciada."
+  ],
+  [
+    " verifie.",
+    " verified.",
+    " geprüft.",
+    " verificado.",
+    " verificado."
+  ],
+  [
+    "Commande interrompue (code ",
+    "Command failed (code ",
+    "Befehl fehlgeschlagen (Code ",
+    "Comando interrumpido (código ",
+    "Comando falhou (código "
+  ],
+  [
+    "Lien de dossier non pris en charge : ",
+    "Unsupported directory link: ",
+    "Nicht unterstützte Ordnerverknüpfung: ",
+    "Enlace de carpeta no admitido: ",
+    "Link de diretório não suportado: "
+  ],
+  [
+    "Installe ",
+    "Install ",
+    "Installiere ",
+    "Instala ",
+    "Instalar "
+  ],
+  [
+    " puis relance ce fichier. WinGet est indisponible sur ce PC.",
+    " then run this file again. WinGet is unavailable on this PC.",
+    " und starte diese Datei erneut. WinGet ist auf diesem PC nicht verfügbar.",
+    " y vuelve a ejecutar este archivo. WinGet no está disponible en este equipo.",
+    " em seguida, execute este arquivo novamente. WinGet não está disponível neste PC."
+  ],
+  [
+    "Installation de ",
+    "Installing ",
+    "Installieren: ",
+    "Instalando ",
+    "Instalando "
+  ],
+  [
+    " avec WinGet...",
+    " using WinGet...",
+    " mit WinGet...",
+    " con WinGet...",
+    " usando WinGet..."
+  ],
+  [
+    " vient d'etre installe. Ferme cette fenetre puis relance le .cmd.",
+    " was installed. Close this window and run the CMD again.",
+    " wurde installiert. Fenster schließen und CMD erneut starten.",
+    " se ha instalado. Cierra esta ventana y vuelve a ejecutar el CMD.",
+    " foi instalado. Feche esta janela e execute o CMD novamente."
+  ],
+  [
+    "Chemin de compilation inattendu.",
+    "Unexpected build path.",
+    "Unerwarteter Build-Pfad.",
+    "Ruta de compilación inesperada.",
+    "Caminho de construção inesperado."
+  ],
+  [
+    "Reglages Equicord illisibles. Le fichier original reste intact.",
+    "Mod settings unreadable. Original file left intact.",
+    "Mod-Einstellungen unlesbar. Originaldatei unverändert.",
+    "No se pueden leer los ajustes. El archivo original permanece intacto.",
+    "Configurações do mod ilegíveis. Arquivo original deixado intacto."
+  ],
+  [
+    "Reglages Equicord invalides.",
+    "Invalid mod settings.",
+    "Ungültige Mod-Einstellungen.",
+    "Ajustes de la modificación no válidos.",
+    "Configurações de mod inválidas."
+  ],
+  [
+    "Reglages des plugins invalides.",
+    "Invalid plugin settings.",
+    "Ungültige Plugin-Einstellungen.",
+    "Ajustes de plugins no válidos.",
+    "Configurações de plug-in inválidas."
+  ],
+  [
+    "Reglages Translate invalides.",
+    "Invalid Translate settings.",
+    "Ungültige Translate-Einstellungen.",
+    "Ajustes de Translate no válidos.",
+    "Configurações de tradução inválidas."
+  ],
+  [
+    "SaruLingo active. Translate d origine desactive. Autres reglages conserves.",
+    "SaruLingo enabled. Original Translate disabled. Other settings preserved.",
+    "SaruLingo aktiviert. Ursprüngliches Translate deaktiviert. Andere Einstellungen beibehalten.",
+    "SaruLingo activado. Translate original desactivado. Otros ajustes conservados.",
+    "SaruLingo ativado. Tradução original desativada. Outras configurações preservadas."
+  ],
+  [
+    " - par SaruTeki_",
+    " - by SaruTeki_",
+    " - von SaruTeki_",
+    " - por SaruTeki_",
+    " - por SaruTeki_"
+  ],
+  [
+    "Appuie sur Entree pour fermer",
+    "Press Enter to close",
+    "Zum Schliessen Eingabetaste drucken",
+    "Pulsa Intro para cerrar",
+    "Pressione Enter para fechar"
+  ],
+  [
+    "Demarrage invalide. Reparation avec une sauvegarde verifiee avant la mise a jour.",
+    "Invalid startup files. Repairing from a verified backup before updating.",
+    "Ungültige Startdateien. Reparatur aus einer geprüften Sicherung vor dem Update.",
+    "Archivos de inicio no válidos. Reparando desde una copia verificada antes de actualizar.",
+    "Arquivos de inicialização inválidos. Reparando com um backup verificado antes da atualização."
+  ],
+  [
+    "Reparation impossible sans archive valide de cette version. Aucune mise a jour du plugin effectuee.",
+    "Repair requires a valid original archive for this version. The plugin has not been updated.",
+    "Die Reparatur benötigt ein gültiges Originalarchiv dieser Version. Das Plugin wurde nicht aktualisiert.",
+    "La reparación requiere un archivo original válido de esta versión. El plugin no se ha actualizado.",
+    "A reparação requer um arquivo original válido desta versão. O plugin não foi atualizado."
+  ],
+  [
+    "Recuperation arretee : les sources de tes plugins personnalises sont manquantes. La compilation active reste intacte.",
+    "Recovery stopped: custom plugin sources are missing. Your active build is unchanged.",
+    "Wiederherstellung gestoppt: Quellen eigener Plugins fehlen. Die aktive Version bleibt unveraendert.",
+    "Recuperacion detenida: faltan las fuentes de plugins personalizados. La compilacion activa no cambia.",
+    "Recuperacao interrompida: fontes de plugins personalizados ausentes. A compilacao ativa permanece intacta."
+  ],
+  [
+    "Les fichiers sources sont absents. Les reglages et themes seront conserves. Les plugins personnalises sans sources ne peuvent pas etre reconstruits.",
+    "Source files are missing. Settings and themes will be preserved. Custom plugins without sources cannot be rebuilt.",
+    "Quelldateien fehlen. Einstellungen und Themes bleiben erhalten. Eigene Plugins ohne Quellen koennen nicht neu erstellt werden.",
+    "Faltan los archivos fuente. Se conservaran ajustes y temas. Los plugins personalizados sin fuentes no se pueden reconstruir.",
+    "Arquivos fonte ausentes. Configuracoes e temas serao preservados. Plugins personalizados sem fontes nao podem ser reconstruidos."
+  ],
+  [
+    "1. Recuperer les sources officielles et ajouter SaruLingo",
+    "1. Recover official sources and add SaruLingo",
+    "1. Offizielle Quellen wiederherstellen und SaruLingo hinzufuegen",
+    "1. Recuperar fuentes oficiales y agregar SaruLingo",
+    "1. Recuperar fontes oficiais e adicionar SaruLingo"
+  ],
+  [
+    "2. Annuler sans modifier Discord",
+    "2. Cancel without changing Discord",
+    "2. Abbrechen, ohne Discord zu aendern",
+    "2. Cancelar sin modificar Discord",
+    "2. Cancelar sem alterar o Discord"
+  ],
+  [
+    "Recuperation (1 ou 2)",
+    "Recovery (1 or 2)",
+    "Wiederherstellung (1 oder 2)",
+    "Recuperacion (1 o 2)",
+    "Recuperacao (1 ou 2)"
+  ],
+  [
+    "Recuperation annulee. Discord reste intact.",
+    "Recovery cancelled. Discord is unchanged.",
+    "Wiederherstellung abgebrochen. Discord bleibt unveraendert.",
+    "Recuperacion cancelada. Discord no ha cambiado.",
+    "Recuperacao cancelada. Discord permanece intacto."
+  ],
+  [
+    "Les sources recuperees sont incompatibles. Discord reste intact.",
+    "Recovered sources are incompatible. Discord is unchanged.",
+    "Wiederhergestellte Quellen sind inkompatibel. Discord bleibt unveraendert.",
+    "Las fuentes recuperadas son incompatibles. Discord no ha cambiado.",
+    "As fontes recuperadas sao incompativeis. Discord permanece intacto."
+  ],
+  [
+    "Choisis ta modification",
+    "Choose your mod",
+    "Modifikation auswaehlen",
+    "Elige tu modificacion",
+    "Escolha sua modificacao"
+  ],
+  [
+    "Choisis celle que tu utilises deja dans Discord.",
+    "Choose the one you already use in Discord.",
+    "Waehle die bereits in Discord verwendete Modifikation.",
+    "Elige la que ya utilizas en Discord.",
+    "Escolha a que voce ja usa no Discord."
+  ],
+  [
+    "Que souhaites-tu faire ?",
+    "What would you like to do?",
+    "Was moechtest du tun?",
+    "Que quieres hacer?",
+    "O que voce deseja fazer?"
+  ],
+  [
+    "Pour une premiere installation.",
+    "For a first installation.",
+    "Fuer eine Erstinstallation.",
+    "Para una primera instalacion.",
+    "Para uma primeira instalacao."
+  ],
+  [
+    "Pour Discord deja modifie. Sources existantes conservees.",
+    "For an already modified Discord. Existing sources are kept.",
+    "Fuer bereits modifiziertes Discord. Vorhandene Quellen bleiben erhalten.",
+    "Para Discord ya modificado. Se conservan las fuentes existentes.",
+    "Para Discord ja modificado. As fontes existentes sao mantidas."
+  ],
+  [
+    "Pour un Discord qui ne se lance plus.",
+    "For Discord that no longer starts.",
+    "Wenn Discord nicht mehr startet.",
+    "Para Discord que ya no inicia.",
+    "Para Discord que nao inicia mais."
+  ],
+  [
+    "Choisis ton client Discord",
+    "Choose your Discord client",
+    "Discord-Client auswaehlen",
+    "Elige tu cliente Discord",
+    "Escolha seu cliente Discord"
+  ],
+  [
+    "Seuls les clients installes peuvent etre selectionnes.",
+    "Only installed clients can be selected.",
+    "Nur installierte Clients koennen ausgewaehlt werden.",
+    "Solo se pueden elegir clientes instalados.",
+    "Somente clientes instalados podem ser selecionados."
+  ],
+  [
+    "Choix invalide. Utilise un numero affiche dans le menu.",
+    "Invalid choice. Enter a number shown in the menu.",
+    "Ungueltige Auswahl. Gib eine Nummer aus dem Menue ein.",
+    "Opcion no valida. Introduce un numero del menu.",
+    "Opcao invalida. Digite um numero exibido no menu."
+  ],
+  [
+    "Recapitulatif",
+    "Your setup",
+    "Deine Auswahl",
+    "Resumen",
+    "Resumo"
+  ],
+  [
+    "Verifie tes choix avant de continuer.",
+    "Review your choices before continuing.",
+    "Pruefe deine Auswahl, bevor du fortfaehrst.",
+    "Revisa tus opciones antes de continuar.",
+    "Confira suas escolhas antes de continuar."
+  ],
+  [
+    "Modification : ",
+    "Mod: ",
+    "Modifikation: ",
+    "Modificacion: ",
+    "Modificacao: "
+  ],
+  [
+    "Action : ",
+    "Action: ",
+    "Aktion: ",
+    "Accion: ",
+    "Acao: "
+  ],
+  [
+    "Client : ",
+    "Client: ",
+    "Client: ",
+    "Cliente: ",
+    "Cliente: "
+  ],
+  [
+    "Langue : ",
+    "Language: ",
+    "Sprache: ",
+    "Idioma: ",
+    "Idioma: "
+  ],
+  [
+    "Continuer (1 ou 2)",
+    "Continue (1 or 2)",
+    "Weiter (1 oder 2)",
+    "Continuar (1 o 2)",
+    "Continuar (1 ou 2)"
+  ],
+  [
+    "Continuer",
+    "Continue",
+    "Weiter",
+    "Continuar",
+    "Continuar"
+  ],
+  [
+    "Operation annulee. Aucun changement dans Discord.",
+    "Cancelled. No changes were made to Discord.",
+    "Abgebrochen. Discord wurde nicht geaendert.",
+    "Cancelado. No se ha modificado Discord.",
+    "Cancelado. Nenhuma alteracao foi feita no Discord."
+  ],
+  [
+    "Verification et sauvegardes",
+    "Checks and backups",
+    "Pruefung und Sicherungen",
+    "Comprobaciones y copias de seguridad",
+    "Verificacoes e backups"
+  ],
+  [
+    "Outils necessaires",
+    "Required tools",
+    "Benoetigte Werkzeuge",
+    "Herramientas necesarias",
+    "Ferramentas necessarias"
+  ],
+  [
+    "Les outils manquants seront installes automatiquement.",
+    "Missing tools will be installed automatically.",
+    "Fehlende Werkzeuge werden automatisch installiert.",
+    "Las herramientas que falten se instalaran automaticamente.",
+    "As ferramentas ausentes serao instaladas automaticamente."
+  ],
+  [
+    "Sources de la modification",
+    "Mod source files",
+    "Quelldateien der Modifikation",
+    "Archivos fuente de la modificacion",
+    "Arquivos fonte da modificacao"
+  ],
+  [
+    "Preparation des dependances",
+    "Preparing dependencies",
+    "Abhaengigkeiten vorbereiten",
+    "Preparando dependencias",
+    "Preparando dependencias"
+  ],
+  [
+    "Cette etape peut prendre quelques minutes. Patiente dans cette fenetre.",
+    "This step may take a few minutes. Keep this window open.",
+    "Dieser Schritt kann einige Minuten dauern. Lass dieses Fenster geoeffnet.",
+    "Este paso puede tardar unos minutos. Mantiene esta ventana abierta.",
+    "Esta etapa pode levar alguns minutos. Mantenha esta janela aberta."
+  ],
+  [
+    "Compilation de SaruLingo",
+    "Building SaruLingo",
+    "SaruLingo erstellen",
+    "Compilando SaruLingo",
+    "Compilando SaruLingo"
+  ],
+  [
+    "Les details techniques sont enregistres dans le journal.",
+    "Technical details are saved in the log.",
+    "Technische Details werden im Protokoll gespeichert.",
+    "Los detalles tecnicos se guardan en el registro.",
+    "Os detalhes tecnicos sao salvos no registro."
+  ],
+  [
+    "Activation et verification finale",
+    "Activation and final checks",
+    "Aktivierung und Abschlusspruefung",
+    "Activacion y comprobacion final",
+    "Ativacao e verificacao final"
+  ],
+  [
+    "Termine",
+    "Done",
+    "Fertig",
+    "Listo",
+    "Concluido"
+  ],
+  [
+    "Interruption de l operation",
+    "Operation stopped",
+    "Vorgang angehalten",
+    "Operacion interrumpida",
+    "Operacao interrompida"
+  ],
+  [
+    "Details techniques : ",
+    "Technical details: ",
+    "Technische Details: ",
+    "Detalles tecnicos: ",
+    "Detalhes tecnicos: "
+  ],
+  [
+    "Windows peut demander une autorisation pour installer un outil.",
+    "Windows may ask for permission to install a tool.",
+    "Windows kann eine Bestaetigung zur Installation eines Werkzeugs verlangen.",
+    "Windows puede pedir permiso para instalar una herramienta.",
+    "O Windows pode solicitar permissao para instalar uma ferramenta."
+  ],
+  [
+    "Installer la modification choisie et SaruLingo",
+    "Install the selected mod and SaruLingo",
+    "Gewählten Mod und SaruLingo installieren",
+    "Instalar la modificación y SaruLingo",
+    "Instale o mod selecionado e SaruLingo"
+  ],
+  [
+    "Ajouter ou mettre a jour seulement SaruLingo",
+    "Add or update SaruLingo only",
+    "Nur SaruLingo hinzufügen oder aktualisieren",
+    "Añadir o actualizar solo SaruLingo",
+    "Adicione ou atualize apenas SaruLingo"
+  ],
+  [
+    "Reparer le demarrage de Discord",
+    "Repair Discord startup",
+    "Discord-Start reparieren",
+    "Reparar el inicio de Discord",
+    "Repare a inicialização do Discord"
+  ],
+  [
+    "Recuperer les sources officielles et ajouter SaruLingo",
+    "Recover official sources and add SaruLingo",
+    "Offizielle Quellen wiederherstellen und SaruLingo hinzufuegen",
+    "Recuperar fuentes oficiales y agregar SaruLingo",
+    "Recuperar fontes oficiais e adicionar SaruLingo"
+  ],
+  [
+    "Annuler sans modifier Discord",
+    "Cancel without changing Discord",
+    "Abbrechen, ohne Discord zu aendern",
+    "Cancelar sin modificar Discord",
+    "Cancelar sem alterar o Discord"
+  ]
+]
