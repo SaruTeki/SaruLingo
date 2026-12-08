@@ -110,6 +110,8 @@ A request already sent to a provider may finish. Actual speed and translation qu
 
 The installer uses compatible local sources or offers official source recovery. Recovery stops when other detected custom plugins have missing sources. Keep the mod’s source folder after installation: Discord loads its compiled files.
 
+Before building, the installer applies the Discord 1.0.9271 chat-bar button compatibility fix to an older local source when needed.
+
 <details>
 <summary><strong>See the graphical Windows installer</strong></summary>
 

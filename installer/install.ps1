@@ -376,6 +376,21 @@ function Copy-SaruPlugin {
     return $target
 }
 
+function Repair-ChatButtonsPatch {
+    param([string]$Repository, [string]$Backup)
+    $file = Join-Path $Repository 'src\plugins\_api\chatButtons.ts'
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return }
+    $text = [IO.File]::ReadAllText($file)
+    $fixed = 'find: ''"sticker"))'''
+    if ($text.Contains($fixed)) { return }
+    $old = 'find: ''"sticker")'''
+    if (-not $text.Contains($old)) { return }
+    New-Item -ItemType Directory -Path $Backup -Force | Out-Null
+    Copy-Item -LiteralPath $file -Destination (Join-Path $Backup 'chatButtons-avant.ts') -Force
+    [IO.File]::WriteAllText($file, $text.Replace($old, $fixed), [Text.UTF8Encoding]::new($false))
+    Write-Host 'Correctif de compatibilite Discord applique a la copie de la modification.' -ForegroundColor Green
+}
+
 function Refresh-ToolPath {
     $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
     $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
@@ -849,6 +864,7 @@ try {
     $pnpmCommand = Ensure-LocalPnpm $node $pnpmPrefix $pnpmVersion
     $env:Path = $pnpmCommand.BinDirectory + ';' + (Join-Path $pnpmPrefix 'node_modules\.bin') + ';' + $env:Path
     $installedPlugin = Copy-SaruPlugin $plugin $source $backup
+    Repair-ChatButtonsPatch $source $backup
     $desktop = if ($script:ModName -eq 'Vencord') { Join-Path $source 'dist' } else { Join-Path $source 'dist\desktop' }
     if (Test-Path -LiteralPath $desktop) {
         Assert-NoLinks $desktop
