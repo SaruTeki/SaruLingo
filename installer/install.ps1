@@ -775,7 +775,7 @@ try {
     $transcriptStarted = $true
     $script:ToolLog = Join-Path $run 'commandes.log'
     Show-SaruBanner
-    Write-Host 'SaruLingo 1.0.0 - par SaruTeki_' -ForegroundColor Magenta
+    Write-Host 'SaruLingo 1.0.1 - par SaruTeki_' -ForegroundColor Magenta
     Show-InstallerSection 'Choisis ta modification' 'Choisis celle que tu utilises deja dans Discord.'
     Show-InstallerOption '1' 'Equicord'
     Show-InstallerOption '2' 'Vencord'

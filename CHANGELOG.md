@@ -1,8 +1,11 @@
 # Changelog
 
-## Installer compatibility update (2026-12-09)
+## 1.0.1
+
+Installer compatibility update for Discord 1.0.9271.
 
 - The installer now applies the Equicord/Vencord `ChatInputButtonAPI` fix (`find: '"sticker"))'`) to an older local source before building. This keeps the SaruLingo button in the Discord message box after the Discord 1.0.9271 update.
+- Existing settings, profiles and glossary are kept.
 
 ## 1.0.0
 

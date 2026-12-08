@@ -22,8 +22,8 @@ if($LASTEXITCODE -eq 0){
     & gh repo create $repository --private --source $root --remote origin --push
 }
 if($LASTEXITCODE){throw 'Repository publication failed'}
-& gh release view v1.0.0 --repo $repository *> $null
+& gh release view v1.0.1 --repo $repository *> $null
 if($LASTEXITCODE -eq 0){Write-Host 'The release already exists. Existing assets were not overwritten.';exit 0}
-& gh release create v1.0.0 --repo $repository --draft --target main --title 'SaruLingo 1.0.0' --notes-file (Join-Path $root 'releases/v1.0.0.md') (Join-Path $root 'build/SaruLingo-Installation.zip') (Join-Path $root 'build/Guide-SaruLingo.html') (Join-Path $root 'build/SHA256SUMS.txt')
+& gh release create v1.0.1 --repo $repository --draft --target main --title 'SaruLingo 1.0.1' --notes-file (Join-Path $root 'releases/v1.0.1.md') (Join-Path $root 'build/SaruLingo-Installation.zip') (Join-Path $root 'build/Guide-SaruLingo.html') (Join-Path $root 'build/SHA256SUMS.txt')
 if($LASTEXITCODE){throw 'Draft release creation failed'}
 Write-Host ('Private repository and draft release ready: https://github.com/'+$repository)
