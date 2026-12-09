@@ -13,7 +13,7 @@ Cette archive installe SaruLingo dans une version compilée d'Equicord ou de Ven
 
 - Linux x86_64 ou arm64.
 - Discord installé. Le paquet officiel `.deb`, `.rpm` ou `.tar.gz` est recommandé.
-- Le paquet Discord récent est un lanceur. Lance Discord une fois, puis ferme-le, pour télécharger l'application dans `~/.config/discord/app-*`. L'installateur détecte ce dossier automatiquement.
+- Le paquet Discord récent est un lanceur. Lance Discord une fois, puis ferme-le, pour télécharger l'application dans `~/.config/discord/app-*`. L'installateur détecte ce dossier automatiquement et choisit la version la plus récente s'il y en a plusieurs.
 - Git, Node.js 22 ou plus récent, et pnpm. Corepack peut fournir pnpm.
 - Un terminal. Discord doit être installé et pouvoir démarrer dans une session graphique.
 - Les droits administrateur peuvent être nécessaires pour écrire dans `/usr/share` ou `/opt`.
@@ -80,7 +80,7 @@ pnpm inject
 
 Le script sauvegarde `resources/app.asar` de l'installation Discord détectée avant l'injection. L'installateur upstream garde aussi ses propres sauvegardes.
 
-Après l'injection, le script vérifie que `app.asar` a bien été remplacé par le chargeur du mod. Sinon, il s'arrête avec une erreur.
+Après l'injection, quand le dossier Discord est connu, le script vérifie que `app.asar` a bien été remplacé par le chargeur du mod. Sinon, il s'arrête avec une erreur.
 
 Redémarre Discord. Ouvre les réglages de SaruLingo dans Equicord ou Vencord.
 

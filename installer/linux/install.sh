@@ -333,7 +333,7 @@ check_discord() {
             DISCORD_DIR="$(printf '%s\n' "$found" | head -n 1)"
         fi
     else
-        if [ -z "$DISCORD_DIR" ] && [ "$ASSUME_YES" -eq 1 ] && [ "$NO_INJECT" -eq 0 ]; then
+        if [ -z "$DISCORD_DIR" ] && [ "$ASSUME_YES" -eq 1 ] && [ "$NO_INJECT" -eq 0 ] && [ "$UNINSTALL" -eq 0 ]; then
             die "Aucune installation Discord détectée. Installe Discord, lance-le une fois, puis relance avec --discord DOSSIER."
         fi
         warn "Aucune installation Discord standard détectée. L'installateur du mod te demandera le chemin."
