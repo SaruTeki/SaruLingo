@@ -263,19 +263,21 @@ setup_pnpm() {
     log "pnpm : $("${PNPM[@]}" --version 2>/dev/null || echo 'disponible')"
 }
 
+discord_launcher_apps_in() {
+    local base="$1" candidate
+    for candidate in "$base"/app-*; do
+        [ -d "$candidate" ] || continue
+        if [ -f "$candidate/resources/app.asar" ] || [ -f "$candidate/resources/_app.asar" ]; then
+            printf '%s\n' "$candidate"
+        fi
+    done | sort -Vr
+}
+
 discord_launcher_apps() {
-    local base candidate
-    for base in \
-        "${XDG_CONFIG_HOME:-$HOME/.config}/discord" \
-        "${XDG_CONFIG_HOME:-$HOME/.config}/discord-canary" \
-        "${XDG_CONFIG_HOME:-$HOME/.config}/discord-ptb" \
-        "$HOME/.config/discord" "$HOME/.config/discord-canary" "$HOME/.config/discord-ptb"; do
-        for candidate in "$base"/app-*; do
-            [ -d "$candidate" ] || continue
-            if [ -f "$candidate/resources/app.asar" ] || [ -f "$candidate/resources/_app.asar" ]; then
-                printf '%s\n' "$candidate"
-            fi
-        done
+    local config="${XDG_CONFIG_HOME:-$HOME/.config}" base
+    for base in "$config/discord" "$config/discord-canary" "$config/discord-ptb"; do
+        [ -d "$base" ] || continue
+        discord_launcher_apps_in "$base"
     done | awk '!seen[$0]++'
 }
 
@@ -311,7 +313,7 @@ check_discord() {
         DISCORD_DIR="$(expand_path "$DISCORD_DIR")"
         if [ -f "$DISCORD_DIR/launcher.conf" ]; then
             local resolved=""
-            resolved="$(discord_launcher_apps | head -n 1)"
+            resolved="$(discord_launcher_apps_in "$DISCORD_DIR" | head -n 1)"
             [ -n "$resolved" ] || die "Le lanceur Discord n'a pas encore téléchargé l'application. Lance Discord une fois, ferme-le, puis relance."
             DISCORD_DIR="$resolved"
             log "Application Discord téléchargée : $DISCORD_DIR"
@@ -331,6 +333,9 @@ check_discord() {
             DISCORD_DIR="$(printf '%s\n' "$found" | head -n 1)"
         fi
     else
+        if [ -z "$DISCORD_DIR" ] && [ "$ASSUME_YES" -eq 1 ] && [ "$NO_INJECT" -eq 0 ]; then
+            die "Aucune installation Discord détectée. Installe Discord, lance-le une fois, puis relance avec --discord DOSSIER."
+        fi
         warn "Aucune installation Discord standard détectée. L'installateur du mod te demandera le chemin."
     fi
     while ps -e -o comm= 2>/dev/null | grep -Eq '^(discord|Discord|discord-canary|DiscordCanary|discord-ptb|DiscordPTB)$'; do
@@ -390,8 +395,16 @@ inject_mod() {
     fi
 }
 
+injection_loader_marker() {
+    case "$MOD" in
+        equicord) printf '%s\n' "dist/desktop" ;;
+        vencord) printf '%s\n' "dist/patcher.js" ;;
+        *) return 1 ;;
+    esac
+}
+
 verify_injection() {
-    local asar="" size=0
+    local asar="" size=0 marker=""
     [ "$DRY_RUN" -eq 0 ] || return 0
     [ -n "${DISCORD_DIR:-}" ] || return 0
     asar="$DISCORD_DIR/resources/app.asar"
@@ -399,7 +412,9 @@ verify_injection() {
     [ -f "$DISCORD_DIR/resources/_app.asar" ] || return 1
     size="$(wc -c < "$asar" | tr -d ' ')"
     [ "${size:-0}" -lt 131072 ] || return 1
-    grep -a -q "require(" "$asar"
+    grep -a -q "require(" "$asar" || return 1
+    marker="$(injection_loader_marker)" || return 1
+    grep -a -q -F "$marker" "$asar"
 }
 
 check_built_plugin() {
@@ -409,7 +424,7 @@ check_built_plugin() {
         return 0
     fi
     if ! grep -Fq "SaruLingo" "$renderer"; then
-        warn "SaruLingo n'apparaît pas dans le build. Vérifie les erreurs de compilation."
+        die "SaruLingo n'apparaît pas dans le build. Vérifie les erreurs de compilation."
     fi
 }
 
