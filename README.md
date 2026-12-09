@@ -106,11 +106,15 @@ A request already sent to a provider may finish. Actual speed and translation qu
 | --- | --- |
 | Install the selected mod and SaruLingo | You need a compatible custom build. |
 | Add or update SaruLingo only | You already have a compatible custom installation and want to keep its other plugins. |
+| Uninstall SaruLingo | You want to remove only SaruLingo and keep the mod and its other plugins. |
+| Restore the last backup | You want the previous SaruLingo version and its settings back. |
 | Repair Discord startup | The mod’s startup chain is broken and a verified original archive is available. |
 
 The installer uses compatible local sources or offers official source recovery. Recovery stops when other detected custom plugins have missing sources. Keep the mod’s source folder after installation: Discord loads its compiled files.
 
 Before building, the installer applies the Discord 1.0.9271 chat-bar button compatibility fix to an older local source when needed.
+
+SaruLingo shows its version in the settings header and can check the latest GitHub release there. The check runs at most once a day and keeps a single notification per version. Use **Add or update SaruLingo only** to install a new version in place; your settings, profiles and glossary are kept.
 
 <details>
 <summary><strong>See the graphical Windows installer</strong></summary>

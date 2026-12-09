@@ -12,7 +12,7 @@
   "empty": "Keine passenden Kapitel. Versuche einen anderen Suchbegriff.",
   "print": "Drucken / PDF",
   "offline": "Offline-Anleitung · Zum Lesen ist kein Download nötig",
-  "credit": "SaruLingo 1.0.2 · Erstellt von SaruTeki_ · Discord 282203638540009482",
+  "credit": "SaruLingo 1.0.3 · Erstellt von SaruTeki_ · Discord 282203638540009482",
   "demo": "Die Bilder zeigen die Demo-Oberfläche des Plugins mit erfundenen Namen. Theme und Abmessungen können in Discord abweichen.",
   "flow": [
     "Sprache",
@@ -47,7 +47,7 @@
       "steps": [
         "Starte Installer-SaruLingo.exe für die grafische Installation. Der Konsolenstarter liegt unter tools/Installer-SaruLingo.cmd.",
         "Wähle die Sprache des Installers. Sie wird bei der Aktivierung auch für die Plugin-Oberfläche übernommen.",
-        "Wähle Equicord oder Vencord und die Aktion: Installieren für die erste Einrichtung; nur SaruLingo hinzufügen oder aktualisieren für ein bereits modifiziertes Discord; Reparieren bei Startproblemen.",
+        "Wähle Equicord oder Vencord und die Aktion: Installieren für die erste Einrichtung; nur SaruLingo hinzufügen oder aktualisieren für ein bereits modifiziertes Discord; Reparieren bei Startproblemen; SaruLingo deinstallieren, um nur das Plugin zu entfernen und die Mod zu behalten; letzte Sicherung wiederherstellen, um die vorherige Version und ihre Einstellungen zurückzuholen.",
         "Wähle den installierten Client: Discord, Discord Canary oder Discord PTB. Prüfe die Übersicht vor der Bestätigung.",
         "Schließe Discord, wenn du dazu aufgefordert wirst. Der Installer sichert Einstellungen, bereitet Werkzeuge vor, sucht Quellen, erstellt die Version und aktiviert das Plugin. Starte Discord nach der Erfolgsmeldung neu."
       ],

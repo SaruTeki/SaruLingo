@@ -12,7 +12,7 @@
   "empty": "Nenhum capítulo encontrado. Tente outra palavra.",
   "print": "Imprimir / PDF",
   "offline": "Guia offline · Sem downloads para consultar",
-  "credit": "SaruLingo 1.0.2 · Criado por SaruTeki_ · Discord 282203638540009482",
+  "credit": "SaruLingo 1.0.3 · Criado por SaruTeki_ · Discord 282203638540009482",
   "demo": "Capturas de uma interface de demonstração com nomes fictícios. O tema e as dimensões podem variar no Discord.",
   "flow": [
     "Idioma",
@@ -47,7 +47,7 @@
       "steps": [
         "Extraia o ZIP e execute Installer-SaruLingo.exe. A alternativa de console fica em tools/Installer-SaruLingo.cmd.",
         "Escolha o idioma, Equicord ou Vencord e o cliente instalado: Discord, Canary ou PTB.",
-        "Escolha instalar, atualizar somente SaruLingo ou reparar a inicialização. Confira o resumo antes de continuar.",
+        "Escolha instalar, atualizar somente SaruLingo, reparar a inicialização, desinstalar o SaruLingo ou restaurar o último backup. Confira o resumo antes de continuar.",
         "As configurações são salvas antes das alterações. Se faltarem fontes de plugins personalizados, a recuperação para para preservá-los. Consulte os logs em caso de falha."
       ],
       "note": "As alterações são salvas automaticamente. Confira o perfil selecionado antes de editar.",

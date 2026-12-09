@@ -2,7 +2,7 @@
 
 Prepared for repository: SaruTeki/SaruLingo, private by default.
 
-Included: plugin source, installer source, English documentation, GPL license and upstream notices, five-language guide source and fictional demo screenshots, locked development dependencies, isolated tests, Windows build workflow and draft-release workflow.
+Included: plugin source, installer source, English documentation, GPL license and upstream notices, five-language guide source and fictional demo screenshots, locked development dependencies, isolated tests, Windows build workflow and public latest-release workflow.
 
 Excluded: Discord settings, personal backups, logs, local videos/GIFs, browser profiles, API/session credentials and unrelated custom plugins. The creator Discord ID 282203638540009482 is intentionally retained as requested.
 

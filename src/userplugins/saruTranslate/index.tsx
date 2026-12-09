@@ -41,6 +41,7 @@ import { setShouldShowTranslateEnabledTooltip, TranslateChatBarIcon, TranslateIc
 import { handleTranslate, TranslationAccessory } from "./TranslationAccessory";
 import { clearTranslationCache } from "./translationCache";
 import { directRecipient, userRule } from "./userRules";
+import { checkForUpdates } from "./updates";
 import { openUserRules } from "./UserRulesPanel";
 import { getMessageContent, translate } from "./utils";
 import { About } from "./WordsPanel";
@@ -151,6 +152,8 @@ export default definePlugin({
     start() {
         migrateProtectedWords();
         migrateGlossary();
+        // Release checks only run in the Discord renderer, never during Node tests.
+        if (typeof window !== "undefined") checkForUpdates(false, true).catch(() => { });
     },
 
     stop() {

@@ -35,11 +35,11 @@
     "3. Repare a inicialização do Discord"
   ],
   [
-    "Action (1, 2 ou 3)",
-    "Action (1, 2 or 3)",
-    "Aktion (1, 2 oder 3)",
-    "Acción (1, 2 o 3)",
-    "Ação (1, 2 ou 3)"
+    "Action (1, 2, 3, 4 ou 5)",
+    "Action (1, 2, 3, 4 or 5)",
+    "Aktion (1, 2, 3, 4 oder 5)",
+    "Acción (1, 2, 3, 4 o 5)",
+    "Ação (1, 2, 3, 4 ou 5)"
   ],
   [
     "Action invalide.",
@@ -1048,5 +1048,131 @@
     "Abbrechen, ohne Discord zu aendern",
     "Cancelar sin modificar Discord",
     "Cancelar sem alterar o Discord"
+  ],
+  [
+    "Desinstaller SaruLingo",
+    "Uninstall SaruLingo",
+    "SaruLingo deinstallieren",
+    "Desinstalar SaruLingo",
+    "Desinstalar o SaruLingo"
+  ],
+  [
+    "Restaurer la derniere sauvegarde",
+    "Restore the last backup",
+    "Letzte Sicherung wiederherstellen",
+    "Restaurar la última copia",
+    "Restaurar o último backup"
+  ],
+  [
+    "Retire le plugin et recompile. Tes reglages sont sauvegardes.",
+    "Remove the plugin and rebuild. Your settings are backed up.",
+    "Entfernt das Plugin und kompiliert neu. Deine Einstellungen werden gesichert.",
+    "Elimina el plugin y recompila. Tus ajustes se guardan.",
+    "Remove o plugin e recompila. Suas configurações são salvas."
+  ],
+  [
+    "Remet la version precedente du plugin et ses reglages.",
+    "Restores the previous plugin version and its settings.",
+    "Stellt die vorherige Plugin-Version und ihre Einstellungen wieder her.",
+    "Restaura la version anterior del plugin y sus ajustes.",
+    "Restaura a versão anterior do plugin e suas configurações."
+  ],
+  [
+    "SaruLingo installe : ",
+    "SaruLingo installed: ",
+    "SaruLingo installiert: ",
+    "SaruLingo instalado: ",
+    "SaruLingo instalado: "
+  ],
+  [
+    "SaruLingo n est pas encore installe. Version : ",
+    "SaruLingo is not installed yet. Version: ",
+    "SaruLingo ist noch nicht installiert. Version: ",
+    "SaruLingo aún no está instalado. Versión: ",
+    "O SaruLingo ainda não está instalado. Versão: "
+  ],
+  [
+    "SaruLingo est deja a jour. Version : ",
+    "SaruLingo is already up to date. Version: ",
+    "SaruLingo ist bereits aktuell. Version: ",
+    "SaruLingo ya está actualizado. Versión: ",
+    "O SaruLingo já está atualizado. Versão: "
+  ],
+  [
+    "Tes reglages, profils et glossaire sont conserves.",
+    "Your settings, profiles and glossary are kept.",
+    "Deine Einstellungen, Profile und dein Glossar bleiben erhalten.",
+    "Tus ajustes, perfiles y glosario se conservan.",
+    "Suas configurações, perfis e glossário são mantidos."
+  ],
+  [
+    "Desinstallation de SaruLingo. La modification choisie reste installee.",
+    "Uninstalling SaruLingo. The selected mod stays installed.",
+    "SaruLingo wird deinstalliert. Die gewählte Mod bleibt installiert.",
+    "Desinstalando SaruLingo. La modificación elegida sigue instalada.",
+    "Desinstalando o SaruLingo. O mod selecionado permanece instalado."
+  ],
+  [
+    "SaruLingo a ete retire de la compilation. Redemarre Discord. Tes reglages restent dans une sauvegarde.",
+    "SaruLingo was removed from the build. Restart Discord. Your settings remain in a backup.",
+    "SaruLingo wurde aus dem Build entfernt. Starte Discord neu. Deine Einstellungen bleiben in einer Sicherung.",
+    "SaruLingo se ha eliminado de la compilación. Reinicia Discord. Tus ajustes quedan en una copia.",
+    "O SaruLingo foi removido da compilação. Reinicie o Discord. Suas configurações permanecem em um backup."
+  ],
+  [
+    "SaruLingo est absent de ces sources. Rien n a ete modifie.",
+    "SaruLingo is missing from these sources. Nothing was changed.",
+    "SaruLingo fehlt in diesen Quellen. Es wurde nichts geändert.",
+    "SaruLingo no está en estas fuentes. No se cambió nada.",
+    "O SaruLingo esta ausente destas fontes. Nada foi alterado."
+  ],
+  [
+    "Discord ne charge pas de sources personnalisees compatibles. Rien n a ete modifie.",
+    "Discord does not load compatible custom sources. Nothing was changed.",
+    "Discord lädt keine kompatiblen eigenen Quellen. Es wurde nichts geändert.",
+    "Discord no carga fuentes personalizadas compatibles. No se cambió nada.",
+    "O Discord não carrega fontes personalizadas compatíveis. Nada foi alterado."
+  ],
+  [
+    "Aucune sauvegarde de SaruLingo trouvee. Rien n a ete modifie.",
+    "No SaruLingo backup found. Nothing was changed.",
+    "Keine SaruLingo-Sicherung gefunden. Es wurde nichts geändert.",
+    "No se encontró ninguna copia de SaruLingo. No se cambió nada.",
+    "Nenhum backup do SaruLingo encontrado. Nada foi alterado."
+  ],
+  [
+    "Restauration de la derniere sauvegarde de SaruLingo.",
+    "Restoring the last SaruLingo backup.",
+    "Die letzte SaruLingo-Sicherung wird wiederhergestellt.",
+    "Restaurando la última copia de SaruLingo.",
+    "Restaurando o último backup do SaruLingo."
+  ],
+  [
+    "Sauvegarde restauree : version ",
+    "Backup restored: version ",
+    "Sicherung wiederhergestellt: Version ",
+    "Copia restaurada: versión ",
+    "Backup restaurado: versão "
+  ],
+  [
+    "Restauration terminee. Relance Discord.",
+    "Restore complete. Restart Discord.",
+    "Wiederherstellung abgeschlossen. Starte Discord neu.",
+    "Restauración completada. Reinicia Discord.",
+    "Restauração concluída. Reinicie o Discord."
+  ],
+  [
+    "La compilation ne contient pas renderer.js. Aucune injection lancee.",
+    "The build does not contain renderer.js. Nothing was injected.",
+    "Der Build enthält renderer.js nicht. Es wurde nichts eingefügt.",
+    "La compilación no contiene renderer.js. No se inyectó nada.",
+    "A compilação não contém renderer.js. Nada foi injetado."
+  ],
+  [
+    "SaruLingo est encore present dans la compilation. Rien n a ete injecte.",
+    "SaruLingo is still present in the build. Nothing was injected.",
+    "SaruLingo ist noch im Build vorhanden. Es wurde nichts eingefügt.",
+    "SaruLingo sigue presente en la compilación. No se inyectó nada.",
+    "O SaruLingo ainda está presente na compilação. Nada foi injetado."
   ]
 ]

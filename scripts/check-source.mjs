@@ -14,5 +14,7 @@ for(const file of files){const name=relative(root,file).replaceAll('\\','/');if(
 const license=readFileSync(join(root,'LICENSE'),'utf8');if(!license.includes('GNU GENERAL PUBLIC LICENSE'))errors.push('GPL license missing');
 for(const locale of ['fr','en','de','es','pt-BR'])JSON.parse(readFileSync(join(root,'docs/guide/locales/'+locale+'.json'),'utf8'));
 if(!readFileSync(join(root,'src/userplugins/saruTranslate/identity.ts'),'utf8').includes('282203638540009482n'))errors.push('Creator identity changed');
+const packageVersion=JSON.parse(readFileSync(join(root,'package.json'),'utf8')).version;
+if(!readFileSync(join(root,'src/userplugins/saruTranslate/version.ts'),'utf8').includes('VERSION = "'+packageVersion+'"'))errors.push('version.ts does not match package.json');
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}
 mkdirSync(join(root,'build'),{recursive:true});console.log('OK: source/private-file checks, public upstream key allowlist, creator, GPL and five guide languages.');

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3
+
+Update and lifecycle release.
+
+- SaruLingo shows its version in the settings header and checks the latest GitHub release once a day. One notification appears for each new version. The check uses a 24-hour cache and stays silent when offline.
+- The installer shows the installed version and the package version before a SaruLingo update. Settings, profiles and glossary are kept.
+- New installer actions: Uninstall SaruLingo and Restore the last backup. Both rebuild the mod and keep other plugins.
+- New interface and installer strings are available in French, English, German, Spanish and Brazilian Portuguese.
+
 ## 1.0.2
 
 Simplified the installer compatibility check for Discord 1.0.9271.

@@ -24,7 +24,9 @@ import { editingGuildId, profileSettings as settings } from "./profileSettings";
 import { parseWords, splitProtected } from "./protection";
 import { getTheme, orderedThemes, themeLabel, themeStyle } from "./themes";
 import { unifiedText } from "./unifiedMessages";
+import { checkForUpdates, UpdateResult } from "./updates";
 import { cl, getLanguages, translate } from "./utils";
+import { VERSION } from "./version";
 import { VocabularyPanel } from "./VocabularyPanel";
 
 const WORD_KEYS = ["glossary", "protectedWords", "ignoredPassages", "caseSensitive", "protectDiscord", "sentInput", "sentOutput", "service", "deeplApiKey", "kagiSession", "uiLanguage"] satisfies (keyof typeof settings.def)[];
@@ -34,11 +36,29 @@ export function About({ compact = false }: { compact?: boolean; }) {
     const s = settings.use(ABOUT_KEYS);
     const t = useMessages();
     const count = parseWords(s.protectedWords, s.caseSensitive).length;
+    const [update, setUpdate] = useState<UpdateResult | "checking" | "error">();
+    useEffect(() => {
+        let active = true;
+        checkForUpdates()
+            .then(value => { if (active) setUpdate(value); })
+            .catch(() => { if (active) setUpdate("error"); });
+        return () => { active = false; };
+    }, []);
+    async function runUpdateCheck() {
+        setUpdate("checking");
+        try { setUpdate(await checkForUpdates(true)); }
+        catch { setUpdate("error"); }
+    }
+    let updateMessage = t.updateHint;
+    if (update === "checking") updateMessage = t.updateChecking;
+    else if (update === "error") updateMessage = t.updateError;
+    else if (update?.status === "available") updateMessage = t.updateAvailable.replace("{version}", update.latest);
+    else if (update?.status === "current") updateMessage = t.updateCurrent;
     return (
         <section className={cl("identity", { "identity-compact": compact })} lang={s.uiLanguage} style={themeStyle(s.colorTheme)} data-saru-theme={getTheme(s.colorTheme).id}>
             <div className={cl("hero")}>
                 <div className={cl("hero-top")}>
-                    <span className={cl("brand")}><span className={cl("monogram")} aria-hidden="true">S</span>SaruLingo <span className={cl("version")}>1.0.2</span></span>
+                    <span className={cl("brand")}><span className={cl("monogram")} aria-hidden="true">S</span>SaruLingo <span className={cl("version")}>{VERSION}</span></span>
                     <span className={cl("saved")}><span aria-hidden="true">✓</span> {t.saved}</span>
                 </div>
                 <Heading tag="h2" className={cl("hero-title")}>{t.tagline}</Heading>
@@ -55,6 +75,13 @@ export function About({ compact = false }: { compact?: boolean; }) {
                 <div className={cl("locale-picker")} role="group" aria-label={t.uiLanguage}>
                     {interfaceLanguages.map(locale => <Button key={locale.value} size="small" variant="none" title={locale.label} aria-label={locale.label} aria-pressed={s.uiLanguage === locale.value} className={cl("locale", { selected: s.uiLanguage === locale.value })} onClick={() => settings.store.uiLanguage = locale.value}><span className={cl("locale-flag")}><LanguageFlag language={locale.value} /></span><span>{locale.label}</span><span className={cl("locale-check")} aria-hidden="true">{s.uiLanguage === locale.value ? "✓" : ""}</span></Button>)}
                 </div>
+            </div>
+            <div className={cl("update-row")}>
+                <div>
+                    <Heading tag="h5">SaruLingo {VERSION}</Heading>
+                    <Paragraph size="xs" color={update === "error" ? "text-danger" : undefined} role={update === "error" ? "alert" : undefined}>{updateMessage}</Paragraph>
+                </div>
+                <Button size="small" variant="secondary" disabled={update === "checking"} onClick={runUpdateCheck}>{t.checkUpdates}</Button>
             </div>
         </section>
     );

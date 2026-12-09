@@ -90,6 +90,34 @@
     "Restaurar el inicio de Discord.",
     "Restaurar a inicialização do Discord."
   ],
+  "uninstall": [
+    "Désinstaller SaruLingo",
+    "Uninstall SaruLingo",
+    "SaruLingo deinstallieren",
+    "Desinstalar SaruLingo",
+    "Desinstalar o SaruLingo"
+  ],
+  "uninstallHint": [
+    "Retire le plugin et recompile. Une sauvegarde est conservée.",
+    "Remove the plugin and rebuild. A backup is kept.",
+    "Entfernt das Plugin und kompiliert neu. Eine Sicherung bleibt erhalten.",
+    "Elimina el plugin y recompila. Se conserva una copia.",
+    "Remove o plugin e recompila. Um backup é mantido."
+  ],
+  "restore": [
+    "Restaurer la dernière sauvegarde",
+    "Restore the last backup",
+    "Letzte Sicherung wiederherstellen",
+    "Restaurar la última copia",
+    "Restaurar o último backup"
+  ],
+  "restoreHint": [
+    "Remet la version précédente du plugin et ses réglages.",
+    "Restores the previous plugin version and its settings.",
+    "Stellt die vorherige Plugin-Version und ihre Einstellungen wieder her.",
+    "Restaura la versión anterior del plugin y sus ajustes.",
+    "Restaura a versão anterior do plugin e suas configurações."
+  ],
   "backup": [
     "Tes réglages et tes thèmes sont sauvegardés avant modification.",
     "Your settings and themes are backed up before changes.",

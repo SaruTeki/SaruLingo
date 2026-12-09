@@ -55,6 +55,9 @@ export const settings = definePluginSettings({
     serverProfiles: { type: OptionType.STRING, description: "Custom settings for each server.", default: "{}", hidden: true },
     editingProfile: { type: OptionType.STRING, description: "Profile currently being edited.", default: "current", hidden: true },
     previousBackup: { type: OptionType.STRING, description: "Previous settings before restoring a backup.", default: "", hidden: true },
+    updateCheckedAt: { type: OptionType.STRING, description: "Last SaruLingo update check time.", default: "", hidden: true },
+    updateLatestVersion: { type: OptionType.STRING, description: "Last SaruLingo version reported by GitHub.", default: "", hidden: true },
+    updateNotifiedVersion: { type: OptionType.STRING, description: "Last SaruLingo update version already announced.", default: "", hidden: true },
     glossary: { type: OptionType.STRING, description: "Preferred translations by target language.", default: "[]", hidden: true },
     translationCache: { type: OptionType.BOOLEAN, description: "Remember up to 500 translations temporarily.", default: true, hidden: true },
     ignoreBotMessages: {

@@ -34,7 +34,7 @@ function Read-Host {
     if ($env:SARULINGO_GUI -eq '1') {
         $kind = switch ($Prompt) {
             'Modification utilisee (1 ou 2)' { 'mod' }
-            'Action (1, 2 ou 3)' { 'action' }
+            'Action (1, 2, 3, 4 ou 5)' { 'action' }
             'Version Discord (1, 2 ou 3)' { 'client' }
             'Continuer (1 ou 2)' { 'confirm' }
             default { 'question' }
@@ -595,8 +595,211 @@ fs.writeFileSync(temporary, JSON.stringify(settings, null, 4), { flag: "wx" });
 fs.renameSync(temporary, file);
 console.log("SaruLingo active. Translate d origine desactive. Autres reglages conserves.");
 '@
+    New-Item -ItemType Directory -Path $Backup -Force | Out-Null
     [IO.File]::WriteAllText($activation, $code)
     Invoke-Checked $Node @($activation, $SettingsFile, $Backup, $script:InstallerLanguage)
+}
+
+function Disable-SaruSettings {
+    param([string]$Node, [string]$SettingsFile, [string]$Backup)
+    $script = Join-Path $Backup 'desactiver-plugin.cjs'
+    $code = @'
+const fs = require("node:fs");
+const path = require("node:path");
+const [file, backup] = process.argv.slice(2);
+if (!fs.existsSync(file)) { console.log("Aucun reglage SaruLingo a desactiver."); process.exit(0); }
+let settings;
+try { settings = JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "")); }
+catch { throw new Error("Reglages Equicord illisibles. Le fichier original reste intact."); }
+if (!settings || typeof settings !== "object" || !settings.plugins || typeof settings.plugins !== "object") { console.log("Aucun reglage SaruLingo a desactiver."); process.exit(0); }
+const custom = settings.plugins.SaruLingo;
+if (!custom || typeof custom !== "object" || Array.isArray(custom)) { console.log("Aucun reglage SaruLingo a desactiver."); process.exit(0); }
+fs.mkdirSync(backup, { recursive: true });
+fs.copyFileSync(file, path.join(backup, "settings-avant-desinstallation.json"), fs.constants.COPYFILE_EXCL);
+custom.enabled = false;
+const temporary = file + ".saru-" + process.pid + ".tmp";
+fs.writeFileSync(temporary, JSON.stringify(settings, null, 4), { flag: "wx" });
+fs.renameSync(temporary, file);
+console.log("SaruLingo desactive. Tes reglages sont conserves.");
+'@
+    [IO.File]::WriteAllText($script, $code)
+    Invoke-Checked $Node @($script, $SettingsFile, $Backup)
+}
+
+function Get-PluginVersion {
+    param([string]$Plugin)
+    if (-not $Plugin) { return $null }
+    $sources = @(
+        @{ Name = 'version.ts'; Pattern = 'VERSION\s*=\s*"(\d+\.\d+\.\d+)"' },
+        @{ Name = 'version.txt'; Pattern = '(\d+\.\d+\.\d+)' },
+        @{ Name = 'README.md'; Pattern = 'SaruLingo\s+(\d+\.\d+\.\d+)' }
+    )
+    foreach ($entry in $sources) {
+        $file = Join-Path $Plugin $entry.Name
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { continue }
+        $match = [regex]::Match([IO.File]::ReadAllText($file), $entry.Pattern)
+        if ($match.Success) { return $match.Groups[1].Value }
+    }
+    return $null
+}
+
+function Restore-SaruSettings {
+    param([string]$Node, [string]$SettingsFile, [string]$SavedSettings, [string]$Backup)
+    $script = Join-Path $Backup 'restaurer-reglages.cjs'
+    $code = @'
+const fs = require("node:fs");
+const path = require("node:path");
+const [file, saved, backup] = process.argv.slice(2);
+const read = value => JSON.parse(fs.readFileSync(value, "utf8").replace(/^\uFEFF/, ""));
+const previous = read(saved);
+const savedPlugins = previous && previous.plugins;
+const custom = savedPlugins && (savedPlugins.SaruLingo || savedPlugins.SaruTranslate);
+if (!custom || typeof custom !== "object" || Array.isArray(custom)) { console.log("Aucun reglage SaruLingo dans la sauvegarde."); process.exit(0); }
+let settings = {};
+const exists = fs.existsSync(file);
+if (exists) { try { settings = read(file); } catch { throw new Error("Reglages Equicord illisibles. Le fichier original reste intact."); } }
+if (!settings || typeof settings !== "object" || Array.isArray(settings)) throw new Error("Reglages Equicord invalides.");
+if (!settings.plugins || typeof settings.plugins !== "object" || Array.isArray(settings.plugins)) settings.plugins = {};
+fs.mkdirSync(backup, { recursive: true });
+if (exists) fs.copyFileSync(file, path.join(backup, "settings-avant-restauration.json"), fs.constants.COPYFILE_EXCL);
+settings.plugins.SaruLingo = { ...custom };
+delete settings.plugins.SaruTranslate;
+const temporary = file + ".saru-" + process.pid + ".tmp";
+fs.mkdirSync(path.dirname(file), { recursive: true });
+fs.writeFileSync(temporary, JSON.stringify(settings, null, 4), { flag: "wx" });
+fs.renameSync(temporary, file);
+console.log("Reglages SaruLingo restaures. Les autres reglages sont conserves.");
+'@
+    New-Item -ItemType Directory -Path $Backup -Force | Out-Null
+    [IO.File]::WriteAllText($script, $code)
+    Invoke-Checked $Node @($script, $SettingsFile, $SavedSettings, $Backup)
+}
+
+function Get-PnpmForSource {
+    param([string]$Source, [string]$State, [string]$Node)
+    $package = [IO.File]::ReadAllText((Join-Path $Source 'package.json')) | ConvertFrom-Json
+    if ($package.packageManager -notmatch '^pnpm@(\d+\.\d+\.\d+)(?:\+.*)?$') { throw 'La version de pnpm est absente de package.json.' }
+    $version = $Matches[1]
+    $prefix = Join-Path $State ('outils\pnpm-' + $version)
+    return Ensure-LocalPnpm $Node $prefix $version
+}
+
+function Save-BuildFiles {
+    param([string]$Source, [string]$Backup)
+    $desktop = if ($script:ModName -eq 'Vencord') { Join-Path $Source 'dist' } else { Join-Path $Source 'dist\desktop' }
+    if (Test-Path -LiteralPath $desktop) { Copy-Item -LiteralPath $desktop -Destination (Join-Path $Backup 'desktop-avant') -Recurse -Force }
+}
+
+function Restore-BuildFiles {
+    param([string]$Source, [string]$Backup)
+    $desktop = if ($script:ModName -eq 'Vencord') { Join-Path $Source 'dist' } else { Join-Path $Source 'dist\desktop' }
+    $saved = Join-Path $Backup 'desktop-avant'
+    if (-not (Test-Path -LiteralPath $saved)) { return }
+    Get-ChildItem -LiteralPath $saved -File | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $desktop $_.Name) -Force }
+}
+
+function Invoke-SaruBuild {
+    param([string]$Source, $PnpmCommand, [bool]$RequirePlugin)
+    Push-Location -LiteralPath $Source
+    try {
+        Show-InstallerStage 4 'Preparation des dependances'
+        Write-Host 'Cette etape peut prendre quelques minutes. Patiente dans cette fenetre.' -ForegroundColor Gray
+        Invoke-Pnpm $PnpmCommand @('install', '--frozen-lockfile')
+        Show-InstallerStage 5 'Compilation de SaruLingo'
+        Write-Host 'Les details techniques sont enregistres dans le journal.' -ForegroundColor Gray
+        Invoke-Pnpm $PnpmCommand @('build', '--dev')
+    } finally { Pop-Location }
+    $desktop = if ($script:ModName -eq 'Vencord') { Join-Path $Source 'dist' } else { Join-Path $Source 'dist\desktop' }
+    $renderer = Join-Path $desktop 'renderer.js'
+    if (-not (Test-Path -LiteralPath $renderer -PathType Leaf)) { throw 'La compilation ne contient pas renderer.js. Aucune injection lancee.' }
+    $present = [IO.File]::ReadAllText($renderer).Contains('SaruLingo')
+    if ($RequirePlugin -and -not $present) { throw 'SaruLingo est absent de la compilation. Aucune injection lancee.' }
+    if (-not $RequirePlugin -and $present) { throw 'SaruLingo est encore present dans la compilation. Rien n a ete injecte.' }
+    return $desktop
+}
+
+function Get-ActiveSaruSource {
+    param($Target)
+    $source = Get-LoaderSource $Target.Loader
+    if (-not $source -or -not (Get-EquicordRoot $source)) { throw 'Discord ne charge pas de sources personnalisees compatibles. Rien n a ete modifie.' }
+    return $source
+}
+
+function Remove-SaruPlugin {
+    param($Target, [string]$State, [string]$Run)
+    Wait-DiscordClosed $Target.Name
+    Ensure-DiscordLaunchChain $Target $State $Run
+    $source = Get-ActiveSaruSource $Target
+    $plugin = Join-Path $source 'src\userplugins\saruTranslate'
+    if (-not (Test-Path -LiteralPath (Join-Path $plugin 'index.tsx') -PathType Leaf)) { throw 'SaruLingo est absent de ces sources. Rien n a ete modifie.' }
+    $backup = Join-Path $Run 'sauvegardes'
+    New-Item -ItemType Directory -Path $backup -Force | Out-Null
+    Save-UserPreferences $Target.Name $backup
+    Copy-Item -LiteralPath $plugin -Destination (Join-Path $backup 'saruTranslate-avant') -Recurse
+    Save-BuildFiles $source $backup
+    $node = Ensure-Tool 'node.exe' 'OpenJS.NodeJS.LTS'
+    $pnpm = Get-PnpmForSource $source $State $node
+    Write-Host 'Desinstallation de SaruLingo. La modification choisie reste installee.' -ForegroundColor Yellow
+    Remove-Item -LiteralPath $plugin -Recurse -Force
+    try {
+        [void](Invoke-SaruBuild $source $pnpm $false)
+    } catch {
+        Copy-Item -LiteralPath (Join-Path $backup 'saruTranslate-avant') -Destination $plugin -Recurse -Force
+        Restore-BuildFiles $source $backup
+        throw
+    }
+    $dataRoot = Get-EquicordDataRoot
+    $settingsFile = Join-Path $dataRoot 'settings\settings.json'
+    Disable-SaruSettings $node $settingsFile $backup
+    Write-Host 'SaruLingo a ete retire de la compilation. Redemarre Discord. Tes reglages restent dans une sauvegarde.' -ForegroundColor Green
+}
+
+function Restore-SaruBackup {
+    param($Target, [string]$State, [string]$Run)
+    Wait-DiscordClosed $Target.Name
+    Ensure-DiscordLaunchChain $Target $State $Run
+    $source = Get-ActiveSaruSource $Target
+    $installations = Join-Path $State 'installations'
+    $candidates = @()
+    if (Test-Path -LiteralPath $installations) {
+        $candidates = @(Get-ChildItem -LiteralPath $installations -Directory | ForEach-Object {
+            $saved = Join-Path $_.FullName 'sauvegardes\saruTranslate-avant'
+            if (Test-Path -LiteralPath (Join-Path $saved 'index.tsx') -PathType Leaf) {
+                [PSCustomObject]@{ Plugin = $saved; Run = $_.FullName; SavedAt = (Get-Item -LiteralPath $saved).LastWriteTime }
+            }
+        } | Sort-Object SavedAt -Descending)
+    }
+    if (-not $candidates.Count) { throw 'Aucune sauvegarde de SaruLingo trouvee. Rien n a ete modifie.' }
+    $candidate = $candidates[0]
+    $backup = Join-Path $Run 'sauvegardes'
+    New-Item -ItemType Directory -Path $backup -Force | Out-Null
+    Save-UserPreferences $Target.Name $backup
+    $plugin = Join-Path $source 'src\userplugins\saruTranslate'
+    $aside = Join-Path $backup 'saruTranslate-actuel'
+    if (Test-Path -LiteralPath $plugin) { Copy-Item -LiteralPath $plugin -Destination $aside -Recurse }
+    Save-BuildFiles $source $backup
+    $node = Ensure-Tool 'node.exe' 'OpenJS.NodeJS.LTS'
+    $pnpm = Get-PnpmForSource $source $State $node
+    Write-Host 'Restauration de la derniere sauvegarde de SaruLingo.' -ForegroundColor Yellow
+    if (Test-Path -LiteralPath $plugin) { Remove-Item -LiteralPath $plugin -Recurse -Force }
+    Copy-Item -LiteralPath $candidate.Plugin -Destination $plugin -Recurse
+    try {
+        [void](Invoke-SaruBuild $source $pnpm $true)
+    } catch {
+        if (Test-Path -LiteralPath $plugin) { Remove-Item -LiteralPath $plugin -Recurse -Force }
+        if (Test-Path -LiteralPath $aside) { Copy-Item -LiteralPath $aside -Destination $plugin -Recurse -Force }
+        Restore-BuildFiles $source $backup
+        throw
+    }
+    $dataRoot = Get-EquicordDataRoot
+    $settingsFile = Join-Path $dataRoot 'settings\settings.json'
+    $savedSettings = Join-Path $candidate.Run 'sauvegardes\settings-avant.json'
+    if (Test-Path -LiteralPath $savedSettings -PathType Leaf) {
+        Restore-SaruSettings $node $settingsFile $savedSettings $backup
+    }
+    Enable-SaruPlugin $node $settingsFile $backup
+    $version = Get-PluginVersion $plugin
+    Write-Host ('Sauvegarde restauree : version ' + $version + '. Restauration terminee. Relance Discord.') -ForegroundColor Green
 }
 
 function Show-SaruBanner {
@@ -774,7 +977,7 @@ try {
     $transcriptStarted = $true
     $script:ToolLog = Join-Path $run 'commandes.log'
     Show-SaruBanner
-    Write-Host 'SaruLingo 1.0.2 - par SaruTeki_' -ForegroundColor Magenta
+    Write-Host 'SaruLingo 1.0.3 - par SaruTeki_' -ForegroundColor Magenta
     Show-InstallerSection 'Choisis ta modification' 'Choisis celle que tu utilises deja dans Discord.'
     Show-InstallerOption '1' 'Equicord'
     Show-InstallerOption '2' 'Vencord'
@@ -784,7 +987,9 @@ try {
     Show-InstallerOption '1' 'Installer la modification choisie et SaruLingo' 'Pour une premiere installation.'
     Show-InstallerOption '2' 'Ajouter ou mettre a jour seulement SaruLingo' 'Pour Discord deja modifie. Sources existantes conservees.'
     Show-InstallerOption '3' 'Reparer le demarrage de Discord' 'Pour un Discord qui ne se lance plus.'
-    $action = Read-InstallerChoice 'Action (1, 2 ou 3)' @('1', '2', '3')
+    Show-InstallerOption '4' 'Desinstaller SaruLingo' 'Retire le plugin et recompile. Tes reglages sont sauvegardes.'
+    Show-InstallerOption '5' 'Restaurer la derniere sauvegarde' 'Remet la version precedente du plugin et ses reglages.'
+    $action = Read-InstallerChoice 'Action (1, 2, 3, 4 ou 5)' @('1', '2', '3', '4', '5')
     $sourceState = Join-Path $state $script:ModName
     New-Item -ItemType Directory -Path $sourceState -Force | Out-Null
     $plugin = Expand-PluginPayload $self (Join-Path $run 'paquet') $ExpectedPayloadHash
@@ -793,7 +998,7 @@ try {
     $target = Select-DiscordTarget $targets
     Show-InstallerSection 'Recapitulatif' 'Verifie tes choix avant de continuer.'
     Write-Host ('  Modification : ' + $script:ModName)
-    $actionLabels = @('Installer la modification choisie et SaruLingo', 'Ajouter ou mettre a jour seulement SaruLingo', 'Reparer le demarrage de Discord')
+    $actionLabels = @('Installer la modification choisie et SaruLingo', 'Ajouter ou mettre a jour seulement SaruLingo', 'Reparer le demarrage de Discord', 'Desinstaller SaruLingo', 'Restaurer la derniere sauvegarde')
     Write-Host ('  Action : ' + (Convert-InstallerText $actionLabels[[int]$action - 1]))
     Write-Host ('  Client : ' + $target.Name)
     Write-Host ('  Langue : ' + $script:InstallerLanguage)
@@ -804,6 +1009,16 @@ try {
     if ($confirmation -eq '2') { Write-Host 'Operation annulee. Aucun changement dans Discord.'; $exitCode = 0; exit 0 }
     if ($action -eq '3') {
         Repair-DiscordLaunch $target $state $run
+        $exitCode = 0
+        exit 0
+    }
+    if ($action -eq '4') {
+        Remove-SaruPlugin $target $state $run
+        $exitCode = 0
+        exit 0
+    }
+    if ($action -eq '5') {
+        Restore-SaruBackup $target $state $run
         $exitCode = 0
         exit 0
     }
@@ -845,6 +1060,14 @@ try {
         if (-not $script:SourcesRecovered -and (Get-LoaderSource $target.Loader) -ne $source) { throw 'La mise a jour seule necessite une installation personnalisee chargeant ces sources. Choisis Installer pour une installation standard.' }
     }
     Write-Host "Sources conservees : $source"
+    $installedVersion = Get-PluginVersion (Join-Path $source 'src\userplugins\saruTranslate')
+    $packageVersion = Get-PluginVersion $plugin
+    if (-not $packageVersion) { throw 'La version du paquet SaruLingo est illisible.' }
+    if ($action -eq '2') {
+        if (-not $installedVersion) { Write-Host ('SaruLingo n est pas encore installe. Version : ' + $packageVersion + '. Tes reglages, profils et glossaire sont conserves.') }
+        elseif ($installedVersion -eq $packageVersion) { Write-Host ('SaruLingo est deja a jour. Version : ' + $packageVersion + '. Tes reglages, profils et glossaire sont conserves.') }
+        else { Write-Host ('SaruLingo installe : ' + $installedVersion + ' -> ' + $packageVersion + '. Tes reglages, profils et glossaire sont conserves.') }
+    }
     foreach ($other in @(Get-DiscordTargets)) {
         if ($other.Name -ne $target.Name -and (Get-LoaderSource $other.Loader) -eq $source) {
             Write-Host ($other.Name + ' utilise la meme compilation : ferme-le aussi avant la mise a jour.') -ForegroundColor Yellow
@@ -869,18 +1092,8 @@ try {
         Assert-NoLinks $desktop
         Copy-Item -LiteralPath $desktop -Destination (Join-Path $backup 'desktop-avant') -Recurse
     }
-    Push-Location -LiteralPath $source
-    try {
-        Show-InstallerStage 4 'Preparation des dependances'
-        Write-Host 'Cette etape peut prendre quelques minutes. Patiente dans cette fenetre.' -ForegroundColor Gray
-        Invoke-Pnpm $pnpmCommand @('install', '--frozen-lockfile')
-        Show-InstallerStage 5 'Compilation de SaruLingo'
-        Write-Host 'Les details techniques sont enregistres dans le journal.' -ForegroundColor Gray
-        $buildStarted = $true
-        Invoke-Pnpm $pnpmCommand @('build', '--dev')
-    } finally { Pop-Location }
-    $renderer = Join-Path $desktop 'renderer.js'
-    if (-not (Test-Path -LiteralPath $renderer) -or -not [IO.File]::ReadAllText($renderer).Contains('SaruLingo')) { throw 'SaruLingo est absent de la compilation. Aucune injection lancee.' }
+    $buildStarted = $true
+    $desktop = Invoke-SaruBuild $source $pnpmCommand $true
     $buildComplete = $true
     Show-InstallerStage 6 'Activation et verification finale'
     Wait-DiscordClosed $target.Name

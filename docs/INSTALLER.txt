@@ -1,4 +1,4 @@
-SaruLingo 1.0.2
+SaruLingo 1.0.3
 
 GETTING STARTED
 Extract the ZIP, then run Installer-SaruLingo.exe normally.
@@ -19,7 +19,21 @@ ADD OR UPDATE SARULINGO
 Requires a custom installation already loading the detected source folder.
 Adds or replaces SaruLingo and recompiles while preserving other plugins and
 settings. No reinjection is performed when the loader already uses those sources.
+The installer shows the installed version and the package version before it
+builds. Settings, profiles and glossary are kept. The plugin also shows its
+version in the settings header and can check the latest GitHub release there.
 When compatible local sources are missing, the installer can offer official source recovery. It stops if detected custom plugins are missing their own sources.
+
+UNINSTALL SARULINGO
+Close Discord completely. The installer removes only the SaruLingo plugin from
+the sources that Discord loads, then rebuilds the mod and disables the plugin
+in the mod settings. Equicord or Vencord and your other plugins stay installed.
+Plugin files and settings are backed up before the change.
+
+RESTORE THE LAST BACKUP
+Close Discord completely. The installer restores the most recent SaruLingo
+plugin backup and its settings, then rebuilds the mod. Use it to undo an
+uninstall or a plugin update. Other plugins and their settings are not changed.
 
 REPAIR DISCORD STARTUP
 Close Discord completely. The installer backs up preferences and repairs only
@@ -47,7 +61,7 @@ Interface languages: French, English, German, Spanish and Brazilian Portuguese.
 Temporary cache: up to 500 translations and about 2 MiB of estimated content.
 Providers: Google Translate, DeepL and Kagi. Quality depends on the provider.
 Text is sent to the selected provider after protected content is masked.
-The 1.0.2 version number does not reset existing settings.
+The 1.0.3 version number does not reset existing settings.
 
 VALIDATION
 Development builds and TypeScript checks passed on isolated Equicord and Vencord

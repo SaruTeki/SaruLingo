@@ -27,7 +27,9 @@ A successful isolated test suite or installer build does not prove that every fu
 
 ## Releases
 
-The release workflow builds, tests and publishes the versioned assets on main or a matching v-prefixed tag. It preserves any existing release without replacing assets. Repository visibility is not changed. The local publish helper creates a private repository if it does not exist and never changes visibility or overwrites release assets.
+The public release workflow builds, tests and publishes the versioned assets on main or a matching v-prefixed tag. It creates a normal release, marks it latest and verifies that it is not a draft or prerelease. The final check uses the same /releases/latest endpoint as the plugin, so the release is visible to the update check. A draft or prerelease gets no notification. If an existing release is a draft or prerelease with the expected assets, the workflow publishes it as latest. It preserves existing assets without replacing them. It refuses to mark an older version latest. Repository visibility is not changed.
+
+The local publish helper (`scripts/publish-private.ps1 -Name SaruLingo-private`) creates a draft release in a private repository. It refuses to run against a public repository and never publishes the public release. Use the public release workflow for SaruLingo releases.
 
 ## Guide updates
 

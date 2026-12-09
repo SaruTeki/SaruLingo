@@ -1,12 +1,12 @@
 {
   "name": "sarulingo",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "license": "GPL-3.0-or-later",
   "description": "Discord translation plugin for Equicord and Vencord.",
   "author": "SaruTeki_ (Discord: 282203638540009482)",
   "scripts": {
-    "test": "node scripts/check-source.mjs && node tests/test-saru-integration.mjs && node tests/test-saru-enhancements.mjs && node tests/test-saru-user-rules.mjs",
+    "test": "node scripts/check-source.mjs && node tests/test-saru-integration.mjs && node tests/test-saru-enhancements.mjs && node tests/test-saru-updates.mjs && node tests/test-saru-user-rules.mjs",
     "build": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1"
   },
   "devDependencies": {

@@ -24,7 +24,7 @@ using System.Xml;
 [assembly: AssemblyProduct("SaruLingo")]
 [assembly: AssemblyCompany("SaruTeki_")]
 [assembly: AssemblyDescription("SaruLingo installer. Creator: 282203638540009482")]
-[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyVersion("1.0.3.0")]
 
 internal sealed class Installer
 {
@@ -79,11 +79,11 @@ internal sealed class Installer
         RefreshText();RefreshPanels();
     }
     string Mod { get {return Get<RadioButton>("Vencord").IsChecked==true?"Vencord":"Equicord";} }
-    string ActionChoice { get {return Get<RadioButton>("Install").IsChecked==true?"1":Get<RadioButton>("Repair").IsChecked==true?"3":"2";} }
-    string ActionText { get {return Text(ActionChoice=="1"?"install":ActionChoice=="3"?"repair":"update").Replace("{mod}",Mod);} }
+    string ActionChoice { get {return Get<RadioButton>("Install").IsChecked==true?"1":Get<RadioButton>("Repair").IsChecked==true?"3":Get<RadioButton>("Uninstall").IsChecked==true?"4":Get<RadioButton>("Restore").IsChecked==true?"5":"2";} }
+    string ActionText { get {return Text(ActionChoice=="1"?"install":ActionChoice=="3"?"repair":ActionChoice=="4"?"uninstall":ActionChoice=="5"?"restore":"update").Replace("{mod}",Mod);} }
     void RefreshText()
     {
-        string[,] labels={{"Tagline","tagline"},{"Creator","creator"},{"ConfigTitle","title"},{"ConfigHint","hint"},{"ModLabel","mod"},{"ClientLabel","client"},{"ActionLabel","action"},{"UpdateLabel","update"},{"UpdateHint","updateHint"},{"InstallHint","installHint"},{"RepairLabel","repair"},{"RepairHint","repairHint"},{"BackupHint","backup"},{"ReviewTitle","review"},{"ReviewHint","reviewHint"},{"ReviewBackup","backup"},{"LogTitle","log"}};
+        string[,] labels={{"Tagline","tagline"},{"Creator","creator"},{"ConfigTitle","title"},{"ConfigHint","hint"},{"ModLabel","mod"},{"ClientLabel","client"},{"ActionLabel","action"},{"UpdateLabel","update"},{"UpdateHint","updateHint"},{"InstallHint","installHint"},{"RepairLabel","repair"},{"RepairHint","repairHint"},{"UninstallLabel","uninstall"},{"UninstallHint","uninstallHint"},{"RestoreLabel","restore"},{"RestoreHint","restoreHint"},{"BackupHint","backup"},{"ReviewTitle","review"},{"ReviewHint","reviewHint"},{"ReviewBackup","backup"},{"LogTitle","log"}};
         for(int i=0;i<labels.GetLength(0);i++)Label(labels[i,0],labels[i,1]);
         Get<TextBlock>("InstallLabel").Text=Text("install").Replace("{mod}",Mod);
         Get<TextBlock>("Step1Text").Text="1   "+Text("configuration");Get<TextBlock>("Step2Text").Text="2   "+Text("installation");Get<TextBlock>("Step3Text").Text="3   "+Text("done");
@@ -207,8 +207,11 @@ internal sealed class Installer
         if(!match.Success || !match.Groups[1].Value.Contains("@@SARU_PROMPT@@"))throw new Exception("Missing GUI engine protocol");
         File.WriteAllText(System.IO.Path.Combine(folder,"engine.ps1"),match.Groups[1].Value,Encoding.UTF8);
         string test=System.IO.Path.Combine(folder,"test.ps1");
-        File.WriteAllText(test,". (Join-Path $PSScriptRoot 'engine.ps1') -LibraryOnly\r\n$prompts=@('Modification utilisee (1 ou 2)','Action (1, 2 ou 3)','Version Discord (1, 2 ou 3)','Continuer (1 ou 2)','fixture');$values=@('2','2','1','1','2');for($i=0;$i -lt 5;$i++){$reply=Read-Host $prompts[$i];if($reply -ne $values[$i]){exit 9}};Write-Host 'fixture-complete';exit 7",Encoding.UTF8);
+        File.WriteAllText(test,". (Join-Path $PSScriptRoot 'engine.ps1') -LibraryOnly\r\n$prompts=@('Modification utilisee (1 ou 2)','Action (1, 2, 3, 4 ou 5)','Version Discord (1, 2 ou 3)','Continuer (1 ou 2)','fixture');$values=@('2','2','1','1','2');for($i=0;$i -lt 5;$i++){$reply=Read-Host $prompts[$i];if($reply -ne $values[$i]){exit 9}};Write-Host 'fixture-complete';exit 7",Encoding.UTF8);
         installed[0]=true;Get<ComboBox>("Client").SelectedIndex=0;Get<RadioButton>("Vencord").IsChecked=true;
+        Get<RadioButton>("Uninstall").IsChecked=true;if(ActionChoice!="4")throw new Exception("Uninstall action mismatch");
+        Get<RadioButton>("Restore").IsChecked=true;if(ActionChoice!="5")throw new Exception("Restore action mismatch");
+        Get<RadioButton>("Update").IsChecked=true;if(ActionChoice!="2")throw new Exception("Update action mismatch");
         RefreshText();if(!Get<Button>("Primary").IsEnabled)throw new Exception("Installed client must enable Continue");
         Primary();if(!review || process!=null)throw new Exception("Review must precede engine start");review=false;
         var info=new ProcessStartInfo(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),"WindowsPowerShell","v1.0","powershell.exe"),"-NoLogo -NoProfile -STA -ExecutionPolicy Bypass -File \""+test+"\""){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8};
