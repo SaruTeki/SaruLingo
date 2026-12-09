@@ -9,7 +9,9 @@ ARCHIVE="$ROOT/build/$NAME.tar.gz"
 CHECKSUM="$ROOT/build/$NAME.tar.gz.sha256"
 
 command -v pnpm >/dev/null 2>&1 || { echo "pnpm est requis pour les tests." >&2; exit 1; }
-( cd "$ROOT" && pnpm test )
+if [ "${SARU_SKIP_PNPM_TEST:-0}" != "1" ]; then
+    ( cd "$ROOT" && pnpm test )
+fi
 bash "$ROOT/installer/linux/test-install.sh"
 
 rm -rf "$STAGE" "$ARCHIVE" "$CHECKSUM"
@@ -21,6 +23,19 @@ cp "$ROOT/LICENSE" "$STAGE/LICENSE"
 cp "$ROOT/NOTICE.md" "$STAGE/NOTICE.md"
 cp -a "$ROOT/src/userplugins/saruTranslate" "$STAGE/saruTranslate"
 find "$STAGE/saruTranslate" -type f -name '*.test.ts' -delete
+
+# Git for Windows checks out shell scripts with CRLF. Linux cannot run that file.
+node -e '
+const fs = require("fs");
+const p = process.argv[1];
+const text = fs.readFileSync(p, "utf8");
+if (text.includes("\r")) fs.writeFileSync(p, text.replace(/\r\n/g, "\n"));
+if (fs.readFileSync(p).includes(13)) {
+  console.error("install.sh contient des fins de ligne CRLF.");
+  process.exit(1);
+}
+' "$STAGE/install.sh"
+bash -n "$STAGE/install.sh"
 chmod +x "$STAGE/install.sh"
 
 tar -C "$ROOT/build" -czf "$ARCHIVE" "$NAME"

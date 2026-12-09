@@ -2,6 +2,7 @@ $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'hash-file.ps1')
 $build=Join-Path $root 'build'
+$version=(Get-Content (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).version
 New-Item -ItemType Directory -Path $build -Force | Out-Null
 $payload=Join-Path $build ('payload-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $payload | Out-Null
@@ -29,6 +30,9 @@ $env:SARUTRANSLATE_NO_PAUSE='1'
 if($LASTEXITCODE){throw 'Embedded plugin verification failed'}
 $archive=Join-Path $build 'SaruLingo-Installation.zip'
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $archive -Force
-$lines=foreach($name in @('SaruLingo-Installation.zip','Guide-SaruLingo.html')){(Get-SaruHash (Join-Path $build $name))+'  '+$name}
-[IO.File]::WriteAllLines((Join-Path $build 'SHA256SUMS.txt'),$lines,[Text.UTF8Encoding]::new($false))
+$names=@('SaruLingo-Installation.zip','Guide-SaruLingo.html')
+$linuxName='SaruLingo-Linux-'+$version+'.tar.gz'
+if(Test-Path (Join-Path $build $linuxName)){$names+=$linuxName}
+$lines=foreach($name in $names){(Get-SaruHash (Join-Path $build $name))+'  '+$name}
+[IO.File]::WriteAllText((Join-Path $build 'SHA256SUMS.txt'),(($lines -join "`n")+"`n"),[Text.UTF8Encoding]::new($false))
 Write-Host ('Release ready: '+$archive)

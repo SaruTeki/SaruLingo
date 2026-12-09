@@ -19,6 +19,10 @@ Installer verification loads resources without installation. Optional checks:
 .\build\Installer-SaruLingo.exe --selftest .\build\selftest.txt
 ```
 
+## Linux package
+
+Run `bash installer/linux/build-package.sh`. It runs the tests, creates `build/SaruLingo-Linux-<version>.tar.gz` and writes its `.sha256` file. The release workflow runs this script and attaches the archive with the Windows assets. The script converts `install.sh` to LF line endings, because a CRLF script does not run on Linux.
+
 ## Compile the plugin itself
 
 Clone a compatible Equicord or Vencord source checkout and follow its own dependency setup instructions. Copy src/userplugins/saruTranslate from this repository into that checkout under the same relative path. From the upstream checkout run its TypeScript check and development build, for example pnpm testTsc / pnpm build --dev on Equicord or pnpm test:ts / pnpm build --dev on Vencord. Script names may differ with upstream revisions.

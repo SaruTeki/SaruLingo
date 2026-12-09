@@ -20,6 +20,11 @@ jobs:
         run: npm install --global pnpm@12.18.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - name: Build the Linux package
+        shell: bash
+        env:
+          SARU_SKIP_PNPM_TEST: '1'
+        run: bash installer/linux/build-package.sh
       - run: pnpm build
       - name: Publish the verified latest release
         env:
@@ -29,6 +34,8 @@ jobs:
           $version=(Get-Content package.json -Raw | ConvertFrom-Json).version
           $tag='v'+$version
           if($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $tag){throw 'Tag and package version differ'}
+          $linuxAsset='build/SaruLingo-Linux-'+$version+'.tar.gz'
+          if(-not (Test-Path $linuxAsset)){throw 'Linux package missing'}
 
           function Get-ReleaseState {
               $json=gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName,isDraft,isPrerelease,assets 2>$null
@@ -54,13 +61,14 @@ jobs:
           $latestTag=Get-LatestTag
           if(-not $release){
               Confirm-NoNewerRelease $latestTag
-              gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "SaruLingo $version" --notes-file "releases/$tag.md" --latest build/SaruLingo-Installation.zip build/Guide-SaruLingo.html build/SHA256SUMS.txt
+              gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "SaruLingo $version" --notes-file "releases/$tag.md" --latest build/SaruLingo-Installation.zip build/Guide-SaruLingo.html $linuxAsset build/SHA256SUMS.txt
               if($LASTEXITCODE){throw 'Release creation failed'}
               $release=Get-ReleaseState
               $latestTag=Get-LatestTag
           }elseif($release.isDraft -or $release.isPrerelease){
               $names=@($release.assets | ForEach-Object { $_.name })
-              $missing=@('SaruLingo-Installation.zip','Guide-SaruLingo.html','SHA256SUMS.txt' | Where-Object { $names -notcontains $_ })
+              $required=@('SaruLingo-Installation.zip','Guide-SaruLingo.html','SHA256SUMS.txt',(Split-Path -Leaf $linuxAsset))
+              $missing=@($required | Where-Object { $names -notcontains $_ })
               if($missing.Count){throw ('The existing draft or prerelease is missing assets: '+($missing -join ', ')+'. Upload the assets or delete it, then rerun.')}
               Confirm-NoNewerRelease $latestTag
               gh release edit $tag --repo $env:GITHUB_REPOSITORY --draft=false --prerelease=false --latest
@@ -82,4 +90,8 @@ jobs:
           if(-not $release -or $release.tagName -ne $tag -or $release.isDraft -or $release.isPrerelease -or $latestTag -ne $tag){
               throw 'The release must be published, not a prerelease, and marked latest so the plugin update check can see it.'
           }
+          $finalNames=@($release.assets | ForEach-Object { $_.name })
+          $finalRequired=@('SaruLingo-Installation.zip','Guide-SaruLingo.html','SHA256SUMS.txt',(Split-Path -Leaf $linuxAsset))
+          $finalMissing=@($finalRequired | Where-Object { $finalNames -notcontains $_ })
+          if($finalMissing.Count){throw ('The published release is missing assets: '+($finalMissing -join ', '))}
           Write-Host ('Published latest release: ' + $tag)

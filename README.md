@@ -10,7 +10,7 @@
   <a href="#screenshots">Screenshots</a> ·
   <a href="BUILDING.md">Build from source</a>
 </p>
-<p align="center"><code>Windows</code> <code>Discord · Canary · PTB</code> <code>FR · EN · DE · ES · PT-BR</code></p>
+<p align="center"><code>Windows</code> <code>Linux</code> <code>Discord · Canary · PTB</code> <code>FR · EN · DE · ES · PT-BR</code></p>
 
 <p align="center">
   <img src="docs/guide/images/translation-en.png" alt="SaruLingo English settings showing translation modes, provider and separate incoming and outgoing preferences" width="940">
@@ -97,10 +97,14 @@ A request already sent to a provider may finish. Actual speed and translation qu
 
 ## Installation
 
+### Windows
+
 1. Open [Releases](https://github.com/SaruTeki/SaruLingo/releases) and download **SaruLingo-Installation.zip** from the latest published release.
 2. Extract the ZIP and run **Installer-SaruLingo.exe** normally, without administrator mode.
 3. Choose your language, **Equicord or Vencord**, and your installed client: **Discord Stable, Canary or PTB**.
 4. Choose the action and review the summary before continuing.
+
+The Windows installer offers these actions:
 
 | Action | Use it when… |
 | --- | --- |
@@ -127,11 +131,27 @@ The native window groups language, mod, Discord client and action choices, with 
 
 Startup repair does not reset settings, but it cannot fix every kind of Discord failure. See the [installer details](docs/INSTALLER.txt). This is a custom plugin build, not a standalone Discord extension or an official mod release.
 
+### Linux
+
+1. Open [Releases](https://github.com/SaruTeki/SaruLingo/releases) and download the Linux archive (**SaruLingo-Linux-*.tar.gz**) from the latest published release.
+2. Extract it and run the installer in a terminal:
+
+   ```bash
+   tar -xzf SaruLingo-Linux-*.tar.gz
+   cd SaruLingo-Linux-*
+   chmod +x install.sh
+   ./install.sh
+   ```
+
+3. Discord must be installed. The official `.deb`, `.rpm` or `.tar.gz` package is recommended. See [Linux installation details](installer/linux/README.md) for options, uninstall and troubleshooting.
+
+The Linux archive contains `install.sh`, `README-Linux.md`, the plugin source and the licence files. It does not contain `Installer-SaruLingo.exe`. The illustrated guide is the separate **Guide-SaruLingo.html** file on the release page.
+
 ## Five languages, one offline guide
 
 **Français · English · Deutsch · Español · Português (Brasil)**
 
-The release ZIP contains **Guide-SaruLingo.html**, an illustrated offline guide with search, image zoom and printing. It is also attached separately to the release. You can change its language without an Internet connection.
+The Windows release ZIP contains **Guide-SaruLingo.html**, an illustrated offline guide with search, image zoom and printing. It is also attached separately to the release, so Linux users can open it without the ZIP. You can change its language without an Internet connection.
 
 The language selected in the installer is applied to the plugin interface. Message translation languages remain separate settings.
 
@@ -145,7 +165,7 @@ The repository contains source and demonstration assets, **not personal Discord 
 
 ## Build and contribute
 
-See [BUILDING.md](BUILDING.md) for the Windows installer build and upstream plugin compilation instructions. Tests use simulated providers. Building this repository does not open or modify Discord.
+See [BUILDING.md](BUILDING.md) for the Windows and Linux build and upstream plugin compilation instructions. Tests use simulated providers. Building this repository does not open or modify Discord.
 
 For bug reports, describe the mod, Discord variant, steps and expected behavior. Redact credentials and private content. See [SECURITY.md](SECURITY.md).
 

@@ -8,10 +8,11 @@ Cette archive installe SaruLingo dans une version compilée d'Equicord ou de Ven
 - `saruTranslate/` : source du plugin.
 - `README-Linux.md` : ce fichier.
 - `LICENSE` et `NOTICE.md` : licences.
+- Le guide illustré est le fichier `Guide-SaruLingo.html` de la page de release. Il n'est pas dans cette archive.
 
 ## Prérequis
 
-- Linux x86_64 ou arm64.
+- Linux x86_64 (testé) ou arm64 (non testé).
 - Discord installé. Le paquet officiel `.deb`, `.rpm` ou `.tar.gz` est recommandé.
 - Le paquet Discord récent est un lanceur. Lance Discord une fois, puis ferme-le, pour télécharger l'application dans `~/.config/discord/app-*`. L'installateur détecte ce dossier automatiquement et choisit la version la plus récente s'il y en a plusieurs.
 - Git, Node.js 22 ou plus récent, et pnpm. Corepack peut fournir pnpm.
@@ -137,7 +138,7 @@ Pour les réglages, recopie seulement l'objet `plugins.SaruLingo` du fichier `se
 
 ## Limites
 
-Le script a été testé sur Ubuntu avec le paquet Discord officiel, sans écran (Xvfb). Le test couvre l'installation, l'injection, les réglages et la désinstallation. Une session graphique réelle n'a pas été vérifiée : ouvre Discord après l'installation pour confirmer que le plugin apparaît.
+Le script a été testé sur Ubuntu x86_64 avec le paquet Discord officiel, sans écran (Xvfb). Le test couvre l'installation, l'injection, les réglages et la désinstallation. Une session graphique réelle n'a pas été vérifiée : ouvre Discord après l'installation pour confirmer que le plugin apparaît. Les processeurs ARM n'ont pas été testés.
 
 Les fonds MP4 peuvent manquer du format vidéo nécessaire dans Electron sous Linux. Le WebM est plus sûr.
 
