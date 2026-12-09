@@ -97,6 +97,8 @@ A request already sent to a provider may finish. Actual speed and translation qu
 
 ## Installation
 
+SaruLingo installs into Equicord or Vencord on **Windows** and **Linux**. Choose your platform:
+
 ### Windows
 
 1. Open [Releases](https://github.com/SaruTeki/SaruLingo/releases) and download **SaruLingo-Installation.zip** from the latest published release.
