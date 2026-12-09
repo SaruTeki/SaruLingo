@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+Simplified the installer compatibility check for Discord 1.0.9271.
+
+- The installer has a shorter chatButtons source repair. It keeps the same fix and the same backup.
+- Existing settings, profiles and glossary are kept.
+
 ## 1.0.1
 
 Installer compatibility update for Discord 1.0.9271.

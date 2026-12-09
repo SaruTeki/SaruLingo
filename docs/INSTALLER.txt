@@ -1,4 +1,4 @@
-SaruLingo 1.0.1
+SaruLingo 1.0.2
 
 GETTING STARTED
 Extract the ZIP, then run Installer-SaruLingo.exe normally.
@@ -47,7 +47,7 @@ Interface languages: French, English, German, Spanish and Brazilian Portuguese.
 Temporary cache: up to 500 translations and about 2 MiB of estimated content.
 Providers: Google Translate, DeepL and Kagi. Quality depends on the provider.
 Text is sent to the selected provider after protected content is masked.
-The 1.0.1 version number does not reset existing settings.
+The 1.0.2 version number does not reset existing settings.
 
 VALIDATION
 Development builds and TypeScript checks passed on isolated Equicord and Vencord

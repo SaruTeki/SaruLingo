@@ -38,7 +38,7 @@ export function About({ compact = false }: { compact?: boolean; }) {
         <section className={cl("identity", { "identity-compact": compact })} lang={s.uiLanguage} style={themeStyle(s.colorTheme)} data-saru-theme={getTheme(s.colorTheme).id}>
             <div className={cl("hero")}>
                 <div className={cl("hero-top")}>
-                    <span className={cl("brand")}><span className={cl("monogram")} aria-hidden="true">S</span>SaruLingo <span className={cl("version")}>1.0.1</span></span>
+                    <span className={cl("brand")}><span className={cl("monogram")} aria-hidden="true">S</span>SaruLingo <span className={cl("version")}>1.0.2</span></span>
                     <span className={cl("saved")}><span aria-hidden="true">✓</span> {t.saved}</span>
                 </div>
                 <Heading tag="h2" className={cl("hero-title")}>{t.tagline}</Heading>

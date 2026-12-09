@@ -381,11 +381,10 @@ function Repair-ChatButtonsPatch {
     $file = Join-Path $Repository 'src\plugins\_api\chatButtons.ts'
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return }
     $text = [IO.File]::ReadAllText($file)
+    # Discord 1.0.9271 needs an extra ')' in this token.
     $fixed = 'find: ''"sticker"))'''
-    if ($text.Contains($fixed)) { return }
     $old = 'find: ''"sticker")'''
     if (-not $text.Contains($old)) { return }
-    New-Item -ItemType Directory -Path $Backup -Force | Out-Null
     Copy-Item -LiteralPath $file -Destination (Join-Path $Backup 'chatButtons-avant.ts') -Force
     [IO.File]::WriteAllText($file, $text.Replace($old, $fixed), [Text.UTF8Encoding]::new($false))
     Write-Host 'Correctif de compatibilite Discord applique a la copie de la modification.' -ForegroundColor Green
@@ -775,7 +774,7 @@ try {
     $transcriptStarted = $true
     $script:ToolLog = Join-Path $run 'commandes.log'
     Show-SaruBanner
-    Write-Host 'SaruLingo 1.0.1 - par SaruTeki_' -ForegroundColor Magenta
+    Write-Host 'SaruLingo 1.0.2 - par SaruTeki_' -ForegroundColor Magenta
     Show-InstallerSection 'Choisis ta modification' 'Choisis celle que tu utilises deja dans Discord.'
     Show-InstallerOption '1' 'Equicord'
     Show-InstallerOption '2' 'Vencord'
