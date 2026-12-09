@@ -27,12 +27,13 @@ assert_eq() {
 
 # 1. Detect and validate a source checkout.
 SRC="$TMP/equicord"
-mkdir -p "$SRC/src/userplugins"
+mkdir -p "$SRC/src"
 printf '{"name":"equicord"}\n' > "$SRC/package.json"
 : > "$SRC/pnpm-lock.yaml"
 MOD=""
 assert_eq "$(source_mod "$SRC")" "equicord" "source_mod lit le nom du paquet"
-validate_source "$SRC" || fail "validate_source accepte une source Equicord"
+validate_source "$SRC" || fail "validate_source accepte une source Equicord sans dossier userplugins"
+[ ! -d "$SRC/src/userplugins" ] || fail "le test couvre une source fraîche sans userplugins"
 MOD="vencord"
 if validate_source "$SRC"; then
     fail "validate_source refuse un mod différent"
@@ -227,5 +228,48 @@ backup_discord_asar >/dev/null
 [ -f "$BACKUP_DIR/discord-app.asar" ] || fail "backup_discord_asar copie app.asar"
 cmp -s "$TMP/discord/resources/app.asar" "$BACKUP_DIR/discord-app.asar" || fail "la sauvegarde ASAR est identique"
 pass "sauvegarde ASAR"
+
+# 14. Detect the app downloaded by the new Discord launcher.
+mkdir -p "$TMP/home/.config/discord/app-1.0.172/resources"
+printf 'asar-data\n' > "$TMP/home/.config/discord/app-1.0.172/resources/app.asar"
+printf 'channel = "stable"\n' > "$TMP/home/.config/discord/launcher.conf"
+cat > "$FAKEBIN/ps" <<'EOF'
+#!/usr/bin/env bash
+exit 0
+EOF
+chmod +x "$FAKEBIN/ps"
+HOME="$TMP/home" XDG_CONFIG_HOME="$TMP/home/.config" discord_candidates | grep -Fq "$TMP/home/.config/discord/app-1.0.172" || fail "discord_candidates détecte le dossier app-* du lanceur"
+(
+    HOME="$TMP/home"
+    XDG_CONFIG_HOME="$TMP/home/.config"
+    PATH="$FAKEBIN:$PATH"
+    DISCORD_DIR="$TMP/home/.config/discord"
+    check_discord >/dev/null
+    printf '%s\n' "$DISCORD_DIR"
+) > "$TMP/resolved-discord" || fail "check_discord résout le lanceur Discord"
+assert_eq "$(cat "$TMP/resolved-discord")" "$TMP/home/.config/discord/app-1.0.172" "check_discord utilise l'application téléchargée"
+pass "détection du lanceur Discord"
+
+# 15. Detect a Discord ASAR replaced by the mod loader.
+mkdir -p "$TMP/discord-patched/resources"
+printf '{"files":{"index.js":{"size":20,"offset":"0"}}}require("/tmp/Equicord/dist/desktop")' > "$TMP/discord-patched/resources/app.asar"
+printf 'original\n' > "$TMP/discord-patched/resources/_app.asar"
+DISCORD_DIR="$TMP/discord-patched"
+verify_injection || fail "verify_injection accepte un ASAR remplacé par le chargeur"
+mkdir -p "$TMP/discord-plain/resources"
+printf 'original\n' > "$TMP/discord-plain/resources/app.asar"
+DISCORD_DIR="$TMP/discord-plain"
+if verify_injection; then
+    fail "verify_injection refuse un ASAR non patché"
+fi
+DISCORD_DIR=""
+verify_injection || fail "verify_injection ignore l'absence de dossier Discord"
+pass "vérification de l'injection"
+
+# 16. Dry-run passes the Discord path to the injector.
+mkdir -p "$TMP/discord-dry/resources"
+OUT="$(env -u SARULINGO_INSTALL_LIB_ONLY PATH="$FAKEBIN:$PATH" XDG_STATE_HOME="$TMP/state" XDG_DATA_HOME="$TMP/data" bash "$INSTALL_SH" --dry-run --source "$SRC" --mod equicord --discord "$TMP/discord-dry" --yes 2>&1)" || fail "install.sh --dry-run --discord"
+printf '%s\n' "$OUT" | grep -Fq "+ pnpm inject --location $TMP/discord-dry" || fail "dry-run passe --location à pnpm inject"
+pass "chemin Discord transmis à l'injecteur"
 
 printf 'OK: %d tests\n' "$PASS"

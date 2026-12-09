@@ -65,7 +65,7 @@ Options :
   --mod equicord|vencord   Choisit le mod. Sinon, détection automatique.
   --source DOSSIER         Utilise des sources Equicord/Vencord existantes.
   --clone-dir DOSSIER      Dossier où cloner les sources si elles manquent.
-  --discord DOSSIER        Dossier de Discord (vérification facultative).
+  --discord DOSSIER        Dossier Discord (application ou lanceur).
   --language LANGUE        Langue de l'interface : fr, en, de, es, pt-BR.
   --yes, -y                Ne pose pas de question. Prend les choix par défaut.
   --dry-run                Affiche les actions sans rien modifier.
@@ -128,7 +128,6 @@ validate_source() {
     [ -d "$dir" ] || return 1
     [ -f "$dir/package.json" ] || return 1
     [ -d "$dir/src" ] || return 1
-    [ -d "$dir/src/userplugins" ] || return 1
     [ -f "$dir/pnpm-lock.yaml" ] || return 1
     mod="$(source_mod "$dir" || true)"
     [ -n "$mod" ] || return 1
@@ -264,23 +263,42 @@ setup_pnpm() {
     log "pnpm : $("${PNPM[@]}" --version 2>/dev/null || echo 'disponible')"
 }
 
+discord_launcher_apps() {
+    local base candidate
+    for base in \
+        "${XDG_CONFIG_HOME:-$HOME/.config}/discord" \
+        "${XDG_CONFIG_HOME:-$HOME/.config}/discord-canary" \
+        "${XDG_CONFIG_HOME:-$HOME/.config}/discord-ptb" \
+        "$HOME/.config/discord" "$HOME/.config/discord-canary" "$HOME/.config/discord-ptb"; do
+        for candidate in "$base"/app-*; do
+            [ -d "$candidate" ] || continue
+            if [ -f "$candidate/resources/app.asar" ] || [ -f "$candidate/resources/_app.asar" ]; then
+                printf '%s\n' "$candidate"
+            fi
+        done
+    done | awk '!seen[$0]++'
+}
+
 discord_candidates() {
     local candidate
-    for candidate in \
-        "/usr/share/discord" "/opt/discord" \
-        "/usr/share/discord-canary" "/opt/discord-canary" \
-        "/usr/share/discord-ptb" "/opt/discord-ptb" \
-        "/var/lib/flatpak/app/com.discordapp.Discord/current/active/files/discord" \
-        "$HOME/.local/share/flatpak/app/com.discordapp.Discord/current/active/files/discord" \
-        "/var/lib/flatpak/app/com.discordapp.DiscordCanary/current/active/files/discord" \
-        "$HOME/.local/share/flatpak/app/com.discordapp.DiscordCanary/current/active/files/discord" \
-        "/var/lib/flatpak/app/com.discordapp.DiscordPTB/current/active/files/discord" \
-        "$HOME/.local/share/flatpak/app/com.discordapp.DiscordPTB/current/active/files/discord" \
-        "/snap/discord/current/usr/share/discord"; do
-        if [ -f "$candidate/resources/app.asar" ] || [ -f "$candidate/resources/_app.asar" ]; then
-            printf '%s\n' "$candidate"
-        fi
-    done | awk '!seen[$0]++'
+    {
+        for candidate in \
+            "/usr/share/discord" "/opt/discord" \
+            "/usr/share/discord-canary" "/opt/discord-canary" \
+            "/usr/share/discord-ptb" "/opt/discord-ptb" \
+            "/var/lib/flatpak/app/com.discordapp.Discord/current/active/files/discord" \
+            "$HOME/.local/share/flatpak/app/com.discordapp.Discord/current/active/files/discord" \
+            "/var/lib/flatpak/app/com.discordapp.DiscordCanary/current/active/files/discord" \
+            "$HOME/.local/share/flatpak/app/com.discordapp.DiscordCanary/current/active/files/discord" \
+            "/var/lib/flatpak/app/com.discordapp.DiscordPTB/current/active/files/discord" \
+            "$HOME/.local/share/flatpak/app/com.discordapp.DiscordPTB/current/active/files/discord" \
+            "/snap/discord/current/usr/share/discord"; do
+            if [ -f "$candidate/resources/app.asar" ] || [ -f "$candidate/resources/_app.asar" ]; then
+                printf '%s\n' "$candidate"
+            fi
+        done
+        discord_launcher_apps
+    } | awk '!seen[$0]++'
 }
 
 check_discord() {
@@ -291,6 +309,13 @@ check_discord() {
     fi
     if [ -n "$DISCORD_DIR" ]; then
         DISCORD_DIR="$(expand_path "$DISCORD_DIR")"
+        if [ -f "$DISCORD_DIR/launcher.conf" ]; then
+            local resolved=""
+            resolved="$(discord_launcher_apps | head -n 1)"
+            [ -n "$resolved" ] || die "Le lanceur Discord n'a pas encore téléchargé l'application. Lance Discord une fois, ferme-le, puis relance."
+            DISCORD_DIR="$resolved"
+            log "Application Discord téléchargée : $DISCORD_DIR"
+        fi
         if [ ! -f "$DISCORD_DIR/resources/app.asar" ] && [ ! -f "$DISCORD_DIR/resources/_app.asar" ]; then
             die "Ce dossier ne ressemble pas à une installation Discord : $DISCORD_DIR"
         fi
@@ -358,7 +383,23 @@ compile_mod() {
 }
 
 inject_mod() {
-    run_in_source "${PNPM[@]}" inject
+    if [ -n "${DISCORD_DIR:-}" ]; then
+        run_in_source "${PNPM[@]}" inject --location "$DISCORD_DIR"
+    else
+        run_in_source "${PNPM[@]}" inject
+    fi
+}
+
+verify_injection() {
+    local asar="" size=0
+    [ "$DRY_RUN" -eq 0 ] || return 0
+    [ -n "${DISCORD_DIR:-}" ] || return 0
+    asar="$DISCORD_DIR/resources/app.asar"
+    [ -f "$asar" ] || return 1
+    [ -f "$DISCORD_DIR/resources/_app.asar" ] || return 1
+    size="$(wc -c < "$asar" | tr -d ' ')"
+    [ "${size:-0}" -lt 131072 ] || return 1
+    grep -a -q "require(" "$asar"
 }
 
 check_built_plugin() {
@@ -558,6 +599,11 @@ do_install() {
             warn "L'injection a échoué. La source et les réglages sont prêts."
             warn "Pour réessayer : cd \"$SOURCE_DIR\" && ${PNPM[*]} inject"
             warn "Si permission refusée : cd \"$SOURCE_DIR\" && sudo ${PNPM[*]} inject"
+            return 1
+        fi
+        if ! verify_injection; then
+            warn "L'injection n'a pas remplacé app.asar par le chargeur du mod."
+            warn "Discord ne chargera pas SaruLingo. Vérifie le dossier Discord, puis relance : cd \"$SOURCE_DIR\" && ${PNPM[*]} inject"
             return 1
         fi
     fi

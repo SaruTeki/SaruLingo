@@ -13,6 +13,7 @@ Cette archive installe SaruLingo dans une version compilée d'Equicord ou de Ven
 
 - Linux x86_64 ou arm64.
 - Discord installé. Le paquet officiel `.deb`, `.rpm` ou `.tar.gz` est recommandé.
+- Le paquet Discord récent est un lanceur. Lance Discord une fois, puis ferme-le, pour télécharger l'application dans `~/.config/discord/app-*`. L'installateur détecte ce dossier automatiquement.
 - Git, Node.js 22 ou plus récent, et pnpm. Corepack peut fournir pnpm.
 - Un terminal. Discord doit être installé et pouvoir démarrer dans une session graphique.
 - Les droits administrateur peuvent être nécessaires pour écrire dans `/usr/share` ou `/opt`.
@@ -33,7 +34,7 @@ Le script :
 1. Cherche une source Equicord ou Vencord. S'il n'en trouve pas, il propose de la cloner.
 2. Copie `saruTranslate` dans `src/userplugins`.
 3. Installe les dépendances et compile le mod.
-4. Lance `pnpm inject`. L'installateur CLI du mod s'exécute dans le terminal et peut demander quelle installation Discord patcher.
+4. Lance `pnpm inject` avec le dossier Discord détecté. L'installateur CLI du mod patche cette installation.
 5. Active SaruLingo dans les réglages du mod.
 
 L'injection utilise l'installateur CLI upstream. Elle reste dans le terminal.
@@ -57,7 +58,7 @@ Options utiles :
 - `--mod equicord|vencord` : choisit le mod.
 - `--source DOSSIER` : utilise une source existante.
 - `--clone-dir DOSSIER` : dossier de clonage si les sources manquent.
-- `--discord DOSSIER` : vérifie un dossier Discord précis.
+- `--discord DOSSIER` : vérifie un dossier Discord précis (application ou dossier du lanceur).
 - `--language fr|en|de|es|pt-BR` : langue de l'interface du plugin.
 - `--yes` : ne pose pas de question.
 - `--dry-run` : affiche les actions sans modifier les fichiers.
@@ -78,6 +79,8 @@ pnpm inject
 ## Après l'installation
 
 Le script sauvegarde `resources/app.asar` de l'installation Discord détectée avant l'injection. L'installateur upstream garde aussi ses propres sauvegardes.
+
+Après l'injection, le script vérifie que `app.asar` a bien été remplacé par le chargeur du mod. Sinon, il s'arrête avec une erreur.
 
 Redémarre Discord. Ouvre les réglages de SaruLingo dans Equicord ou Vencord.
 
@@ -125,7 +128,7 @@ Pour les réglages, recopie seulement l'objet `plugins.SaruLingo` du fichier `se
 
 ## Dépannage
 
-- **Discord introuvable** : utilise `--discord` avec le dossier qui contient `resources/app.asar`, ou laisse l'installateur du mod choisir.
+- **Discord introuvable** : avec le paquet lanceur, lance Discord une fois et ferme-le pour télécharger `~/.config/discord/app-*`. Utilise `--discord` avec le dossier qui contient `resources/app.asar`, ou laisse l'installateur du mod choisir.
 - **Permission refusée** : lance seulement l'injection avec `cd DOSSIER_SOURCE && sudo pnpm inject`. Ne lance pas la compilation avec `sudo`.
 - **Snap** : Discord via Snap n'est pas pris en charge. Installe Discord avec le paquet officiel.
 - **Flatpak** : le chemin peut varier. Utilise `--discord` ou l'installateur du mod.
@@ -134,7 +137,7 @@ Pour les réglages, recopie seulement l'objet `plugins.SaruLingo` du fichier `se
 
 ## Limites
 
-Le script a été vérifié par analyse syntaxique et tests de fonctions. Un test réel de l'injection dans Discord sous Linux reste nécessaire.
+Le script a été testé sur Ubuntu avec le paquet Discord officiel, sans écran (Xvfb). Le test couvre l'installation, l'injection, les réglages et la désinstallation. Une session graphique réelle n'a pas été vérifiée : ouvre Discord après l'installation pour confirmer que le plugin apparaît.
 
 Les fonds MP4 peuvent manquer du format vidéo nécessaire dans Electron sous Linux. Le WebM est plus sûr.
 
