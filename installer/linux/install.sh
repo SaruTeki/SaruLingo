@@ -273,6 +273,15 @@ discord_launcher_apps_in() {
     done | sort -Vr
 }
 
+discord_config_dir_for_launcher() {
+    local config="${XDG_CONFIG_HOME:-$HOME/.config}"
+    case "$(basename "$1")" in
+        discord-canary) printf '%s\n' "$config/discord-canary" ;;
+        discord-ptb) printf '%s\n' "$config/discord-ptb" ;;
+        *) printf '%s\n' "$config/discord" ;;
+    esac
+}
+
 discord_launcher_apps() {
     local config="${XDG_CONFIG_HOME:-$HOME/.config}" base
     for base in "$config/discord" "$config/discord-canary" "$config/discord-ptb"; do
@@ -304,7 +313,7 @@ discord_candidates() {
 }
 
 check_discord() {
-    local found="" line=""
+    local found="" line="" resolved=""
     if [ "$DRY_RUN" -eq 1 ]; then
         log "[dry-run] Vérification de Discord ignorée."
         return 0
@@ -312,11 +321,17 @@ check_discord() {
     if [ -n "$DISCORD_DIR" ]; then
         DISCORD_DIR="$(expand_path "$DISCORD_DIR")"
         if [ -f "$DISCORD_DIR/launcher.conf" ]; then
-            local resolved=""
-            resolved="$(discord_launcher_apps_in "$DISCORD_DIR" | head -n 1)"
+            resolved="$(discord_launcher_apps_in "$(discord_config_dir_for_launcher "$DISCORD_DIR")" | head -n 1)"
             [ -n "$resolved" ] || die "Le lanceur Discord n'a pas encore téléchargé l'application. Lance Discord une fois, ferme-le, puis relance."
             DISCORD_DIR="$resolved"
             log "Application Discord téléchargée : $DISCORD_DIR"
+        fi
+        if [ ! -f "$DISCORD_DIR/resources/app.asar" ] && [ ! -f "$DISCORD_DIR/resources/_app.asar" ]; then
+            resolved="$(discord_launcher_apps_in "$DISCORD_DIR" | head -n 1)"
+            if [ -n "$resolved" ]; then
+                DISCORD_DIR="$resolved"
+                log "Application Discord trouvée : $DISCORD_DIR"
+            fi
         fi
         if [ ! -f "$DISCORD_DIR/resources/app.asar" ] && [ ! -f "$DISCORD_DIR/resources/_app.asar" ]; then
             die "Ce dossier ne ressemble pas à une installation Discord : $DISCORD_DIR"

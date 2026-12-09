@@ -234,8 +234,9 @@ mkdir -p "$TMP/home/.config/discord/app-1.0.9/resources" "$TMP/home/.config/disc
 printf 'asar-data\n' > "$TMP/home/.config/discord/app-1.0.9/resources/app.asar"
 printf 'asar-data\n' > "$TMP/home/.config/discord/app-1.0.10/resources/app.asar"
 printf 'asar-data\n' > "$TMP/home/.config/discord-canary/app-1.0.5/resources/app.asar"
-printf 'channel = "stable"\n' > "$TMP/home/.config/discord/launcher.conf"
-printf 'channel = "canary"\n' > "$TMP/home/.config/discord-canary/launcher.conf"
+mkdir -p "$TMP/usr/share/discord" "$TMP/usr/share/discord-canary"
+printf 'channel = "stable"\n' > "$TMP/usr/share/discord/launcher.conf"
+printf 'channel = "canary"\n' > "$TMP/usr/share/discord-canary/launcher.conf"
 cat > "$FAKEBIN/ps" <<'EOF'
 #!/usr/bin/env bash
 exit 0
@@ -249,13 +250,22 @@ HOME="$TMP/home" XDG_CONFIG_HOME="$TMP/home/.config" discord_candidates | grep -
     DISCORD_DIR="$TMP/home/.config/discord"
     check_discord >/dev/null
     printf '%s\n' "$DISCORD_DIR"
-) > "$TMP/resolved-discord" || fail "check_discord résout le lanceur Discord"
+) > "$TMP/resolved-discord" || fail "check_discord résout le dossier app-*"
 assert_eq "$(cat "$TMP/resolved-discord")" "$TMP/home/.config/discord/app-1.0.10" "check_discord choisit la version la plus récente"
 (
     HOME="$TMP/home"
     XDG_CONFIG_HOME="$TMP/home/.config"
     PATH="$FAKEBIN:$PATH"
-    DISCORD_DIR="$TMP/home/.config/discord-canary"
+    DISCORD_DIR="$TMP/usr/share/discord"
+    check_discord >/dev/null
+    printf '%s\n' "$DISCORD_DIR"
+) > "$TMP/resolved-system" || fail "check_discord résout le lanceur système"
+assert_eq "$(cat "$TMP/resolved-system")" "$TMP/home/.config/discord/app-1.0.10" "check_discord utilise la config du lanceur système"
+(
+    HOME="$TMP/home"
+    XDG_CONFIG_HOME="$TMP/home/.config"
+    PATH="$FAKEBIN:$PATH"
+    DISCORD_DIR="$TMP/usr/share/discord-canary"
     check_discord >/dev/null
     printf '%s\n' "$DISCORD_DIR"
 ) > "$TMP/resolved-canary" || fail "check_discord résout le lanceur canary"
