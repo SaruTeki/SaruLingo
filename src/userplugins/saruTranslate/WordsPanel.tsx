@@ -58,7 +58,7 @@ export function About({ compact = false }: { compact?: boolean; }) {
         <section className={cl("identity", { "identity-compact": compact })} lang={s.uiLanguage} style={themeStyle(s.colorTheme)} data-saru-theme={getTheme(s.colorTheme).id}>
             <div className={cl("hero")}>
                 <div className={cl("hero-top")}>
-                    <span className={cl("brand")}><span className={cl("monogram")} aria-hidden="true">S</span>SaruLingo <span className={cl("version")}>{VERSION}</span></span>
+                    <span className={cl("brand")}><span className={cl("monogram")} aria-hidden="true">S</span><span className={cl("brand-name")}>SaruLingo</span> <span className={cl("version")}>{VERSION}</span></span>
                     <span className={cl("saved")}><span aria-hidden="true">✓</span> {t.saved}</span>
                 </div>
                 <Heading tag="h2" className={cl("hero-title")}>{t.tagline}</Heading>
@@ -109,7 +109,7 @@ export function AppearancePanel() {
                 <div className={cl("theme-heading")}><Heading tag="h5">{t.themeTitle}</Heading><span>{themeLabel(getTheme(s.colorTheme), s.uiLanguage)}</span></div>
                 <Paragraph size="xs">{t.themeDescription}</Paragraph>
                 <div className={cl("theme-picker")} role="group" aria-label={t.themeTitle}>
-                    {orderedThemes.map(theme => <Button key={theme.id} size="small" variant="none" className={cl("theme-swatch")} style={{ background: theme.pattern }} title={themeLabel(theme, s.uiLanguage)} aria-label={themeLabel(theme, s.uiLanguage)} aria-pressed={getTheme(s.colorTheme).id === theme.id} onClick={() => settings.store.colorTheme = theme.id}><span aria-hidden="true">{getTheme(s.colorTheme).id === theme.id ? "✓" : ""}</span></Button>)}
+                    {orderedThemes.map(theme => <Button key={theme.id} size="small" variant="none" className={cl("theme-swatch")} data-theme={theme.id} style={{ background: theme.pattern }} title={themeLabel(theme, s.uiLanguage)} aria-label={themeLabel(theme, s.uiLanguage)} aria-pressed={getTheme(s.colorTheme).id === theme.id} onClick={() => settings.store.colorTheme = theme.id}><span aria-hidden="true">{getTheme(s.colorTheme).id === theme.id ? "✓" : ""}</span></Button>)}
                 </div>
             </div>
             <CustomBackgroundControls />

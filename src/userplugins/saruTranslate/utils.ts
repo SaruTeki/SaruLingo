@@ -31,7 +31,7 @@ import { channelGuildId, editingGuildId, getEditorSettings, getScopedSettings } 
 import { translateWithContext } from "./protection";
 import { getServiceLanguages } from "./providerLanguages";
 import { resolveQuickLanguage } from "./quickLanguages";
-import { settings, syncServiceLanguages } from "./settings";
+import { settings } from "./settings";
 import { cachedTranslation, peekTranslationCache, syncTranslationCache } from "./translationCache";
 import { directRecipient, userRule } from "./userRules";
 
@@ -175,12 +175,14 @@ const showDeeplApiQuotaToast = onlyOnce(
     () => showToast({ text: uiText().quota, variant: "critical" })
 );
 
-async function deeplTranslate(text: string, sourceLang: string, targetLang: string): Promise<TranslationValue> {
-    if (!settings.store.deeplApiKey) {
-        showToast({ text: uiText().noKey, variant: "critical" });
+const showDeeplApiKeyToast = onlyOnce(
+    () => showToast({ text: uiText().noKey, variant: "critical" })
+);
 
-        settings.store.service = "google";
-        syncServiceLanguages();
+async function deeplTranslate(text: string, sourceLang: string, targetLang: string): Promise<TranslationValue> {
+    // DeepL stays selected. Google serves this translation only.
+    if (!settings.store.deeplApiKey) {
+        showDeeplApiKeyToast();
 
         return fallbackToGoogle(text, sourceLang, targetLang);
     }

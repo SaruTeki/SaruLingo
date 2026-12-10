@@ -219,7 +219,7 @@
       "title": "Themes, compact mode and backgrounds",
       "intro": "These settings customize SaruLingo, not Discord’s general theme.",
       "steps": [
-        "In Appearance, choose one of twenty circular theme swatches. Your choice is saved.",
+        "In Appearance, choose one of twenty-one circular theme swatches. Your choice is saved.",
         "Enable Compact mode for a narrow panel, two-row navigation and denser controls. Disable it to restore the regular layout.",
         "In Buttons, keep language buttons neutral, follow the plugin theme or choose a separate theme.",
         "Expand Custom background and import a local image, GIF or video. Images/GIFs: up to 25 MB; MP4/WebM: up to 250 MB, depending on available codecs.",

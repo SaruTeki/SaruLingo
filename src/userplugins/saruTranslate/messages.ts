@@ -112,7 +112,7 @@ const fr = {
     sendError: "SaruLingo : envoi annulé car la traduction a échoué. Réessaie ou désactive la traduction automatique.",
     conflictError: "Désactive la traduction automatique de Translate avant d’utiliser celle de SaruLingo. Envoi annulé.",
     fileSize: "Le fichier doit faire moins de 24 Ko.", listSize: "La liste est limitée à 12 000 caractères.", fileError: "Impossible de lire ce fichier texte.",
-    quota: "Quota DeepL épuisé. Traduction avec Google Translate.", noKey: "Clé DeepL absente. Traduction avec Google Translate.",
+    quota: "Quota DeepL épuisé. Google Translate traduit ce message. Ton service reste DeepL.", noKey: "Clé DeepL absente. Google Translate traduit ce message. Ton service reste DeepL.",
     connectDeepl: "Connexion à DeepL impossible. Réessaie dans quelques instants.", invalidDeepl: "Clé API DeepL invalide ou mauvaise offre sélectionnée.", invalidKagi: "Jeton Kagi invalide ou expiré.",
     tooManyParts: "Trop de fragments à traduire. Réduis la longueur du message.", emptyResult: "Le service a renvoyé une traduction vide.", protectedOnly: "Texte protégé", fromLanguage: "Traduit depuis"
 };
@@ -214,7 +214,7 @@ const en: Messages = {
     sendError: "SaruLingo: sending cancelled because translation failed. Try again or disable auto translation.",
     conflictError: "Disable auto translation in Translate before using it in SaruLingo. Sending cancelled.",
     fileSize: "The file must be smaller than 24 KB.", listSize: "The list is limited to 12,000 characters.", fileError: "Could not read this text file.",
-    quota: "DeepL quota exceeded. Using Google Translate.", noKey: "DeepL API key missing. Using Google Translate.",
+    quota: "DeepL quota exceeded. Google Translate translates this message. Your provider stays DeepL.", noKey: "DeepL API key missing. Google Translate translates this message. Your provider stays DeepL.",
     connectDeepl: "Could not connect to DeepL. Try again shortly.", invalidDeepl: "Invalid DeepL API key or incorrect plan selected.", invalidKagi: "Invalid or expired Kagi token.",
     tooManyParts: "Too many pieces to translate. Shorten the message.", emptyResult: "The service returned an empty translation.", protectedOnly: "Protected text", fromLanguage: "Translated from"
 };
@@ -315,7 +315,7 @@ const de: Messages = {
     sendError: "SaruLingo: Senden wegen eines Übersetzungsfehlers abgebrochen. Erneut versuchen oder automatische Übersetzung deaktivieren.",
     conflictError: "Deaktiviere die automatische Übersetzung in Translate, bevor du sie in SaruLingo nutzt. Senden abgebrochen.",
     fileSize: "Die Datei muss kleiner als 24 KB sein.", listSize: "Die Liste ist auf 12.000 Zeichen begrenzt.", fileError: "Diese Textdatei konnte nicht gelesen werden.",
-    quota: "DeepL-Kontingent aufgebraucht. Google Translate wird verwendet.", noKey: "DeepL-API-Schlüssel fehlt. Google Translate wird verwendet.",
+    quota: "DeepL-Kontingent aufgebraucht. Google Translate übersetzt diese Nachricht. Dein Dienst bleibt DeepL.", noKey: "DeepL-API-Schlüssel fehlt. Google Translate übersetzt diese Nachricht. Dein Dienst bleibt DeepL.",
     connectDeepl: "Verbindung zu DeepL nicht möglich. Versuche es gleich erneut.", invalidDeepl: "Ungültiger DeepL-API-Schlüssel oder falscher Tarif ausgewählt.", invalidKagi: "Ungültiger oder abgelaufener Kagi-Token.",
     tooManyParts: "Zu viele Textteile für die Übersetzung. Kürze die Nachricht.", emptyResult: "Der Dienst hat eine leere Übersetzung zurückgegeben.", protectedOnly: "Geschützter Text", fromLanguage: "Übersetzt aus"
 };
@@ -416,7 +416,7 @@ const es: Messages = {
     sendError: "SaruLingo: envío cancelado porque falló la traducción. Inténtalo de nuevo o desactiva la traducción automática.",
     conflictError: "Desactiva la traducción automática de Translate antes de usar la de SaruLingo. Envío cancelado.",
     fileSize: "El archivo debe ocupar menos de 24 KB.", listSize: "La lista está limitada a 12.000 caracteres.", fileError: "No se pudo leer este archivo de texto.",
-    quota: "Cuota de DeepL agotada. Se usará Google Translate.", noKey: "Falta la clave API de DeepL. Se usará Google Translate.",
+    quota: "Cuota de DeepL agotada. Google Translate traduce este mensaje. Tu servicio sigue siendo DeepL.", noKey: "Falta la clave API de DeepL. Google Translate traduce este mensaje. Tu servicio sigue siendo DeepL.",
     connectDeepl: "No se pudo conectar con DeepL. Inténtalo de nuevo en un momento.", invalidDeepl: "Clave API de DeepL no válida o plan incorrecto.", invalidKagi: "Token de Kagi no válido o caducado.",
     tooManyParts: "Hay demasiadas partes para traducir. Acorta el mensaje.", emptyResult: "El servicio devolvió una traducción vacía.", protectedOnly: "Texto protegido", fromLanguage: "Traducido del idioma"
 };

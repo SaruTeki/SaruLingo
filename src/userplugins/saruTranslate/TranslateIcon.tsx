@@ -70,9 +70,8 @@ function AutoTranslateConfirmModal(props: RenderModalProps) {
 export const TranslateChatBarIcon: ChatBarButtonFactory = props => {
     const { isMainChat, isAnyChat } = props;
     const supported = isMainChat || isAnyChat || [10, 11, 12].includes(props.channel.type);
-    const { autoTranslate } = useScopedSettings(["autoTranslate"], props.channel.id);
+    const { autoTranslate, showAutoTranslateTooltip } = useScopedSettings(["autoTranslate", "showAutoTranslateTooltip"], props.channel.id);
     const t = useMessages();
-    const { showAutoTranslateTooltip } = useScopedSettings(["showAutoTranslateTooltip"], props.channel.id);
 
     const [shouldShowTranslateEnabledTooltip, setter] = useState(false);
     useEffect(() => {
