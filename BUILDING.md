@@ -31,7 +31,7 @@ A successful isolated test suite or installer build does not prove that every fu
 
 ## Releases
 
-The version comes from `package.json`. The guide, the Windows installer and the Linux tests read it at build time.
+The version comes from `package.json`. The guide, the Windows installer and the Linux tests read it at build time. `pnpm test` also checks that `releases/v<version>.md` exists, links the four release assets and has Windows and Linux sections, and that `CHANGELOG.md` has the version.
 
 The public release workflow builds, tests and publishes the versioned assets on main or a matching v-prefixed tag. It creates a normal release, marks it latest and verifies that it is not a draft or prerelease. The final check uses the same /releases/latest endpoint as the plugin, so the release is visible to the update check. A draft or prerelease gets no notification. If an existing release is a draft or prerelease with the expected assets, the workflow publishes it as latest. It preserves existing assets without replacing them. It refuses to mark an older version latest. Repository visibility is not changed.
 

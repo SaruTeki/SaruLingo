@@ -6,7 +6,7 @@
   "description": "Discord translation plugin for Equicord and Vencord.",
   "author": "SaruTeki_ (Discord: 282203638540009482)",
   "scripts": {
-    "test": "node scripts/check-source.mjs && node tests/test-saru-integration.mjs && node tests/test-saru-enhancements.mjs && node tests/test-saru-updates.mjs && node tests/test-saru-user-rules.mjs",
+    "test": "node scripts/check-source.mjs && node scripts/check-release.mjs && node tests/test-release-check.mjs && node tests/test-saru-integration.mjs && node tests/test-saru-enhancements.mjs && node tests/test-saru-updates.mjs && node tests/test-saru-user-rules.mjs",
     "build": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1"
   },
   "devDependencies": {
