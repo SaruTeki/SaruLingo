@@ -14,13 +14,14 @@ import { useMessages } from "./i18n";
 import { languageLabel } from "./messages";
 import { profileSettings as settings } from "./profileSettings";
 import { QUICK_COUNTS, QUICK_LANGUAGE_KEYS, quickLanguageLabel, resolveQuickLanguage } from "./quickLanguages";
-import { orderedThemes, themeLabel, themeStyle } from "./themes";
+import { getTheme, orderedThemes, themeLabel, themeStyle } from "./themes";
 import { cl, getLanguages } from "./utils";
 
 const QUICK_KEYS = ["quickButtonCount", ...QUICK_LANGUAGE_KEYS, "service", "uiLanguage", "sentOutput", "colorTheme", "themeQuickButtons", "quickButtonTheme"] satisfies (keyof typeof settings.def)[];
 
 export function QuickButtonsPanel() {
     const s = settings.use(QUICK_KEYS);
+    const quickTheme = !s.quickButtonTheme || s.quickButtonTheme === "plugin" ? s.colorTheme : s.quickButtonTheme;
     const count = s.quickButtonCount ?? 3;
     const t = useMessages();
     const languages = getLanguages();
@@ -45,7 +46,7 @@ export function QuickButtonsPanel() {
             <div className={cl("quick-preview-composer")}>
                 <span className={cl("quick-preview-placeholder")}>{t.quickPreviewPlaceholder}</span>
                 <div className={cl("quick-preview-tools")}>
-                    {count > 0 && <div className={cl("quick-languages")} data-themed={s.themeQuickButtons ? "true" : "false"} style={s.themeQuickButtons ? themeStyle(!s.quickButtonTheme || s.quickButtonTheme === "plugin" ? s.colorTheme : s.quickButtonTheme) : undefined}>
+                    {count > 0 && <div className={cl("quick-languages")} data-themed={s.themeQuickButtons ? "true" : "false"} data-saru-theme={s.themeQuickButtons ? getTheme(quickTheme).id : undefined} style={s.themeQuickButtons ? themeStyle(quickTheme) : undefined}>
                         {QUICK_LANGUAGE_KEYS.slice(0, count).map(key => <span key={key} className={cl("quick-preview-chip")}>{quickLanguageLabel(s[key]) || "—"}</span>)}
                     </div>}
                     <span aria-hidden="true">⚙</span>

@@ -12,17 +12,26 @@ export interface GlossaryEntry { source: string; replacement: string; language: 
 export const glossaryScope = (entry: GlossaryEntry) => [...entry.servers ?? []].sort().join(",");
 export const validGlossarySize = (entries: GlossaryEntry[]) => entries.length <= MAX_GLOSSARY_RULES && JSON.stringify(entries).length <= MAX_GLOSSARY_BYTES;
 
+let parsedRaw: string | undefined;
+let parsedEntries: GlossaryEntry[] = [];
+
+/** Read-only cached parse: message rendering calls this for every visible message. */
 export function parseGlossary(raw: string | undefined): GlossaryEntry[] {
+    const key = raw ?? "";
+    if (key === parsedRaw) return parsedEntries;
+    parsedRaw = key;
+    parsedEntries = [];
     try {
-        const value: unknown = JSON.parse(raw || "[]");
-        if (!Array.isArray(value) || value.length > MAX_GLOSSARY_RULES || (raw?.length ?? 0) > MAX_GLOSSARY_BYTES) return [];
-        return value.filter((entry): entry is GlossaryEntry => entry && typeof entry === "object"
+        const value: unknown = JSON.parse(key || "[]");
+        if (!Array.isArray(value) || value.length > MAX_GLOSSARY_RULES || key.length > MAX_GLOSSARY_BYTES) return parsedEntries;
+        parsedEntries = value.filter((entry): entry is GlossaryEntry => entry && typeof entry === "object"
             && typeof entry.source === "string" && !!entry.source.trim() && entry.source.length <= 200
             && typeof entry.replacement === "string" && !!entry.replacement.trim() && entry.replacement.length <= 200
             && typeof entry.language === "string" && !!entry.language && entry.language.length <= 40
             && (entry.servers === undefined || Array.isArray(entry.servers) && entry.servers.length > 0 && entry.servers.length <= 500 && entry.servers.every((id: unknown) => typeof id === "string" && /^(?:dm|\d{1,22})$/.test(id))))
             .map(entry => ({ source: entry.source, replacement: entry.replacement, language: entry.language, ...(entry.servers ? { servers: [...new Set(entry.servers)].sort() } : {}) }));
-    } catch { return []; }
+        return parsedEntries;
+    } catch { return parsedEntries; }
 }
 
 export function glossaryForLanguage(raw: string | undefined, target: string, languages: Record<string, string>, guildId?: string, caseSensitive = false) {

@@ -160,8 +160,11 @@ export function TranslateModal({ rootProps }: { rootProps: RenderModalProps; }) 
         const surface = panel && panel !== document.body ? panel : null;
         surface?.classList.add(cl("modal-surface"));
         if (surface) surface.dataset.saruCompact = String(s.compactMode);
-        if (surface) for (const [key, value] of Object.entries(themeStyle(s.colorTheme))) surface.style.setProperty(key, String(value));
-        return () => { scroller.classList.remove(className); surface?.classList.remove(cl("modal-surface")); if (surface) delete surface.dataset.saruCompact; if (surface) for (const key of Object.keys(themeStyle(s.colorTheme))) surface.style.removeProperty(key); };
+        if (surface) {
+            surface.dataset.saruTheme = getTheme(s.colorTheme).id;
+            for (const [key, value] of Object.entries(themeStyle(s.colorTheme))) surface.style.setProperty(key, String(value));
+        }
+        return () => { scroller.classList.remove(className); surface?.classList.remove(cl("modal-surface")); if (surface) { delete surface.dataset.saruCompact; delete surface.dataset.saruTheme; } if (surface) for (const key of Object.keys(themeStyle(s.colorTheme))) surface.style.removeProperty(key); };
     }, [s.colorTheme, s.compactMode]);
     const t = useMessages();
     const extra = mediaExtras(s.uiLanguage);

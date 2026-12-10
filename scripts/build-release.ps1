@@ -36,3 +36,18 @@ if(Test-Path (Join-Path $build $linuxName)){$names+=$linuxName}
 $lines=foreach($name in $names){(Get-SaruHash (Join-Path $build $name))+'  '+$name}
 [IO.File]::WriteAllText((Join-Path $build 'SHA256SUMS.txt'),(($lines -join "`n")+"`n"),[Text.UTF8Encoding]::new($false))
 Write-Host ('Release ready: '+$archive)
+
+$syncTarget=$env:SARULINGO_SYNC_DIR
+$syncFile=Join-Path (Join-Path $env:LOCALAPPDATA 'SaruTranslate') 'sync-target.txt'
+if(-not $syncTarget -and (Test-Path $syncFile)){$syncTarget=(Get-Content $syncFile -Raw).Trim()}
+if($syncTarget){
+    if(Test-Path $syncTarget){
+        $syncArchive=Join-Path $syncTarget 'SaruLingo-Installation.zip'
+        Copy-Item -LiteralPath $archive -Destination $syncArchive -Force
+        $info="SaruLingo $version`nBuild: $([DateTime]::Now.ToString('yyyy-MM-dd HH:mm'))`nSHA-256: $(Get-SaruHash $archive)`n"
+        [IO.File]::WriteAllText((Join-Path $syncTarget 'SaruLingo-version.txt'),$info,[Text.UTF8Encoding]::new($false))
+        Write-Host ('Local copy ready: '+$syncArchive)
+    } else {
+        Write-Warning ('Local sync folder not found: '+$syncTarget)
+    }
+}

@@ -18,7 +18,7 @@
 
 import { TextButton } from "@components/Button";
 import { Message } from "@vencord/discord-types";
-import { ChannelStore, MessageStore, Parser, SelectedChannelStore, Tooltip, useEffect, UserStore, useRef, useState, useStateFromStores } from "@webpack/common";
+import { ChannelStore, MessageStore, Parser, SelectedChannelStore, Tooltip, useEffect, UserStore, useMemo, useRef, useState, useStateFromStores } from "@webpack/common";
 
 import { resolveChannelRule } from "./channelRules";
 import { useMessages } from "./i18n";
@@ -82,7 +82,8 @@ export function TranslationAccessory({ message }: { message: Message; }) {
         && !(s.ignoreBotMessages && (message.author?.bot || message.webhookId))
         && message.author?.id !== UserStore.getCurrentUser()?.id
         && !("vencordEmbeddedBy" in message && message.vencordEmbeddedBy)));
-    const requestKey = JSON.stringify([message.id, message.channel_id, content, eligible, manual?.revision, s.receivedInput, target ?? s.receivedOutput, s.service, s.deeplApiKey, s.kagiSession, s.protectedWords, s.ignoredPassages, s.glossary, s.caseSensitive, s.protectDiscord, s.translationCache]);
+    const requestKey = useMemo(() => JSON.stringify([message.id, message.channel_id, content, eligible, manual?.revision, s.receivedInput, target ?? s.receivedOutput, s.service, s.deeplApiKey, s.kagiSession, s.protectedWords, s.ignoredPassages, s.glossary, s.caseSensitive, s.protectDiscord, s.translationCache]),
+        [message.id, message.channel_id, content, eligible, manual?.revision, s.receivedInput, target, s.receivedOutput, s.service, s.deeplApiKey, s.kagiSession, s.protectedWords, s.ignoredPassages, s.glossary, s.caseSensitive, s.protectDiscord, s.translationCache]);
     return <IncomingTranslation key={requestKey} message={message} content={content} eligible={eligible} manualValue={manualValue} target={target} />;
 }
 

@@ -26,7 +26,7 @@ Read incoming translations beneath messages, translate a draft before sending it
 
 | Conversations | Your vocabulary | Your interface |
 | --- | --- | --- |
-| Translate incoming messages and edited messages | Protect words and phrases globally | Choose from 20 themes |
+| Translate incoming messages and edited messages | Protect words and phrases globally | Choose from 21 themes |
 | Translate drafts manually or automatically | Set preferred translations in a shared glossary | Enable an optional narrow compact layout |
 | Undo a translated draft and review before sending | Apply exceptions to several selected servers | Add your own local image, GIF or video background |
 | Customize server, channel, person and forum rules | Share vocabulary without replacing other settings | Use the interface and installer in five languages |

@@ -83,10 +83,10 @@ Visible message translations refresh when the message text is edited, including 
 Before installing or updating, invalid startup files are repaired only when a verified original archive for the same Discord installation is available. Otherwise installation stops before changing plugin sources or compiled files.
 
 
-SaruLingo includes 20 visual themes selected with circular swatches. Themes change colors, backgrounds, corner shapes and effects. The choice is saved automatically, shared across profiles and included in settings backups. Theme names and controls are available in all five interface languages.
+SaruLingo includes 21 visual themes selected with circular swatches. Themes change colors, backgrounds, corner shapes and effects. The choice is saved automatically, shared across profiles and included in settings backups. Theme names and controls are available in all five interface languages.
 
 
-Quick language buttons can keep their neutral appearance (default), follow the plugin theme or use any of the 20 themes independently. This choice is saved and included in settings backups.
+Quick language buttons can keep their neutral appearance (default), follow the plugin theme or use any of the 21 themes independently. This choice is saved and included in settings backups.
 
 
 CUSTOM BACKGROUNDS
@@ -96,7 +96,7 @@ Media files are stored locally in IndexedDB and are not uploaded by this feature
 Videos loop without sound and pause when the panel closes or Discord is hidden. Brightness, blur, card opacity, fitting, nine anchor positions, horizontal/vertical position, zoom, mirroring and video speed can be adjusted. A button resets framing.
 Custom backgrounds are now included in the main release.
 
-Background enhancements: drag the marker in the framing preview (or use arrow keys), save up to eight favorite backgrounds with their framing preferences (500 MB combined), choose video loop start/end times, switch to a still image with Economy mode, and preview the full panel without settings. Exit preview with its button or Escape. Favorites and media are local, not included in JSON backups. New backgrounds include a small static poster for Economy mode. The palette contains 20 themes in one ordered grid, with no category headings.
+Background enhancements: drag the marker in the framing preview (or use arrow keys), save up to eight favorite backgrounds with their framing preferences (500 MB combined), choose video loop start/end times, switch to a still image with Economy mode, and preview the full panel without settings. Exit preview with its button or Escape. Favorites and media are local, not included in JSON backups. New backgrounds include a small static poster for Economy mode. The palette contains 21 themes in one ordered grid, with no category headings.
 
 COMPACT SETTINGS
 The main panel uses a compact header and always-accessible tabs. Themes, backgrounds, favorites and video controls are in Appearance. Translation mode is shown only in Translation. Content scrolls inside a bounded panel so expanding advanced settings does not stretch the entire window. Interface language remains available in the header flags.

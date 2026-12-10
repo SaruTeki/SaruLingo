@@ -17,7 +17,7 @@ import { languageLabel } from "./messages";
 import { useScopedSettings } from "./profileSettings";
 import { QUICK_LANGUAGE_KEYS, quickLanguageLabel, resolveQuickLanguage } from "./quickLanguages";
 import { settings } from "./settings";
-import { themeStyle } from "./themes";
+import { getTheme, themeStyle } from "./themes";
 import { cl, getLanguages, translate } from "./utils";
 
 const DraftActions = findByPropsLazy("saveDraft", "clearDraft") as { saveDraft(channelId: string, content: string, type: number): void; };
@@ -89,6 +89,7 @@ export async function translateDraft(channelId: string, draftType: number, targe
 export const DraftTranslateButton: ChatBarButtonFactory = ({ isMainChat, isAnyChat, channel, type }) => {
     const t = useMessages();
     const s = useScopedSettings(QUICK_KEYS, channel.id);
+    const quickTheme = !s.quickButtonTheme || s.quickButtonTheme === "plugin" ? s.colorTheme : s.quickButtonTheme;
     const count = s.quickButtonCount ?? 3;
     const [busy, setBusy] = useState(false);
     const [activeLanguage, setActiveLanguage] = useState<string>();
@@ -110,7 +111,7 @@ export const DraftTranslateButton: ChatBarButtonFactory = ({ isMainChat, isAnyCh
         }
     };
 
-    return <div className={cl("quick-languages")} data-themed={s.themeQuickButtons ? "true" : "false"} style={s.themeQuickButtons ? themeStyle(!s.quickButtonTheme || s.quickButtonTheme === "plugin" ? s.colorTheme : s.quickButtonTheme) : undefined} role="group" aria-label={t.quickLanguages} aria-busy={busy}>
+    return <div className={cl("quick-languages")} data-themed={s.themeQuickButtons ? "true" : "false"} data-saru-theme={s.themeQuickButtons ? getTheme(quickTheme).id : undefined} style={s.themeQuickButtons ? themeStyle(quickTheme) : undefined} role="group" aria-label={t.quickLanguages} aria-busy={busy}>
             {QUICK_LANGUAGE_KEYS.slice(0, count).map(key => {
                 const languages = getLanguages();
                 const code = resolveQuickLanguage(s[key], languages, s.sentOutput);

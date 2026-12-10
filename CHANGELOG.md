@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Hollow Knight theme and DeepL fallback fix.
+
+- A new Hollow Knight theme: cavern black, bone white and pale soul blue, with a glowing mask, themed cards, buttons and tabs.
+- A missing DeepL API key or a used-up quota uses Google Translate for that translation only. The selected provider stays DeepL, and a warning says so in the five interface languages.
+
 ## 1.0.4
 
 Linux packaging and release page update.

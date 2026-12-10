@@ -6,6 +6,7 @@
 
 import type { CSSProperties } from "react";
 
+
 export const themes = [
     { id: "cyberpunk", names: ["Cyberpunk", "Cyberpunk", "Cyberpunk", "Cyberpunk", "Cyberpunk"], colors: ["#ae5bff", "#7357fa", "#ff49c5", "#35dfef"], surface: "#13101f", radius: "12px", pattern: "linear-gradient(130deg, #281052, #40123a 55%, #06343b)", glow: "18px" },
     { id: "aurora", names: ["Aurore boréale", "Aurora", "Polarlicht", "Aurora boreal", "Aurora boreal"], colors: ["#59e6c5", "#317e92", "#a78bfa", "#8bf1e0"], surface: "#0d1f24", radius: "20px", pattern: "radial-gradient(ellipse at 10% 0%, #205953, transparent 65%), linear-gradient(145deg, #122b34, #31204a)", glow: "14px" },
@@ -14,6 +15,7 @@ export const themes = [
     { id: "sunset", names: ["Coucher de soleil", "Sunset", "Sonnenuntergang", "Atardecer", "Pôr do sol"], colors: ["#ffa66b", "#bc584e", "#ef7baf", "#ffd38f"], surface: "#281923", radius: "18px", pattern: "linear-gradient(170deg, #4b285b, #a74655 68%, #b77443)", glow: "9px" },
     { id: "volcano", names: ["Volcan", "Volcano", "Vulkan", "Volcán", "Vulcão"], colors: ["#ff735c", "#9c302a", "#ffbd59", "#ffd084"], surface: "#241312", radius: "8px", pattern: "repeating-linear-gradient(125deg, transparent 0 30px, #ff8c2910 31px 32px), linear-gradient(120deg, #351212, #6c2614)", glow: "16px" },
     { id: "midnight", names: ["Minuit", "Midnight", "Mitternacht", "Medianoche", "Meia-noite"], colors: ["#99a9ff", "#47598d", "#b5a3df", "#c6d0ff"], surface: "#111623", radius: "12px", pattern: "radial-gradient(circle at 85% 25%, #cbd5ff66 0 1px, transparent 2px), radial-gradient(circle at 70% 65%, #cbd5ff55 0 1px, transparent 2px), linear-gradient(140deg, #141b35, #24203c)", glow: "5px" },
+    { id: "hollowknight", names: ["Hollow Knight", "Hollow Knight", "Hollow Knight", "Hollow Knight", "Hollow Knight"], colors: ["#f2efe4", "#071320", "#8fe9ff", "#5a7d96"], surface: "#02050a", radius: "4px", pattern: "radial-gradient(circle at 18% 22%, #c9f6ff2e 0 1px, transparent 2px), radial-gradient(circle at 72% 38%, #8fe9ff1f 0 1px, transparent 2px), radial-gradient(ellipse at 70% 115%, #241a3899, transparent 62%), radial-gradient(ellipse at 20% -10%, #0b2b3faa, transparent 60%), linear-gradient(160deg, #06101a, #02050a 60%, #05080d)", glow: "16px" },
     { id: "pastel", names: ["Pastel", "Pastel", "Pastell", "Pastel", "Pastel"], colors: ["#b6a9ea", "#80749e", "#e8b6c8", "#b6dbd2"], surface: "#282532", radius: "24px", pattern: "linear-gradient(125deg, #514767, #654f61 55%, #415d58)", glow: "0px" },
     { id: "sakura", names: ["Sakura", "Sakura", "Sakura", "Sakura", "Sakura"], colors: ["#f3a3ca", "#a4537f", "#daacf1", "#ffcadc"], surface: "#281b29", radius: "22px", pattern: "radial-gradient(ellipse at 85% 0%, #cc84a344, transparent 60%), linear-gradient(140deg, #4c2440, #32223e)", glow: "6px" },
     { id: "retro", names: ["Rétro", "Retro", "Retro", "Retro", "Retrô"], colors: ["#f1b85b", "#866123", "#d7a46b", "#fce1a3"], surface: "#211e16", radius: "4px", pattern: "repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 4px), linear-gradient(125deg, #3f301b, #2a2418)", glow: "3px" },
@@ -29,7 +31,7 @@ export const themes = [
     { "id":"carbon","names":["Carbone","Carbon","Carbon","Carbono","Carbono"],"colors":["#a4acb9","#454c5b","#838e9f","#c5cdd9"],"surface":"#171a20","radius":"4px","pattern":"repeating-linear-gradient(135deg, #ffffff06 0 2px, transparent 2px 6px), linear-gradient(145deg, #2a303a, #171d25)","glow":"0px" }
 ] as const;
 
-export const orderedThemes = ["cyberpunk", "synthwave", "nebula", "midnight", "ocean", "ice", "glass", "lagoon", "aurora", "mint", "forest", "desert", "retro", "sunset", "volcano", "cherry", "sakura", "pastel", "mono", "carbon"].map(id => themes.find(theme => theme.id === id)).filter((theme): theme is typeof themes[number] => !!theme);
+export const orderedThemes = ["cyberpunk", "synthwave", "nebula", "midnight", "hollowknight", "ocean", "ice", "glass", "lagoon", "aurora", "mint", "forest", "desert", "retro", "sunset", "volcano", "cherry", "sakura", "pastel", "mono", "carbon"].map(id => themes.find(theme => theme.id === id)).filter((theme): theme is typeof themes[number] => !!theme);
 
 export function getTheme(id: string | undefined) {
     return themes.find(theme => theme.id === id) ?? themes[0];
