@@ -24,8 +24,8 @@ Vencord ne prend pas en charge Discord installé avec Snap. Flatpak peut demande
 ## Installation
 
 ```bash
-tar -xzf SaruLingo-Linux-1.0.3.tar.gz
-cd SaruLingo-Linux-1.0.3
+tar -xzf SaruLingo-Linux-*.tar.gz
+cd SaruLingo-Linux-*
 chmod +x install.sh
 ./install.sh
 ```

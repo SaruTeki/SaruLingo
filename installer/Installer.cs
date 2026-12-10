@@ -24,7 +24,7 @@ using System.Xml;
 [assembly: AssemblyProduct("SaruLingo")]
 [assembly: AssemblyCompany("SaruTeki_")]
 [assembly: AssemblyDescription("SaruLingo installer. Creator: 282203638540009482")]
-[assembly: AssemblyVersion("1.0.3.0")]
+[assembly: AssemblyVersion("1.0.4.0")]
 
 internal sealed class Installer
 {

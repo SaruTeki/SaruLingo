@@ -4,5 +4,5 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-export const VERSION = "1.0.3";
+export const VERSION = "1.0.4";
 export const RELEASES_API = "https://api.github.com/repos/SaruTeki/SaruLingo/releases/latest";

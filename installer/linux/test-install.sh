@@ -3,6 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 INSTALL_SH="$ROOT/installer/linux/install.sh"
+EXPECTED_VERSION="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).version)' "$ROOT/package.json")"
 export SARULINGO_INSTALL_LIB_ONLY=1
 # shellcheck source=install.sh
 source "$INSTALL_SH"
@@ -52,7 +53,7 @@ pass "chemins de réglages"
 PLUGIN="$TMP/plugin"
 mkdir -p "$PLUGIN"
 printf 'export {};\n' > "$PLUGIN/index.tsx"
-printf 'export const VERSION = "1.0.3";\n' > "$PLUGIN/version.ts"
+printf 'export const VERSION = "%s";\n' "$EXPECTED_VERSION" > "$PLUGIN/version.ts"
 TARGET="$TMP/equicord/src/userplugins/saruTranslate"
 mkdir -p "$TARGET"
 printf 'old\n' > "$TARGET/old.ts"
@@ -128,12 +129,12 @@ NODE
 pass "désactivation des réglages"
 
 # 7. Read the plugin version.
-assert_eq "$(plugin_version "$ROOT/src/userplugins/saruTranslate")" "1.0.3" "plugin_version lit version.ts"
+assert_eq "$(plugin_version "$ROOT/src/userplugins/saruTranslate")" "$EXPECTED_VERSION" "plugin_version lit version.ts"
 pass "version du plugin"
 
 # 8. Help and version work before the Linux check.
 env -u SARULINGO_INSTALL_LIB_ONLY bash "$INSTALL_SH" --help >/dev/null || fail "install.sh --help"
-env -u SARULINGO_INSTALL_LIB_ONLY bash "$INSTALL_SH" --version | grep -Fq "1.0.3" || fail "install.sh --version"
+env -u SARULINGO_INSTALL_LIB_ONLY bash "$INSTALL_SH" --version | grep -Fq "$EXPECTED_VERSION" || fail "install.sh --version"
 pass "aide et version"
 
 # 9. Dry-run install uses the expected commands and writes nothing.

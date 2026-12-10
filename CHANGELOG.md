@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4
+
+Linux packaging and release page update.
+
+- The release workflow builds the Linux archive, checks the `install.sh` line endings and attaches it with the Windows files.
+- The release page shows the Windows and Linux packages, sizes and steps in one table.
+- The Linux README uses archive names that do not depend on the version.
+- The installer, guide and plugin show version 1.0.4. Settings, profiles and glossary are kept.
+
 ## 1.0.3
 
 Update and lifecycle release.
