@@ -19,3 +19,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
+
+  linux-installer:
+    uses: ./.github/workflows/linux-installer.yml
