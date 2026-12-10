@@ -12,7 +12,7 @@
   "empty": "Aucun chapitre trouvé. Essaie un autre mot.",
   "print": "Imprimer / PDF",
   "offline": "Guide hors ligne · Aucun téléchargement nécessaire pour le consulter",
-  "credit": "SaruLingo 1.0.4 · Créé par SaruTeki_ · Discord 282203638540009482",
+  "credit": "SaruLingo {{VERSION}} · Créé par SaruTeki_ · Discord 282203638540009482",
   "demo": "Captures de l’interface de démonstration du plugin, avec des noms fictifs. Le thème et les dimensions peuvent varier dans Discord.",
   "flow": [
     "Langue",

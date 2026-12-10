@@ -13,7 +13,7 @@
 <p align="center"><code>Windows</code> <code>Linux</code> <code>Discord · Canary · PTB</code> <code>FR · EN · DE · ES · PT-BR</code></p>
 
 <p align="center">
-  <img src="docs/guide/images/translation-en.png" alt="SaruLingo English settings showing translation modes, provider and separate incoming and outgoing preferences" width="940">
+  <img src="docs/guide/images/translation-en.webp" alt="SaruLingo English settings showing translation modes, provider and separate incoming and outgoing preferences" width="940">
 </p>
 
 SaruLingo brings translation into your Discord conversations, with control over **what gets translated, which language is used, and which words stay yours**.
@@ -43,7 +43,7 @@ Add a preferred translation once and use it across servers and direct messages. 
 A server-specific rule takes priority over the shared rule. Protected words stay protected. Existing per-server glossaries are migrated with their server restrictions preserved, and a backup is saved first.
 
 <p align="center">
-  <img src="docs/guide/images/glossary-en.png" alt="Shared glossary with Everywhere and Selected servers controls, search and an exception assigned to two servers" width="760">
+  <img src="docs/guide/images/glossary-en.webp" alt="Shared glossary with Everywhere and Selected servers controls, search and an exception assigned to two servers" width="760">
 </p>
 
 ## Screenshots
@@ -55,24 +55,24 @@ The images below show the real plugin components in an isolated demonstration in
     <td width="50%" valign="top">
       <h3>Languages, one click away</h3>
       <p>Keep zero to four language buttons and choose the languages you actually use. Buttons follow the active conversation’s server profile.</p>
-      <a href="docs/guide/images/buttons-en.png"><img src="docs/guide/images/buttons-en.png" alt="English language-button settings and chat bar preview" width="440"></a>
+      <a href="docs/guide/images/buttons-en.webp"><img src="docs/guide/images/buttons-en.webp" alt="English language-button settings and chat bar preview" width="440"></a>
     </td>
     <td width="50%" valign="top">
       <h3>Channels, forums and threads</h3>
       <p>Search your channels, collapse forum groups and keep inherited settings unless a publication needs its own rule.</p>
-      <a href="docs/guide/images/channels-en.png"><img src="docs/guide/images/channels-en.png" alt="English channel browser with a forum and its nested publication" width="440"></a>
+      <a href="docs/guide/images/channels-en.webp"><img src="docs/guide/images/channels-en.webp" alt="English channel browser with a forum and its nested publication" width="440"></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>Make it your own</h3>
       <p>Pick a theme, keep quick buttons neutral or themed, and optionally customize a local background inside SaruLingo.</p>
-      <a href="docs/guide/images/appearance-en.png"><img src="docs/guide/images/appearance-en.png" alt="SaruLingo appearance settings with circular color-theme previews" width="440"></a>
+      <a href="docs/guide/images/appearance-en.webp"><img src="docs/guide/images/appearance-en.webp" alt="SaruLingo appearance settings with circular color-theme previews" width="440"></a>
     </td>
     <td width="50%" valign="top">
       <h3>A smaller space</h3>
       <p>Compact mode is optional. It uses a narrow panel, denser cards and side-by-side language controls.</p>
-      <a href="docs/guide/images/compact-en.png"><img src="docs/guide/images/compact-en.png" alt="Optional narrow compact mode with English labels" width="300"></a>
+      <a href="docs/guide/images/compact-en.webp"><img src="docs/guide/images/compact-en.webp" alt="Optional narrow compact mode with English labels" width="300"></a>
     </td>
   </tr>
 </table>
@@ -82,7 +82,7 @@ The images below show the real plugin components in an isolated demonstration in
 
 Compare the original and translation, edit the result and confirm when ready. Correct a glossary term directly from the review, choose where it applies, then translate again. Cancelling the review does not send the message.
 
-<p align="center"><img src="docs/guide/images/review-en.png" alt="Editable side-by-side pre-send review with inline glossary correction" width="780"></p>
+<p align="center"><img src="docs/guide/images/review-en.webp" alt="Editable side-by-side pre-send review with inline glossary correction" width="780"></p>
 
 </details>
 
@@ -127,7 +127,7 @@ SaruLingo shows its version in the settings header and can check the latest GitH
 
 The native window groups language, mod, Discord client and action choices, with a summary before execution. Existing backup and startup checks remain in place. The screenshot is a demonstration; installed-client detection depends on your machine.
 
-<p align="center"><img src="docs/guide/images/installer-en.png" alt="SaruLingo graphical Windows installer in English" width="940"></p>
+<p align="center"><img src="docs/guide/images/installer-en.webp" alt="SaruLingo graphical Windows installer in English" width="940"></p>
 
 </details>
 

@@ -1,7 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const locales = ['fr', 'en', 'de', 'es', 'pt-BR'];
+const version = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'package.json'), 'utf8')).version;
 const content = Object.fromEntries(locales.map(locale => [locale, JSON.parse(fs.readFileSync(path.join(__dirname, 'locales', locale + '.json'), 'utf8'))]));
+for (const locale of locales) {
+ if (!content[locale].credit.includes('{{VERSION}}')) throw new Error('Missing version token in ' + locale);
+ content[locale].credit = content[locale].credit.replace('{{VERSION}}', version);
+}
 const extra = {
  fr: { title: 'Choisir le service et les options utiles', intro: 'Le service effectue la traduction. Les langues proposées et les identifiants nécessaires dépendent du service sélectionné.', steps: ['Google Translate ne demande pas de clé dans ce plugin. Pour DeepL, choisis l’offre Free ou Pro correspondant à ta clé, puis renseigne le champ API.', 'Pour Kagi, utilise un identifiant de session adapté à la traduction et le bouton de test de connexion. Un lien de recherche Kagi ne remplace pas cet identifiant.', 'Après un changement de service, vérifie les langues source/cible et les boutons rapides. Si une langue est indisponible, choisis une valeur de la liste du nouveau service.', 'La flèche d’échange des langues fonctionne quand la langue source est définie explicitement. Elle n’échange pas une détection automatique.', 'Maj + clic ou clic droit sur l’icône SaruLingo du chat bascule le mode de tes messages. La confirmation discrète après traduction peut être réglée dans Traduction.'], note: 'Ne partage jamais une capture contenant une clé ou un jeton. La disponibilité d’un fournisseur, ses conditions et ses limites dépendent de son service, pas du thème du plugin.' },
  en: { title: 'Providers and useful options', intro: 'The selected provider performs translations. Supported languages and required credentials depend on that provider.', steps: ['Google Translate needs no key in this plugin. For DeepL, choose the Free or Pro option matching your key and fill in the API field.', 'For Kagi, use a session credential suitable for translation and the connection test button. A Kagi search link is not a replacement credential.', 'After changing providers, recheck source/target languages and quick buttons. If a language is unavailable, select one offered by the new provider.', 'The swap arrow works when the source language is explicitly selected. It does not swap automatic detection.', 'Shift-click or right-click the SaruLingo chat icon to toggle your outgoing mode. The discreet post-translation confirmation can be configured in Translation.'], note: 'Never share a screenshot containing a key or token. Provider availability, terms and limits depend on that service, not on the plugin theme.' },
@@ -25,7 +30,7 @@ for (const locale of locales) {
  images[locale] = {};
  for (const section of content[locale].sections) {
   for (const key of [section.image, section.extra].filter(Boolean)) {
-   if (!images[locale][key]) images[locale][key] = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'images', key + '-' + locale + '.png')).toString('base64');
+   if (!images[locale][key]) images[locale][key] = 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, 'images', key + '-' + locale + '.webp')).toString('base64');
   }
  }
 }
@@ -37,8 +42,8 @@ const css = `
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 `;
 const payload = JSON.stringify({content, images}).replace(/</g, '\\u003c');
-const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SaruLingo: guide illustré hors ligne, disponible en français, anglais, allemand et espagnol."><title>SaruLingo · Guide</title><style>${css}</style></head><body>
-<a class="skip" href="#chapters">SaruLingo →</a><div class="progress" aria-hidden="true"></div><header class="top"><a class="brand" href="#top"><span class="logo" aria-hidden="true">S</span>SaruLingo <small>GUIDE · 1.0.4</small></a><div class="languages" role="group" aria-label="Language / Langue / Sprache / Idioma"><button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="de" lang="de">Deutsch</button><button type="button" data-lang="es" lang="es">Español</button><button type="button" data-lang="pt-BR" lang="pt-BR">Português (Brasil)</button></div></header>
+const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SaruLingo: guide illustré hors ligne, disponible en français, anglais, allemand, espagnol et portugais (Brésil)."><title>SaruLingo · Guide</title><style>${css}</style></head><body>
+<a class="skip" href="#chapters">SaruLingo →</a><div class="progress" aria-hidden="true"></div><header class="top"><a class="brand" href="#top"><span class="logo" aria-hidden="true">S</span>SaruLingo <small>GUIDE · ${version}</small></a><div class="languages" role="group" aria-label="Language / Langue / Sprache / Idioma"><button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="de" lang="de">Deutsch</button><button type="button" data-lang="es" lang="es">Español</button><button type="button" data-lang="pt-BR" lang="pt-BR">Português (Brasil)</button></div></header>
 <div class="layout" id="top"><aside class="sidebar"><button class="mobile-menu" type="button" aria-expanded="false"></button><input class="search" type="search" autocomplete="off"><h2></h2><nav></nav><button class="print" type="button"></button></aside><main><div class="hero"></div><div class="empty" hidden role="status"></div><div id="chapters"></div><footer class="footer"></footer></main></div>
 <dialog id="lightbox"><div class="dialog-bar"><p></p><button type="button"></button></div><img alt=""></dialog><noscript>Active JavaScript pour consulter ce guide interactif. / Enable JavaScript to read this interactive guide. / JavaScript aktivieren. / Activa JavaScript.</noscript>
 <script id="guide-data" type="application/json">${payload}</script>

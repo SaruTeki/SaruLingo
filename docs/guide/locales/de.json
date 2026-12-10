@@ -12,7 +12,7 @@
   "empty": "Keine passenden Kapitel. Versuche einen anderen Suchbegriff.",
   "print": "Drucken / PDF",
   "offline": "Offline-Anleitung · Zum Lesen ist kein Download nötig",
-  "credit": "SaruLingo 1.0.4 · Erstellt von SaruTeki_ · Discord 282203638540009482",
+  "credit": "SaruLingo {{VERSION}} · Erstellt von SaruTeki_ · Discord 282203638540009482",
   "demo": "Die Bilder zeigen die Demo-Oberfläche des Plugins mit erfundenen Namen. Theme und Abmessungen können in Discord abweichen.",
   "flow": [
     "Sprache",

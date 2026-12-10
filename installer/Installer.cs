@@ -24,7 +24,7 @@ using System.Xml;
 [assembly: AssemblyProduct("SaruLingo")]
 [assembly: AssemblyCompany("SaruTeki_")]
 [assembly: AssemblyDescription("SaruLingo installer. Creator: 282203638540009482")]
-[assembly: AssemblyVersion("1.0.4.0")]
+[assembly: AssemblyVersion("__VERSION__.0")]
 
 internal sealed class Installer
 {
@@ -60,6 +60,7 @@ internal sealed class Installer
         window.Height=Math.Min(810,SystemParameters.WorkArea.Height-36);
         using(var icon=new MemoryStream(ResourceBytes("Brand.ico")))window.Icon=BitmapFrame.Create(icon,BitmapCreateOptions.None,BitmapCacheOption.OnLoad);
         Get<Image>("BrandImage").Source=window.Icon;
+        Get<TextBlock>("VersionBadge").Text=Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
         window.MinWidth=Math.Min(800,window.Width);window.MinHeight=Math.Min(650,window.Height);
         Get<Button>("Close").Click+=(s,e)=>window.Close();
         Get<Button>("Minimize").Click+=(s,e)=>window.WindowState=WindowState.Minimized;
@@ -238,7 +239,7 @@ internal sealed class Installer
             int lang=args.Length>2?Array.IndexOf(new[]{"fr","en","de","es","pt-BR"},args[2]):0;if(lang<0)lang=0;
             var installer=new Installer(lang);
             if(args.Length>1&&args[0]=="--selftest"){installer.SelfTest(args[1]);return 0;}
-            if(args.Length>0&&args[0]=="--verify"){if(args.Length>1)File.WriteAllText(args[1],"OK: resources, engine integrity, XAML and five UI languages.");return 0;}
+            if(args.Length>0&&args[0]=="--verify"){if(installer.Get<TextBlock>("VersionBadge").Text!=Assembly.GetExecutingAssembly().GetName().Version.ToString(3))throw new Exception("Version badge mismatch");if(args.Length>1)File.WriteAllText(args[1],"OK: resources, engine integrity, XAML, version badge and five UI languages.");return 0;}
             if(args.Length>1&&args[0]=="--preview"){installer.Preview(args[1]);return 0;}
             app.ShutdownMode=ShutdownMode.OnMainWindowClose;app.Run(installer.window);return 0;
         }

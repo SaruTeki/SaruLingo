@@ -7,7 +7,8 @@ Linux packaging and release page update.
 - The release workflow builds the Linux archive, checks the `install.sh` line endings and attaches it with the Windows files.
 - The release page shows the Windows and Linux packages, sizes and steps in one table.
 - The Linux README uses archive names that do not depend on the version.
-- The installer, guide and plugin show version 1.0.4. Settings, profiles and glossary are kept.
+- The guide images use WebP. The guide drops from 19.1 MB to 4.2 MB, and the Windows ZIP from 14.9 MB to 3.7 MB.
+- The installer, guide header and plugin show version 1.0.4. Settings, profiles and glossary are kept.
 
 ## 1.0.3
 
