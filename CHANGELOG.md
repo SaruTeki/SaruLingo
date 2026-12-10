@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.0.5
 
-Hollow Knight theme and DeepL fallback fix.
+Hollow Knight theme and translation fixes.
 
 - A new Hollow Knight theme: cavern black, bone white and pale soul blue, with a glowing mask, themed cards, buttons and tabs.
+- The Manual/Automatic control writes to the selected profile. The active button is visible and its text is no longer clipped.
+- Switch rows use clean dividers instead of cramped frames. The switches stay visible on narrow panels.
 - A missing DeepL API key or a used-up quota uses Google Translate for that translation only. The selected provider stays DeepL, and a warning says so in the five interface languages.
+- Less repeated work: the glossary is parsed once and cached, translation keys are memoized, and the chat button uses one settings subscription.
+- The installer, guide header and plugin show version 1.0.5. Settings, profiles and glossary are kept.
 
 ## 1.0.4
 
