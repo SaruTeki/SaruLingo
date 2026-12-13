@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.6
+
+Embed translation and installer clean-up.
+
+- Every embed with a title, a description or fields is translated: link previews, videos, articles and bot embeds. Forwarded embeds are included.
+- The right-click entry "Translate embeds" stays visible when automatic embed translation is on.
+- The settings card keeps its 19 px side margins. In the Hollow Knight theme, the version block no longer touches the black frame.
+- The installer no longer patches `src/plugins/_api/chatButtons.ts`. It cannot leave a modified file that blocks the next `git pull`.
+- New tests cover message text, the channel index and the glossary cache.
+- The installer, guide header and plugin show version 1.0.6. Settings, profiles and glossary are kept.
+
 ## 1.0.5
 
 Hollow Knight theme and translation fixes.

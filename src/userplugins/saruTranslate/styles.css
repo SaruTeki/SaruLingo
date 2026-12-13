@@ -645,6 +645,12 @@
     margin-top: 4px;
 }
 
+.vc-saruteki-translate-accessory-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
 .vc-saruteki-translate-accessory {
     display: flex;
     align-items: flex-start;
@@ -666,6 +672,16 @@
     margin-top: 2px;
     color: var(--text-link);
     opacity: 0.8;
+}
+
+.vc-saruteki-translate-accessory-label {
+    flex-shrink: 0;
+    align-self: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text-muted, var(--text-subtle));
 }
 
 .vc-saruteki-translate-accessory-text {
@@ -2202,9 +2218,36 @@
 .vc-saruteki-translate-glossary-servers { display: flex; flex-wrap: wrap; gap: 8px; max-height: 200px; overflow-y: auto; scrollbar-color: var(--saru-violet) transparent; scrollbar-width: thin; }
 .vc-saruteki-translate-glossary-scope-label { display: block; margin-top: 6px; color: var(--text-muted); font-size: 12px; overflow-wrap: anywhere; }
 .vc-saruteki-translate-glossary-rule .vc-saruteki-translate-actions { flex-wrap: wrap; }
-.vc-saruteki-translate-update-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--saru-border); }
+.vc-saruteki-translate-identity:not(.vc-saruteki-translate-identity-compact) :is(.vc-saruteki-translate-locale-row, .vc-saruteki-translate-update-row) {
+    padding-inline: 19px;
+}
+
+.vc-saruteki-translate-update-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--saru-border); }
 .vc-saruteki-translate-update-row p { color: var(--text-muted, var(--text-subtle)); margin: 4px 0 0; max-width: 460px; }
-.vc-saruteki-translate-update-row button { flex-shrink: 0; }
+.vc-saruteki-translate-update-row button.vc-btn-base { flex-shrink: 0; min-height: 34px; padding: 6px 14px; }
+
+[data-saru-theme="hollowknight"] .vc-saruteki-translate-update-row button.vc-btn-base {
+    border: 1px solid var(--saru-hk-steel) !important;
+    border-radius: 4px !important;
+    background: #05080b !important;
+    color: var(--saru-hk-ivory) !important;
+    box-shadow: none !important;
+}
+
+[data-saru-theme="hollowknight"] .vc-saruteki-translate-update-row button.vc-btn-base::before,
+[data-saru-theme="hollowknight"] .vc-saruteki-translate-update-row button.vc-btn-base::after {
+    content: none !important;
+}
+
+/* Hollow Knight: keep the version block clear of the rule and of the black frame. */
+.vc-saruteki-translate-identity[data-saru-theme="hollowknight"]:not(.vc-saruteki-translate-identity-compact) {
+    padding-bottom: 18px;
+}
+
+.vc-saruteki-translate-identity[data-saru-theme="hollowknight"]:not(.vc-saruteki-translate-identity-compact) .vc-saruteki-translate-update-row {
+    padding-top: 22px;
+    padding-bottom: 8px;
+}
 @media (max-width: 520px) { .vc-saruteki-translate-update-row { align-items: flex-start; flex-direction: column; } }
 
 /* Hollow Knight — single theme layer.
@@ -2444,7 +2487,7 @@
 
 /* ----------------------------------------------------------------- buttons */
 
-[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode) {
+[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-update-button):not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode) {
     position: relative;
     border: 1px solid var(--saru-hk-steel) !important;
     border-radius: 0 !important;
@@ -2455,7 +2498,7 @@
     transition: background 200ms, box-shadow 200ms, color 160ms, transform 160ms;
 }
 
-[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode)::before {
+[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-update-button):not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode)::before {
     content: "";
     position: absolute;
     inset: 4px;
@@ -2464,7 +2507,7 @@
     pointer-events: none;
 }
 
-[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode)::after {
+[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-update-button):not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode)::after {
     content: "✦";
     position: absolute;
     top: 2px;
@@ -2477,7 +2520,7 @@
     pointer-events: none;
 }
 
-[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode):hover:not(:disabled) {
+[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-update-button):not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode):hover:not(:disabled) {
     background: linear-gradient(180deg, #14303d, #071016) !important;
     border-color: var(--saru-hk-cyan) !important;
     color: #fff !important;
@@ -2485,7 +2528,7 @@
     transform: translateY(-1px);
 }
 
-[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode):active:not(:disabled) {
+[data-saru-theme="hollowknight"] button.vc-btn-base:not(.vc-saruteki-translate-update-button):not(.vc-saruteki-translate-theme-swatch):not(.vc-saruteki-translate-tab):not(.vc-saruteki-translate-profile-selector):not(.vc-saruteki-translate-locale):not(.vc-saruteki-translate-mode):active:not(:disabled) {
     transform: translateY(1px);
     box-shadow: inset 0 0 22px #8fe9ff33, inset 0 0 0 1px #02050a !important;
 }

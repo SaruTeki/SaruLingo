@@ -8,12 +8,13 @@ import { Button, TextButton } from "@components/Button";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { ChannelStore, GuildChannelStore, GuildStore, MessageStore, SearchableSelect, SelectedChannelStore, TextInput, useEffect, useRef, UserStore, useState, useStateFromStores } from "@webpack/common";
+import { ChannelStore, GuildChannelStore, GuildStore, MessageStore, React, SearchableSelect, SelectedChannelStore, TextInput, useEffect, useMemo, useRef, UserStore, useState, useStateFromStores } from "@webpack/common";
 
 import { advancedText } from "./advancedMessages";
 import { BatchChannelRules } from "./BatchChannelRules";
+import { buildChannelIndex, matchChannelIds } from "./channelIndex";
 import { inferChannelLanguage } from "./channelLanguage";
-import { ChannelRule, parseChannelRules, resolveChannelRule } from "./channelRules";
+import { ChannelRule, parseChannelRules } from "./channelRules";
 import { useMessages } from "./i18n";
 import { languageLabel } from "./messages";
 import { PanelIcon } from "./PanelIcon";
@@ -44,30 +45,45 @@ export function ChannelRulesPanel() {
     const [busy, setBusy] = useState(false);
     const [status, setStatus] = useState("");
     useEffect(() => () => { requestId.current++; }, []);
-    const rules = parseChannelRules(s.channelRules);
     const guildId = editingGuildId();
+    const rules = useMemo(() => parseChannelRules(s.channelRules), [s.channelRules]);
     const belongs = (id: string) => {
         const channel = ChannelStore.getChannel(id);
         if (channel) return (channel.guild_id || undefined) === guildId;
         const scope = rules[id]?.guildId;
         return scope === undefined ? !guildId && Object.hasOwn(rules, id) : (scope ?? undefined) === guildId;
     };
-    const visibleRules = Object.entries(rules).filter(([id]) => belongs(id));
     const catalog = useStateFromStores([GuildChannelStore, ChannelStore], () => {
         if (!guildId) return ChannelStore.getSortedPrivateChannels().filter(channel => [1, 3].includes(channel.type));
         const groups = GuildChannelStore.getChannels(guildId);
         return [...new Map([...Object.values(groups).flat().map(entry => entry.channel), ...ChannelStore.getAllThreadsForGuild(guildId)].filter(channel => channel && channel.guild_id === guildId && [0, 5, 10, 11, 12, 15, 16].includes(channel.type)).map(channel => [channel.id, channel])).values()];
     }, [guildId]);
-    const channelName = (channel: typeof catalog[number]) => channel.name || channel.recipients?.map(id => UserStore.getUser(id)?.username ?? id).join(", ") || channel.id;
-    const ruleName = (id: string) => { const channel = ChannelStore.getChannel(id); return channel ? channelName(channel) : t.channelLabel; };
-    const isThread = (id: string) => [10, 11, 12].includes(ChannelStore.getChannel(id)?.type);
-    const ids = [...new Set([...catalog.map(channel => channel.id), ...visibleRules.map(([id]) => id), ...catalog.filter(channel => [10, 11, 12].includes(channel.type) && channel.parent_id).map(channel => channel.parent_id)])];
-    const children = (id: string) => ids.filter(child => isThread(child) && ChannelStore.getChannel(child)?.parent_id === id);
-    const isGroup = (id: string) => [15, 16].includes(ChannelStore.getChannel(id)?.type) || children(id).length > 0;
-    const ordered = ids.filter(id => !ids.includes(ChannelStore.getChannel(id)?.parent_id)).flatMap(id => [id, ...ids.filter(child => ChannelStore.getChannel(child)?.parent_id === id)]);
-    const search = query.trim().toLocaleLowerCase();
-    const found = ids.filter(id => `${ruleName(id)} ${id} ${ChannelStore.getChannel(id)?.parent_id ? ruleName(ChannelStore.getChannel(id).parent_id) : ""}`.toLocaleLowerCase().includes(search));
-    const matches = ordered.filter(id => found.includes(id) || found.some(child => ChannelStore.getChannel(child)?.parent_id === id));
+    const index = useMemo(() => buildChannelIndex(catalog, Object.keys(rules).filter(belongs), id => ChannelStore.getChannel(id)), [catalog, guildId, rules]);
+    const hasId = (id?: string) => !!id && index.idSet.has(id);
+    const isThread = (id: string) => index.threads.has(id);
+    const isGroup = (id: string) => index.groups.has(id);
+    const children = (id: string) => index.children.get(id) ?? [];
+    const isForum = (id?: string) => !!id && [15, 16].includes(index.getChannel(id)?.type ?? -1);
+    const names = useMemo(() => {
+        const map = new Map<string, string>();
+        for (const id of index.ids) {
+            const channel = index.getChannel(id);
+            map.set(id, channel ? channel.name || channel.recipients?.map(userId => UserStore.getUser(userId)?.username ?? userId).join(", ") || channel.id : t.channelLabel);
+        }
+        return map;
+    }, [index, t]);
+    const ruleName = (id: string) => names.get(id) ?? t.channelLabel;
+    const labels = useMemo(() => {
+        const map = new Map<string, string>();
+        for (const id of index.ids) {
+            const parent = index.getChannel(id)?.parent_id;
+            map.set(id, `${ruleName(id)} ${id} ${parent ? ruleName(parent) : ""}`.toLocaleLowerCase());
+        }
+        return map;
+    }, [index, names, t]);
+    const deferredQuery = React.useDeferredValue(query);
+    const search = deferredQuery.trim().toLocaleLowerCase();
+    const matches = useMemo(() => matchChannelIds(index, labels, search), [index, labels, search]);
     const canAdd = !!currentId && belongs(currentId);
     const languages = getLanguages();
     const options = [{ value: "default", label: t.channelDefault }, ...Object.entries(languages)
@@ -114,15 +130,15 @@ export function ChannelRulesPanel() {
     return <section className={cl("panel", "unified-channels")}>
         <div className={cl("channel-page-heading")}><div><Heading tag="h3"><PanelIcon name="channels" />{guildId ? u.channels + " " + (guilds[guildId]?.name ?? guildId) : people.privateChannels}</Heading><Paragraph>{u.description}</Paragraph></div><span className={cl("channel-default")}><PanelIcon name="globe" />{u.defaultTarget} {languageLabel(s.sentOutput, languages[s.sentOutput] ?? s.sentOutput, s.uiLanguage)}</span></div>
         <TextInput aria-label={t.channelSearch} placeholder={t.channelSearch} value={query} onChange={setQuery} />
-        <div className={cl("actions", "batch-actions")}><Button variant="secondary" size="small" onClick={() => { setSelecting(!selecting); setSelected([]); }}>{selecting ? a.exit : a.bulk}</Button>{selecting && <><Button variant="secondary" size="small" onClick={() => setSelected(matches.filter(id => !isThread(id) || !!search || openGroups.includes(ChannelStore.getChannel(id)?.parent_id)))}>{a.selectAll}</Button><Button variant="secondary" size="small" onClick={() => setSelected([])}>{a.clear}</Button></>}</div>
+        <div className={cl("actions", "batch-actions")}><Button variant="secondary" size="small" onClick={() => { setSelecting(!selecting); setSelected([]); }}>{selecting ? a.exit : a.bulk}</Button>{selecting && <><Button variant="secondary" size="small" onClick={() => setSelected(matches.filter(id => { const parentId = index.getChannel(id)?.parent_id; return !isThread(id) || !!search || (!!parentId && openGroups.includes(parentId)); }))}>{a.selectAll}</Button><Button variant="secondary" size="small" onClick={() => setSelected([])}>{a.clear}</Button></>}</div>
         {selecting && <BatchChannelRules ids={selected} clear={() => setSelected([])} />}
         <div className={cl("channel-list")}>
-            {matches.map(id => { const rule = resolveChannelRule(s.channelRules, id, ChannelStore.getChannel(id)?.parent_id); const ownRule = rules[id]; const open = expanded === id; const origin = (key: "receivedOutput" | "sentOutput" | "ignored") => ownRule?.[key] !== undefined ? a.custom : rules[ChannelStore.getChannel(id)?.parent_id]?.[key] !== undefined ? a.inherited + " " + ruleName(ChannelStore.getChannel(id).parent_id) : a.server; return <div key={id} hidden={!search && isThread(id) && ids.includes(ChannelStore.getChannel(id)?.parent_id) && !openGroups.includes(ChannelStore.getChannel(id).parent_id)} data-channel-id={id} data-thread={isThread(id)} data-forum={ [15, 16].includes(ChannelStore.getChannel(id)?.type) } data-forum-child={!!ChannelStore.getChannel(id)?.parent_id && [15, 16].includes(ChannelStore.getChannel(ChannelStore.getChannel(id).parent_id)?.type)} className={cl("channel-tile", { expanded: open })}>
-                <div className={cl("channel-tile-top")}>{selecting && <input type="checkbox" aria-label={a.select + ": " + ruleName(id)} checked={selected.includes(id)} onChange={event => { const { checked } = event.currentTarget; setSelected(previous => checked ? [...previous, id] : previous.filter(value => value !== id)); }} />}{isGroup(id) && <Button variant="none" size="iconOnly" className={cl("forum-toggle")} aria-label={t.tabChannels + ": " + ruleName(id)} aria-expanded={openGroups.includes(id) || !!search} onClick={() => setOpenGroups(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id])}><PanelIcon name="up" /></Button>}<span className={cl("channel-hash")} aria-hidden="true">{[15, 16].includes(ChannelStore.getChannel(id)?.type) ? <PanelIcon name="quick" /> : isThread(id) ? <PanelIcon name="thread" /> : "#"}</span><div><Heading tag="h4">{ruleName(id)}{isGroup(id) && <span className={cl("forum-count")} aria-label={t.tabChannels}>{children(id).length}</span>}</Heading><Paragraph size="xs"><span className={cl("rule-origin")}>{["receivedOutput", "sentOutput", "ignored"].some(key => ownRule && Reflect.get(ownRule, key) !== undefined) ? a.custom : ["receivedOutput", "sentOutput", "ignored"].some(key => Reflect.get(rules[ChannelStore.getChannel(id)?.parent_id] ?? {}, key) !== undefined) ? a.inherited + " " + ruleName(ChannelStore.getChannel(id).parent_id) : a.server}</span>{" · "}{rule?.ignored ? u.ignored : rule?.sentOutput || rule?.receivedOutput ? [rule.receivedOutput ? u.received + " " + languageLabel(rule.receivedOutput, rule.receivedOutput, s.uiLanguage) : "", rule.sentOutput ? u.sent + " " + languageLabel(rule.sentOutput, rule.sentOutput, s.uiLanguage) : ""].filter(Boolean).join(" · ") : u.inherited}</Paragraph></div><Button variant="secondary" size="iconOnly" aria-label={u.open + ": " + ruleName(id)} aria-expanded={open} onClick={() => setExpanded(open ? undefined : id)}><PanelIcon name={open ? "up" : "gear"} /></Button></div>
+            {matches.map(id => { const parentId = index.getChannel(id)?.parent_id; const rule = parentId ? { ...rules[parentId], ...rules[id] } : rules[id]; const ownRule = rules[id]; const open = expanded === id; const origin = (key: "receivedOutput" | "sentOutput" | "ignored") => ownRule?.[key] !== undefined ? a.custom : parentId && rules[parentId]?.[key] !== undefined ? a.inherited + " " + ruleName(parentId) : a.server; return <div key={id} hidden={!search && isThread(id) && !!parentId && hasId(parentId) && !openGroups.includes(parentId)} data-channel-id={id} data-thread={isThread(id)} data-forum={isForum(id)} data-forum-child={isForum(parentId)} className={cl("channel-tile", { expanded: open })}>
+                <div className={cl("channel-tile-top")}>{selecting && <input type="checkbox" aria-label={a.select + ": " + ruleName(id)} checked={selected.includes(id)} onChange={event => { const { checked } = event.currentTarget; setSelected(previous => checked ? [...previous, id] : previous.filter(value => value !== id)); }} />}{isGroup(id) && <Button variant="none" size="iconOnly" className={cl("forum-toggle")} aria-label={t.tabChannels + ": " + ruleName(id)} aria-expanded={openGroups.includes(id) || !!search} onClick={() => setOpenGroups(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id])}><PanelIcon name="up" /></Button>}<span className={cl("channel-hash")} aria-hidden="true">{isForum(id) ? <PanelIcon name="quick" /> : isThread(id) ? <PanelIcon name="thread" /> : "#"}</span><div><Heading tag="h4">{ruleName(id)}{isGroup(id) && <span className={cl("forum-count")} aria-label={t.tabChannels}>{children(id).length}</span>}</Heading><Paragraph size="xs"><span className={cl("rule-origin")}>{["receivedOutput", "sentOutput", "ignored"].some(key => ownRule && Reflect.get(ownRule, key) !== undefined) ? a.custom : ["receivedOutput", "sentOutput", "ignored"].some(key => parentId ? Reflect.get(rules[parentId] ?? {}, key) !== undefined : false) ? a.inherited + " " + ruleName(parentId ?? "") : a.server}</span>{" · "}{rule?.ignored ? u.ignored : rule?.sentOutput || rule?.receivedOutput ? [rule.receivedOutput ? u.received + " " + languageLabel(rule.receivedOutput, rule.receivedOutput, s.uiLanguage) : "", rule.sentOutput ? u.sent + " " + languageLabel(rule.sentOutput, rule.sentOutput, s.uiLanguage) : ""].filter(Boolean).join(" · ") : u.inherited}</Paragraph></div><Button variant="secondary" size="iconOnly" aria-label={u.open + ": " + ruleName(id)} aria-expanded={open} onClick={() => setExpanded(open ? undefined : id)}><PanelIcon name={open ? "up" : "gear"} /></Button></div>
                 {open && <div className={cl("channel-tile-settings")}>
                     <FormSwitch title={t.channelIgnore} description={t.channelIgnoreHint + " · " + origin("ignored")} value={rule?.ignored === true} onChange={ignored => updateRule(id, { ignored })} hideBorder />
                     <div className={cl("language-grid")}>
-                        {(["receivedOutput", "sentOutput"] as const).map(key => <div key={key}><Heading tag="h5">{key === "receivedOutput" ? t.received : t.sent}</Heading><Paragraph size="xs">{origin(key)}</Paragraph><SearchableSelect aria-label={id + ": " + (key === "receivedOutput" ? t.received : t.sent)} options={options.map(option => option.value === "default" && ChannelStore.getChannel(id)?.parent_id && [15, 16].includes(ChannelStore.getChannel(ChannelStore.getChannel(id).parent_id)?.type) ? { ...option, label: option.label + " · " + ruleName(ChannelStore.getChannel(id).parent_id) } : option)} value={ownRule?.[key] ? resolveQuickLanguage(ownRule[key], languages, s.sentOutput) : "default"} closeOnSelect maxVisibleItems={6} onChange={value => updateRule(id, { [key]: value === "default" ? undefined : value })} /></div>)}
+                        {(["receivedOutput", "sentOutput"] as const).map(key => <div key={key}><Heading tag="h5">{key === "receivedOutput" ? t.received : t.sent}</Heading><Paragraph size="xs">{origin(key)}</Paragraph><SearchableSelect aria-label={id + ": " + (key === "receivedOutput" ? t.received : t.sent)} options={options.map(option => option.value === "default" && isForum(parentId) ? { ...option, label: option.label + " · " + ruleName(parentId) } : option)} value={ownRule?.[key] ? resolveQuickLanguage(ownRule[key], languages, s.sentOutput) : "default"} closeOnSelect maxVisibleItems={6} onChange={value => updateRule(id, { [key]: value === "default" ? undefined : value })} /></div>)}
                     </div>
                     <div className={cl("channel-tile-actions")}>{ownRule && <TextButton variant="secondary" onClick={() => removeRule(id)}>{t.channelRemove}</TextButton>}<Button size="small" variant="secondary" disabled={busy || !!ownRule} onClick={() => void addChannel(id)}>{busy ? t.channelDetecting : t.channelAdd}</Button></div>
                 </div>}
@@ -130,7 +146,7 @@ export function ChannelRulesPanel() {
             {!matches.length && <div className={cl("quick-empty")}><Paragraph>{t.channelNoMatches}</Paragraph></div>}
         </div>
         {status && <Paragraph size="xs" role="status">{status}</Paragraph>}
-        {canAdd && currentId && !ids.includes(currentId) && <Button size="small" variant="secondary" onClick={() => void addChannel(currentId)}>{t.channelAddCurrent}</Button>}
+        {canAdd && currentId && !hasId(currentId) && <Button size="small" variant="secondary" onClick={() => void addChannel(currentId)}>{t.channelAddCurrent}</Button>}
         <details className={cl("channel-help")}><summary>{t.channelCanEdit}</summary><Paragraph size="xs">{t.channelDetectionHint}</Paragraph></details>
         {!guildId && <UserRulesPanel />}
         <Paragraph size="xs" className={cl("channel-saved")}>✓ {u.saved}</Paragraph>

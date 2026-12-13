@@ -9,7 +9,7 @@ import { validIgnoredPassages } from "./ignoredPassages";
 import { themes } from "./themes";
 import { parseUserRules } from "./userRules";
 
-export const PROFILE_KEYS = ["receivedInput", "receivedOutput", "sentInput", "sentOutput", "autoTranslate", "autoTranslateReceived", "ignoreBotMessages", "quickButtonCount", "quickLanguage1", "quickLanguage2", "quickLanguage3", "quickLanguage4", "protectedWords", "ignoredPassages", "glossary", "caseSensitive", "protectDiscord", "showAutoTranslateTooltip"] as const;
+export const PROFILE_KEYS = ["receivedInput", "receivedOutput", "sentInput", "sentOutput", "autoTranslate", "autoTranslateReceived", "ignoreBotMessages", "autoTranslateEmbeds", "quickButtonCount", "quickLanguage1", "quickLanguage2", "quickLanguage3", "quickLanguage4", "protectedWords", "ignoredPassages", "glossary", "caseSensitive", "protectDiscord", "showAutoTranslateTooltip"] as const;
 export const BACKUP_KEYS = [...PROFILE_KEYS, "compactMode", "previewBeforeSend", "userRules", "channelRules", "translationCache", "uiLanguage", "colorTheme", "customBackgroundEnabled", "backgroundSettingsVisible", "backgroundEconomy", "backgroundLoopStart", "backgroundLoopEnd", "backgroundPlayback", "backgroundBrightness", "backgroundBlur", "backgroundOpacity", "backgroundFit", "backgroundX", "backgroundY", "backgroundZoom", "backgroundSpeed", "backgroundMirror", "themeQuickButtons", "quickButtonTheme", "service", "profileDefaults", "serverProfiles"] as const;
 export const MAX_BACKUP_BYTES = 3 * 1024 * 1024;
 export type ProfileKey = typeof PROFILE_KEYS[number];
@@ -17,7 +17,7 @@ export type ProfileValues = Partial<Record<ProfileKey, string | boolean | number
 export type ServerProfiles = Record<string, ProfileValues>;
 export const isProfileKey = (key: PropertyKey): key is ProfileKey => key !== "protectedWords" && key !== "glossary" && PROFILE_KEYS.some(value => value === key);
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
-const booleans = new Set(["compactMode", "previewBeforeSend", "autoTranslate", "autoTranslateReceived", "ignoreBotMessages", "caseSensitive", "protectDiscord", "showAutoTranslateTooltip", "translationCache", "themeQuickButtons", "customBackgroundEnabled", "backgroundPlayback", "backgroundMirror", "backgroundSettingsVisible", "backgroundEconomy"]);
+const booleans = new Set(["compactMode", "previewBeforeSend", "autoTranslate", "autoTranslateReceived", "ignoreBotMessages", "autoTranslateEmbeds", "caseSensitive", "protectDiscord", "showAutoTranslateTooltip", "translationCache", "themeQuickButtons", "customBackgroundEnabled", "backgroundPlayback", "backgroundMirror", "backgroundSettingsVisible", "backgroundEconomy"]);
 
 function validValue(key: string, value: unknown): boolean {
     if (key === "backgroundLoopStart" || key === "backgroundLoopEnd") return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 86400;

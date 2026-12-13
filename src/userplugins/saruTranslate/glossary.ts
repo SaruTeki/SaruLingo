@@ -34,11 +34,25 @@ export function parseGlossary(raw: string | undefined): GlossaryEntry[] {
     } catch { return parsedEntries; }
 }
 
+const filtered = new WeakMap<GlossaryEntry[], WeakMap<Record<string, string>, Map<string, GlossaryEntry[]>>>();
+
+/** Every message asks for the same list: filter and dedupe once per parsed glossary, language list and context. */
 export function glossaryForLanguage(raw: string | undefined, target: string, languages: Record<string, string>, guildId?: string, caseSensitive = false) {
-    const matches = parseGlossary(raw).filter(entry => resolveQuickLanguage(entry.language, languages) === target && (!entry.servers || entry.servers.includes(guildId ?? "dm")));
+    const entries = parseGlossary(raw);
+    let byLanguages = filtered.get(entries);
+    if (!byLanguages) filtered.set(entries, byLanguages = new WeakMap());
+    let cache = byLanguages.get(languages);
+    if (!cache) byLanguages.set(languages, cache = new Map());
+    const scope = guildId ?? "dm";
+    const key = `${target}\u0000${scope}\u0000${caseSensitive}`;
+    const cached = cache.get(key);
+    if (cached) return cached;
+    const matches = entries.filter(entry => resolveQuickLanguage(entry.language, languages) === target && (!entry.servers || entry.servers.includes(scope)));
     const resolved = new Map<string, GlossaryEntry>();
     for (const entry of matches.sort((a, b) => Number(!!a.servers) - Number(!!b.servers))) resolved.set(caseSensitive ? entry.source : entry.source.toLowerCase(), entry);
-    return [...resolved.values()];
+    const result = [...resolved.values()];
+    cache.set(key, result);
+    return result;
 }
 
 export function putGlossary(entries: GlossaryEntry[], entry: GlossaryEntry, original?: GlossaryEntry, caseSensitive = false) {

@@ -40,7 +40,7 @@ import { cl, getLanguages, testKagiConnection } from "./utils";
 import { About, AppearancePanel, MessageMode, ProtectedWords, TranslationPreview } from "./WordsPanel";
 
 type LanguageKey = "receivedInput" | "receivedOutput" | "sentInput" | "sentOutput";
-const CONTROL_KEYS = ["service", "uiLanguage", "deeplApiKey", "kagiSession", "autoTranslateReceived", "ignoreBotMessages", "showAutoTranslateTooltip", "previewBeforeSend"] satisfies (keyof typeof settings.def)[];
+const CONTROL_KEYS = ["service", "uiLanguage", "deeplApiKey", "kagiSession", "autoTranslateReceived", "ignoreBotMessages", "autoTranslateEmbeds", "showAutoTranslateTooltip", "previewBeforeSend"] satisfies (keyof typeof settings.def)[];
 const DASHBOARD_KEYS = ["uiLanguage", "colorTheme", "customBackgroundEnabled", "backgroundOpacity", "compactMode"] satisfies (keyof typeof settings.def)[];
 
 function LanguageSelect({ settingsKey }: { settingsKey: LanguageKey; }) {
@@ -116,6 +116,7 @@ function TranslationControls() {
             <FormSwitch title={advancedText(s.uiLanguage).preview} description={advancedText(s.uiLanguage).previewHint} value={s.previewBeforeSend} onChange={value => settings.store.previewBeforeSend = value} hideBorder />
             <FormSwitch title={t.autoReceivedTitle} description={t.autoReceivedDescription} value={s.autoTranslateReceived} onChange={v => settings.store.autoTranslateReceived = v} hideBorder />
             <FormSwitch title={t.ignoreBotsTitle} description={t.ignoreBotsDescription} value={s.ignoreBotMessages} onChange={v => settings.store.ignoreBotMessages = v} hideBorder />
+            <FormSwitch title={t.autoEmbedsTitle} description={t.autoEmbedsDescription} value={s.autoTranslateEmbeds} onChange={v => settings.store.autoTranslateEmbeds = v} hideBorder />
             <FormSwitch title={t.tooltipTitle} description={t.tooltipDescription} value={s.showAutoTranslateTooltip} onChange={v => settings.store.showAutoTranslateTooltip = v} hideBorder />
         </div>
     </section>;

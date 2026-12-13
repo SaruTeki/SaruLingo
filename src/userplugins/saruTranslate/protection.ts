@@ -85,18 +85,40 @@ export function splitProtected(text: string, options: ProtectionOptions): TextPa
     return applyGlossary(parts, options);
 }
 
+interface GlossaryAnalysis { pattern: RegExp; replacements: Map<string, string>; }
+const analyses = new WeakMap<GlossaryEntry[], { sensitive?: GlossaryAnalysis; insensitive?: GlossaryAnalysis; }>();
+
+/** The same filtered glossary serves every message: sort, build the pattern and the lookup once. */
+function analyseGlossary(entries: GlossaryEntry[] | undefined, caseSensitive: boolean): GlossaryAnalysis | undefined {
+    if (!entries?.length) return;
+    let cached = analyses.get(entries);
+    if (!cached) analyses.set(entries, cached = {});
+    const slot = caseSensitive ? "sensitive" : "insensitive";
+    if (!cached[slot]) {
+        const sorted = [...entries].sort((a, b) => b.source.length - a.source.length);
+        const replacements = new Map<string, string>();
+        for (const entry of sorted) {
+            const key = caseSensitive ? entry.source : entry.source.toLowerCase();
+            if (!replacements.has(key)) replacements.set(key, entry.replacement);
+        }
+        cached[slot] = {
+            replacements,
+            pattern: new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])(?:${sorted.map(entry => escapeRegExp(entry.source)).join("|")})(?![\\p{L}\\p{N}\\p{M}_])`, caseSensitive ? "gu" : "giu")
+        };
+    }
+    return cached[slot];
+}
+
 function applyGlossary(parts: TextPart[], options: ProtectionOptions): TextPart[] {
-    const glossary = [...options.glossary ?? []].sort((a, b) => b.source.length - a.source.length);
-    if (!glossary.length) return parts;
-    const pattern = new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])(?:${glossary.map(entry => escapeRegExp(entry.source)).join("|")})(?![\\p{L}\\p{N}\\p{M}_])`, options.caseSensitive ? "gu" : "giu");
+    const analysis = analyseGlossary(options.glossary, options.caseSensitive);
+    if (!analysis) return parts;
     return parts.flatMap(part => {
         if (part.protected) return [part];
         const result: TextPart[] = [];
         let cursor = 0;
-        for (const match of part.text.matchAll(pattern)) {
+        for (const match of part.text.matchAll(analysis.pattern)) {
             if (match.index > cursor) result.push({ text: part.text.slice(cursor, match.index), protected: false });
-            const entry = glossary.find(entry => options.caseSensitive ? entry.source === match[0] : entry.source.toLowerCase() === match[0].toLowerCase());
-            result.push({ text: match[0], protected: true, replacement: entry?.replacement });
+            result.push({ text: match[0], protected: true, replacement: analysis.replacements.get(options.caseSensitive ? match[0] : match[0].toLowerCase()) });
             cursor = match.index + match[0].length;
         }
         if (cursor < part.text.length) result.push({ text: part.text.slice(cursor), protected: false });

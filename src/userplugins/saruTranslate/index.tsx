@@ -43,7 +43,7 @@ import { clearTranslationCache } from "./translationCache";
 import { directRecipient, userRule } from "./userRules";
 import { checkForUpdates } from "./updates";
 import { openUserRules } from "./UserRulesPanel";
-import { getMessageContent, translate } from "./utils";
+import { getEmbedText, getMessageContent, translate } from "./utils";
 import { About } from "./WordsPanel";
 
 migratePluginSettings("SaruLingo", "SaruTranslate");
@@ -61,8 +61,10 @@ function appendRuleActions(children: Parameters<NavContextMenuPatchCallback>[0],
 const messageCtxPatch: NavContextMenuPatchCallback = (children, { message }: { message: Message; }) => {
     appendRuleActions(children, message.channel_id, message.author?.id);
     const selected = document.getSelection()?.toString() || "";
+    const scoped = getScopedSettings(message.channel_id);
     const fullContent = getMessageContent(message);
-    const content = selected || fullContent;
+    const embeds = getEmbedText(message);
+    const translationText = getMessageContent(message, scoped.autoTranslateEmbeds);
     if (selected.trim() && !/[\r\n]/.test(selected) && fullContent.includes(selected)) {
         children.push(<Menu.MenuItem id="sarulingo-protect-selection" label={enhancementText(settings.store.uiLanguage).protectSelection} action={() => {
             const t = enhancementText(settings.store.uiLanguage);
@@ -72,27 +74,47 @@ const messageCtxPatch: NavContextMenuPatchCallback = (children, { message }: { m
             showToast({ text: t.protectedAdded });
         }} />);
     }
-    if (!content) return;
+    if (!translationText && !embeds) return;
 
-    const group = findGroupChildrenByChildId("copy-text", children);
-    if (!group) return;
+    const items = [
+        translationText ? (
+            <Menu.MenuItem
+                id="saruteki-translate-message"
+                label={text().contextTranslate}
+                icon={TranslateIcon}
+                leadingAccessory={{ type: "icon", icon: TranslateIcon }}
+                action={async () => {
+                    await translateMessage(message.id, translationText, message.channel_id, translationText, message.author?.id);
+                }}
+            />
+        ) : null,
+        embeds ? (
+            <Menu.MenuItem
+                id="saruteki-translate-embeds"
+                label={text().contextTranslateEmbeds}
+                icon={TranslateIcon}
+                leadingAccessory={{ type: "icon", icon: TranslateIcon }}
+                action={async () => { try { handleTranslate(message.id, await translate("received", embeds, userRule(settings.store.userRules, message.author?.id)?.receivedOutput, { channelId: message.channel_id }), embeds); } catch { /* translate already displays the error to the user. */ } }}
+            />
+        ) : null,
+        fullContent.trim() ? (
+            <Menu.MenuItem
+                id="saruteki-ignore-passage"
+                key="saruteki-ignore-passage"
+                label={selected ? text().passageIgnoreSelection : text().passageIgnoreMessage}
+                action={() => openAddPassage(selected && fullContent.includes(selected) ? selected : fullContent, !!selected && !fullContent.includes(selected), message.channel_id)}
+            />
+        ) : null
+    ];
 
-    group.splice(group.findIndex(c => c?.props?.id === "copy-text") + 1, 0, (
-        <Menu.MenuItem
-            id="saruteki-translate-message"
-            label={text().contextTranslate}
-            icon={TranslateIcon}
-            leadingAccessory={{ type: "icon", icon: TranslateIcon }}
-            action={async () => {
-                await translateMessage(message.id, content, message.channel_id, fullContent, message.author?.id);
-            }}
-        />
-    ), fullContent.trim() ? <Menu.MenuItem
-        id="saruteki-ignore-passage"
-        key="saruteki-ignore-passage"
-        label={selected ? text().passageIgnoreSelection : text().passageIgnoreMessage}
-        action={() => openAddPassage(selected && fullContent.includes(selected) ? selected : fullContent, !!selected && !fullContent.includes(selected), message.channel_id)}
-    /> : null);
+    const group = findGroupChildrenByChildId("copy-text", children) ?? findGroupChildrenByChildId("copy-link", children);
+    if (!group) {
+        children.push(<Menu.MenuGroup>{items}</Menu.MenuGroup>);
+        return;
+    }
+
+    const anchor = group.findIndex(c => c?.props?.id === "copy-text" || c?.props?.id === "copy-link");
+    group.splice(anchor + 1, 0, ...items);
 };
 
 async function translateMessage(messageId: string, content: string, channelId: string, originalContent = content, authorId?: string) {
@@ -136,7 +158,7 @@ export default definePlugin({
     messagePopoverButton: {
         icon: TranslateIcon,
         render(message: Message) {
-            const content = getMessageContent(message);
+            const content = getMessageContent(message, getScopedSettings(message.channel_id).autoTranslateEmbeds);
             if (!content) return null;
 
             return {

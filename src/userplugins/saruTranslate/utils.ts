@@ -19,7 +19,6 @@
 import { classNameFactory } from "@utils/css";
 import { onlyOnce } from "@utils/onlyOnce";
 import { PluginNative } from "@utils/types";
-import { Message } from "@vencord/discord-types";
 import { ChannelStore, showToast } from "@webpack/common";
 
 import { resolveChannelRule } from "./channelRules";
@@ -61,11 +60,7 @@ export const getLanguages = () => {
     return getServiceLanguages(settings.store.service, IS_WEB);
 };
 
-export function getMessageContent(message: Message) {
-    return message.content
-        || message.messageSnapshots?.[0]?.message.content
-        || message.embeds?.find(embed => embed.type === "auto_moderation_message")?.rawDescription || "";
-}
+export { getEmbedText, getMessageContent } from "./messageText";
 
 function translationContext(kind: "received" | "sent", text: string, targetOverride?: string, channelId?: string, editorProfile = false) {
     const scoped = editorProfile ? getEditorSettings() : getScopedSettings(channelId);

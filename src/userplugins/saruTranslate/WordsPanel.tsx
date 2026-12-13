@@ -81,7 +81,7 @@ export function About({ compact = false }: { compact?: boolean; }) {
                     <Heading tag="h5">SaruLingo {VERSION}</Heading>
                     <Paragraph size="xs" color={update === "error" ? "text-danger" : undefined} role={update === "error" ? "alert" : undefined}>{updateMessage}</Paragraph>
                 </div>
-                <Button size="small" variant="secondary" disabled={update === "checking"} onClick={runUpdateCheck}>{t.checkUpdates}</Button>
+                <Button size="small" variant="secondary" className={cl("update-button")} disabled={update === "checking"} onClick={runUpdateCheck}>{t.checkUpdates}</Button>
             </div>
         </section>
     );

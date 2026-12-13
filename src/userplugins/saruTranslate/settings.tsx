@@ -60,6 +60,7 @@ export const settings = definePluginSettings({
     updateNotifiedVersion: { type: OptionType.STRING, description: "Last SaruLingo update version already announced.", default: "", hidden: true },
     glossary: { type: OptionType.STRING, description: "Preferred translations by target language.", default: "[]", hidden: true },
     translationCache: { type: OptionType.BOOLEAN, description: "Remember up to 500 translations temporarily.", default: true, hidden: true },
+    autoTranslateEmbeds: { type: OptionType.BOOLEAN, description: "Include the text of rich embeds in automatic translation.", default: false, hidden: true },
     ignoreBotMessages: {
         type: OptionType.BOOLEAN,
         description: "Skip bot and webhook messages during automatic translation.",
