@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.7
+
+Silksong theme and slider fix.
+
+- A new Silksong theme: crimson silk, bell gold and ivory on a dark lacquer background, with a Hornet mask in the profile card and on the theme swatch. It follows Hollow Knight in the theme picker; the plugin now has 22 themes.
+- Background sliders for brightness, blur, opacity, horizontal and vertical position, zoom and speed stay inside their card. The base slider rule uses border-box without outer margin, and the Silksong and Hollow Knight field styles no longer apply to range inputs.
+- README, guide and installer text list 22 themes. The Silksong mask artwork is credited in NOTICE.md.
+- The installer, guide header and plugin show version 1.0.7. Settings, profiles and glossary are kept.
+
 ## 1.0.6
 
 Embed translation and installer clean-up.

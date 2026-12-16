@@ -5,7 +5,14 @@
 <p align="center"><strong>Translate your world. Keep your words.</strong></p>
 <p align="center">A customizable translation plugin for Equicord and Vencord.</p>
 <p align="center">
+  <a href="https://github.com/SaruTeki/SaruLingo/releases/latest"><img src="https://img.shields.io/github/v/release/SaruTeki/SaruLingo?style=flat-square&label=release&color=5865F2" alt="Latest release"></a>
+  <a href="https://github.com/SaruTeki/SaruLingo/releases"><img src="https://img.shields.io/github/downloads/SaruTeki/SaruLingo/total?style=flat-square&label=downloads&color=5865F2" alt="Total downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/SaruTeki/SaruLingo?style=flat-square&color=5865F2" alt="License: GPL-3.0-or-later"></a>
+  <img src="https://img.shields.io/badge/made%20for-Equicord%20%26%20Vencord-5865F2?style=flat-square" alt="Made for Equicord and Vencord">
+</p>
+<p align="center">
   <a href="https://github.com/SaruTeki/SaruLingo/releases">Download</a> ·
+  <a href="#themes">Themes</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="BUILDING.md">Build from source</a>
@@ -20,13 +27,15 @@ SaruLingo brings translation into your Discord conversations, with control over 
 
 Read incoming translations beneath messages, translate a draft before sending it, or enable automatic outgoing translation. Personalize the experience by server, channel or person, and keep a shared vocabulary across your communities.
 
+> **New in 1.0.7** — the Silksong theme joins Hollow Knight in the 22-theme picker, and background sliders stay inside their card. See the [1.0.7 release notes](releases/v1.0.7.md).
+
 **Created by SaruTeki_ · Discord ID: 282203638540009482**
 
 ## What you can do
 
 | Conversations | Your vocabulary | Your interface |
 | --- | --- | --- |
-| Translate incoming messages and edited messages | Protect words and phrases globally | Choose from 21 themes |
+| Translate incoming messages and edited messages | Protect words and phrases globally | Choose from 22 themes |
 | Translate drafts manually or automatically | Set preferred translations in a shared glossary | Enable an optional narrow compact layout |
 | Undo a translated draft and review before sending | Apply exceptions to several selected servers | Add your own local image, GIF or video background |
 | Customize server, channel, person and forum rules | Share vocabulary without replacing other settings | Use the interface and installer in five languages |
@@ -45,6 +54,25 @@ A server-specific rule takes priority over the shared rule. Protected words stay
 <p align="center">
   <img src="docs/guide/images/glossary-en.webp" alt="Shared glossary with Everywhere and Selected servers controls, search and an exception assigned to two servers" width="760">
 </p>
+
+## Themes
+
+Pick the look of SaruLingo in **Appearance**. The **22 themes** range from Cyberpunk, Aurora and Ocean to **Silksong** and **Hollow Knight**. Themes change colors, borders, outlines and effects, and quick language buttons can stay neutral or follow the theme.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/guide/images/theme-silksong-en.webp"><img src="docs/guide/images/theme-silksong-en.webp" alt="SaruLingo appearance settings with the Silksong theme, gold outlines on dark lacquer and a Hornet mask in the profile card" width="440"></a>
+      <h3>Silksong</h3>
+      <p>Crimson silk, bell gold and ivory on a dark lacquer background, with a Hornet mask in the profile card and on the theme swatch.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/guide/images/theme-hollowknight-en.webp"><img src="docs/guide/images/theme-hollowknight-en.webp" alt="SaruLingo appearance settings with the Hollow Knight theme, pale blue outlines on cavern black and a glowing mask in the profile card" width="440"></a>
+      <h3>Hollow Knight</h3>
+      <p>Cavern black, bone white and pale soul blue, with a glowing mask in the profile card and on the theme swatch.</p>
+    </td>
+  </tr>
+</table>
 
 ## Screenshots
 
