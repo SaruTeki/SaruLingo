@@ -67,7 +67,7 @@ Pick the look of SaruLingo in **Appearance**. The **22 themes** range from Cyber
       <p>Crimson silk, bell gold and ivory on a dark lacquer background, with a Hornet mask in the profile card and on the theme swatch.</p>
     </td>
     <td width="50%" valign="top">
-      <a href="docs/guide/images/theme-hollowknight-en.webp"><img src="docs/guide/images/theme-hollowknight-en.webp" alt="SaruLingo appearance settings with the Hollow Knight theme, pale blue outlines on cavern black and a glowing mask in the profile card" width="440"></a>
+      <a href="docs/guide/images/theme-hollow-knight-en.webp"><img src="docs/guide/images/theme-hollow-knight-en.webp" alt="SaruLingo appearance settings with the Hollow Knight theme, pale blue outlines on cavern black and a glowing mask in the profile card" width="440"></a>
       <h3>Hollow Knight</h3>
       <p>Cavern black, bone white and pale soul blue, with a glowing mask in the profile card and on the theme swatch.</p>
     </td>
@@ -95,7 +95,7 @@ The images below show the real plugin components in an isolated demonstration in
     <td width="50%" valign="top">
       <h3>Make it your own</h3>
       <p>Pick a theme, keep quick buttons neutral or themed, and optionally customize a local background inside SaruLingo.</p>
-      <a href="docs/guide/images/appearance-en.webp"><img src="docs/guide/images/appearance-en.webp" alt="SaruLingo appearance settings with circular color-theme previews" width="440"></a>
+      <a href="docs/guide/images/appearance-en.webp"><img src="docs/guide/images/appearance-en.webp" alt="SaruLingo appearance settings with 22 theme swatches, including the Hollow Knight and Silksong masks" width="440"></a>
     </td>
     <td width="50%" valign="top">
       <h3>A smaller space</h3>
