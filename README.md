@@ -12,6 +12,7 @@
 </p>
 <p align="center">
   <a href="https://github.com/SaruTeki/SaruLingo/releases">Download</a> ·
+  <a href="https://saruteki.github.io/SaruLingo/">Website</a> ·
   <a href="#themes">Themes</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#screenshots">Screenshots</a> ·

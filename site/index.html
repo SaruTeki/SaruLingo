@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaruLingo — Plugin de traduction pour Discord (Equicord &amp; Vencord)</title>
+  <meta name="description" id="meta-description" content="SaruLingo traduit tes conversations Discord : messages reçus, brouillons et traduction automatique. Glossaire partagé, 22 thèmes, installation Windows et Linux.">
+  <meta name="theme-color" content="#0c0608">
+  <link rel="canonical" href="https://saruteki.github.io/SaruLingo/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SaruLingo">
+  <meta property="og:url" content="https://saruteki.github.io/SaruLingo/">
+  <meta property="og:title" id="og-title" content="SaruLingo — Plugin de traduction pour Discord (Equicord &amp; Vencord)">
+  <meta property="og:description" id="og-description" content="SaruLingo traduit tes conversations Discord : messages reçus, brouillons et traduction automatique. Glossaire partagé, 22 thèmes, installation Windows et Linux.">
+  <meta property="og:image" content="https://saruteki.github.io/SaruLingo/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="SaruLingo — Translate your world. Keep your words.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" id="twitter-title" content="SaruLingo — Plugin de traduction pour Discord (Equicord &amp; Vencord)">
+  <meta name="twitter:description" id="twitter-description" content="SaruLingo traduit tes conversations Discord : messages reçus, brouillons et traduction automatique. Glossaire partagé, 22 thèmes, installation Windows et Linux.">
+  <meta name="twitter:image" content="https://saruteki.github.io/SaruLingo/assets/img/social-preview.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7.5h8M8 11h5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h3M11 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2.3-.9 2.3-2.1 0-1.2-1-1.8-1-2.9 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4-4-7-9-7z"/><circle cx="8" cy="11" r="1"/><circle cx="11.5" cy="7.5" r="1"/><circle cx="16" cy="9" r="1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10M8 5l8 4"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m7.5 10 3 2.5-3 2.5M13 15h4"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-8.5 8.5M17 14v4.5H5.5V7H10"/></symbol>
+</svg>
+
+<a class="skip" href="#main" data-i18n="ui.skip">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="SaruLingo">
+      <img src="assets/img/logo.png" alt="" width="34" height="34">
+      <span class="brand-name">SaruLingo</span>
+      <span class="ver" data-release-version>v1.0.7</span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale" data-i18n-aria="ui.nav">
+      <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
+      <a href="#themes" data-i18n="nav.themes">Thèmes</a>
+      <a href="#screenshots" data-i18n="nav.screenshots">Aperçus</a>
+      <a href="#install" data-i18n="nav.install">Installation</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Langue de la page" data-i18n-aria="ui.language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="pt-BR" aria-pressed="false">PT</button>
+      </div>
+      <a class="btn btn-ghost btn-small header-github" href="https://github.com/SaruTeki/SaruLingo" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+        <span data-i18n="nav.github">Voir sur GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Plugin Discord · Equicord &amp; Vencord</p>
+        <h1 class="hero-title">SaruLingo</h1>
+        <p class="hero-tagline" data-i18n="hero.tagline">Traduis ton monde. Garde tes mots.</p>
+        <p class="hero-lead" data-i18n="hero.lead">SaruLingo apporte la traduction dans tes conversations Discord, avec le contrôle de ce qui est traduit, de la langue utilisée et des mots qui restent les tiens.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#install">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span data-i18n="hero.download">Télécharger</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/SaruTeki/SaruLingo" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+            <span data-i18n="hero.github">Voir sur GitHub</span>
+          </a>
+        </div>
+        <ul class="chips">
+          <li class="chip chip-version"><span data-release-version>v1.0.7</span></li>
+          <li class="chip" data-i18n="hero.chipThemes">22 thèmes</li>
+          <li class="chip" data-i18n="hero.chipMasks">Silksong &amp; Hollow Knight</li>
+          <li class="chip">Windows · Linux</li>
+          <li class="chip">FR · EN · DE · ES · PT</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <figure class="hero-shot hero-shot-main">
+          <img data-img="theme-silksong" src="assets/img/theme-silksong.webp" width="880" height="677" alt="SaruLingo avec le thème Silksong" fetchpriority="high">
+        </figure>
+        <figure class="hero-shot hero-shot-sub">
+          <img data-img="theme-hollow-knight" src="assets/img/theme-hollow-knight.webp" width="880" height="677" alt="SaruLingo avec le thème Hollow Knight" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow" data-i18n="features.eyebrow">Fonctionnalités</p>
+        <h2 data-i18n="features.title">Tout pour traduire sans quitter Discord</h2>
+        <p class="lead" data-i18n="features.lead">Un plugin complet, pensé pour les conversations réelles : ce que tu lis, ce que tu écris et les mots que tu veux garder.</p>
+      </header>
+      <div class="feature-grid">
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+          <h3 data-i18n="features.incoming.title">Messages reçus et brouillons</h3>
+          <p data-i18n="features.incoming.body">Lis la traduction sous les messages, y compris les messages modifiés et les embeds. Traduis un brouillon avant de l’envoyer ou active la traduction automatique, avec aperçu avant envoi et annulation.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+          <h3 data-i18n="features.glossary.title">Glossaire partagé et mots protégés</h3>
+          <p data-i18n="features.glossary.body">Ajoute une traduction préférée une seule fois et retrouve-la partout. Limite une exception à un ou plusieurs serveurs, protège des mots et ignore des passages entiers.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></span>
+          <h3 data-i18n="features.rules.title">Règles par serveur, salon et personne</h3>
+          <p data-i18n="features.rules.body">Profils, salons, forums, discussions et messages privés. Une publication hérite de son parent tant qu’elle n’a pas sa propre règle. Modifie plusieurs salons à la fois.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-palette"/></svg></span>
+          <h3 data-i18n="features.themes.title">22 thèmes et fonds personnalisés</h3>
+          <p data-i18n="features.themes.body">De Cyberpunk à Silksong et Hollow Knight, choisis l’ambiance de SaruLingo. Mode compact optionnel et image, GIF ou vidéo en fond local.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
+          <h3 data-i18n="features.providers.title">Trois services de traduction</h3>
+          <p data-i18n="features.providers.body">Google Translate, DeepL ou Kagi. Le contenu protégé est masqué localement avant l’envoi, et le texte part seulement vers le service que tu choisis.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-package"/></svg></span>
+          <h3 data-i18n="features.installer.title">Installation et mises à jour</h3>
+          <p data-i18n="features.installer.body">Installateur Windows graphique en cinq langues, paquet Linux, sauvegarde et restauration, réparation du démarrage et notification des nouvelles versions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="themes">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow" data-i18n="themes.eyebrow">Thèmes</p>
+        <h2 data-i18n="themes.title">22 thèmes, un seul plugin</h2>
+        <p class="lead" data-i18n="themes.lead">Change l’apparence de SaruLingo dans Apparence : couleurs, bordures, contours et effets. Les boutons de langue peuvent rester neutres ou suivre le thème.</p>
+      </header>
+      <div class="theme-grid">
+        <article class="card theme-card theme-card-silksong">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="theme-silksong" src="assets/img/theme-silksong.webp" width="880" height="677" alt="SaruLingo avec le thème Silksong" loading="lazy">
+          </button>
+          <div class="theme-card-body">
+            <h3 data-i18n="themes.silksong.title">Silksong</h3>
+            <p data-i18n="themes.silksong.body">Soie cramoisie, or des cloches et ivoire sur un fond de laque sombre, avec un masque de Hornet dans la carte de profil et sur la pastille du thème.</p>
+          </div>
+        </article>
+        <article class="card theme-card theme-card-hollowknight">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="theme-hollow-knight" src="assets/img/theme-hollow-knight.webp" width="880" height="677" alt="SaruLingo avec le thème Hollow Knight" loading="lazy">
+          </button>
+          <div class="theme-card-body">
+            <h3 data-i18n="themes.hollowknight.title">Hollow Knight</h3>
+            <p data-i18n="themes.hollowknight.body">Noir caverne, blanc os et bleu âme pâle, avec un masque lumineux dans la carte de profil et sur la pastille du thème.</p>
+          </div>
+        </article>
+      </div>
+      <div class="theme-strip">
+        <h3 class="strip-title" data-i18n="themes.all">Les 22 thèmes, dans l’ordre du sélecteur</h3>
+        <ul class="swatches" id="theme-swatches" aria-label="Les 22 thèmes de SaruLingo" data-i18n-aria="ui.swatches"></ul>
+        <p class="fineprint" data-i18n="themes.credit">Les masques Hollow Knight et Silksong sont © Team Cherry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screenshots">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow" data-i18n="shots.eyebrow">Aperçus</p>
+        <h2 data-i18n="shots.title">L’interface en vrai</h2>
+        <p class="lead" data-i18n="shots.lead">Captures de l’interface de démonstration du plugin, avec des noms fictifs. Le thème et les dimensions peuvent varier dans Discord. Clique sur une image pour l’agrandir.</p>
+      </header>
+      <div class="shot-grid">
+        <figure class="card shot-card">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="translation" src="assets/img/translation-fr.webp" width="940" height="948" alt="Choisir séparément la langue des messages reçus et celle de tes messages." loading="lazy">
+          </button>
+          <figcaption>
+            <h3 data-i18n="shots.translation.title">Traduction</h3>
+            <p data-i18n="shots.translation.caption">Choisir séparément la langue des messages reçus et celle de tes messages.</p>
+          </figcaption>
+        </figure>
+        <figure class="card shot-card">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="buttons" src="assets/img/buttons-fr.webp" width="940" height="948" alt="Configurer de zéro à quatre boutons de langue." loading="lazy">
+          </button>
+          <figcaption>
+            <h3 data-i18n="shots.buttons.title">Boutons de langue</h3>
+            <p data-i18n="shots.buttons.caption">Configurer de zéro à quatre boutons de langue.</p>
+          </figcaption>
+        </figure>
+        <figure class="card shot-card">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="channels" src="assets/img/channels-fr.webp" width="940" height="948" alt="Forums et discussions regroupés sous leur parent." loading="lazy">
+          </button>
+          <figcaption>
+            <h3 data-i18n="shots.channels.title">Salons et forums</h3>
+            <p data-i18n="shots.channels.caption">Forums et discussions regroupés sous leur parent.</p>
+          </figcaption>
+        </figure>
+        <figure class="card shot-card">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="glossary" src="assets/img/glossary-fr.webp" width="760" height="733" alt="Une seule liste pour tous tes serveurs et MP." loading="lazy">
+          </button>
+          <figcaption>
+            <h3 data-i18n="shots.glossary.title">Glossaire</h3>
+            <p data-i18n="shots.glossary.caption">Une seule liste pour tous tes serveurs et MP.</p>
+          </figcaption>
+        </figure>
+        <figure class="card shot-card">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="review" src="assets/img/review-fr.webp" width="780" height="718" alt="Comparer, corriger, puis confirmer la traduction." loading="lazy">
+          </button>
+          <figcaption>
+            <h3 data-i18n="shots.review.title">Aperçu avant envoi</h3>
+            <p data-i18n="shots.review.caption">Comparer, corriger, puis confirmer la traduction.</p>
+          </figcaption>
+        </figure>
+        <figure class="card shot-card">
+          <button class="shot-btn" type="button" data-zoom>
+            <img data-img="compact" src="assets/img/compact-fr.webp" width="560" height="940" alt="Le mode compact utilise un panneau étroit." loading="lazy">
+          </button>
+          <figcaption>
+            <h3 data-i18n="shots.compact.title">Mode compact</h3>
+            <p data-i18n="shots.compact.caption">Le mode compact utilise un panneau étroit.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="install">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow" data-i18n="install.eyebrow">Installation</p>
+        <h2 data-i18n="install.title">Installer SaruLingo</h2>
+        <p class="lead" data-i18n="install.lead">SaruLingo s’installe dans Equicord ou Vencord sur Windows et Linux. Choisis ta plateforme.</p>
+      </header>
+
+      <div class="install-grid">
+        <article class="card install-card">
+          <div class="install-card-head">
+            <span class="os-icon" aria-hidden="true"><svg class="icon icon-fill"><use href="#i-windows"/></svg></span>
+            <h3 data-i18n="install.windows.title">Windows</h3>
+          </div>
+          <ol class="step-list">
+            <li data-i18n="install.windows.steps.0">Télécharge SaruLingo-Installation.zip depuis la dernière version publiée.</li>
+            <li data-i18n="install.windows.steps.1">Extrais le ZIP et lance Installer-SaruLingo.exe normalement, sans mode administrateur.</li>
+            <li data-i18n="install.windows.steps.2">Choisis ta langue, Equicord ou Vencord, puis ton client : Discord Stable, Canary ou PTB.</li>
+            <li data-i18n="install.windows.steps.3">Choisis l’action et vérifie le récapitulatif avant de continuer.</li>
+          </ol>
+          <p class="install-note" data-i18n="install.windows.note">L’installateur sait aussi ajouter ou mettre à jour SaruLingo seul, désinstaller le plugin, restaurer la dernière sauvegarde et réparer le démarrage de Discord. Tes réglages, profils et glossaire sont conservés.</p>
+          <div class="install-actions">
+            <a class="btn btn-gold btn-block" data-download="windows" href="https://github.com/SaruTeki/SaruLingo/releases/latest/download/SaruLingo-Installation.zip" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-i18n="install.windows.button">Télécharger pour Windows</span>
+            </a>
+            <p class="asset-name">SaruLingo-Installation.zip</p>
+          </div>
+        </article>
+
+        <article class="card install-card">
+          <div class="install-card-head">
+            <span class="os-icon" aria-hidden="true"><svg class="icon"><use href="#i-terminal"/></svg></span>
+            <h3 data-i18n="install.linux.title">Linux</h3>
+          </div>
+          <div class="code-block">
+            <pre><code id="linux-commands">tar -xzf SaruLingo-Linux-*.tar.gz
+cd SaruLingo-Linux-*
+chmod +x install.sh
+./install.sh</code></pre>
+            <button class="copy-btn" type="button" data-copy="#linux-commands" data-i18n="ui.copy">Copier</button>
+          </div>
+          <p class="install-note" data-i18n="install.linux.note">Discord, Git, Node.js 22 ou plus récent et pnpm sont nécessaires. Le paquet officiel .deb, .rpm ou .tar.gz est recommandé ; Snap n’est pas pris en charge.</p>
+          <div class="install-actions">
+            <a class="btn btn-ghost btn-block" data-download="linux" href="https://github.com/SaruTeki/SaruLingo/releases/latest" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-i18n="install.linux.button">Télécharger pour Linux</span>
+            </a>
+            <p class="asset-name" data-release-linux-name>SaruLingo-Linux-*.tar.gz</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="install-extra">
+        <article class="card guide-card">
+          <div class="guide-copy">
+            <h3 data-i18n="install.guide.title">Guide illustré hors ligne</h3>
+            <p class="muted" data-i18n="install.guide.body">Le guide complet SaruLingo tient dans un seul fichier HTML : recherche, zoom sur les images et impression. Il se consulte sans connexion, en français, anglais, allemand, espagnol et portugais (Brésil).</p>
+            <p class="fineprint" data-i18n="install.guide.note">Le guide est aussi inclus dans le ZIP Windows et joint à chaque version sur la page Releases.</p>
+            <a class="btn btn-gold" data-download="guide" href="https://github.com/SaruTeki/SaruLingo/releases/latest" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>
+              <span data-i18n="install.guide.button">Ouvrir le guide</span>
+            </a>
+          </div>
+          <figure class="installer-figure">
+            <button class="shot-btn" type="button" data-zoom>
+              <img data-img="installer" src="assets/img/installer-fr.webp" width="1080" height="810" alt="L’installateur graphique avec les cinq langues et un récapitulatif avant exécution." loading="lazy">
+            </button>
+            <figcaption>
+              <h3 data-i18n="shots.installer.title">Installateur Windows</h3>
+              <p data-i18n="shots.installer.caption">L’installateur graphique avec les cinq langues et un récapitulatif avant exécution.</p>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <p class="release-line"><span class="pulse" aria-hidden="true"></span><span data-i18n="install.latest">Dernière version publiée</span> : <strong data-release-version>v1.0.7</strong></p>
+      <p class="disclaimer" data-i18n="install.disclaimer">SaruLingo est un plugin personnalisé pour Equicord et Vencord. Ce n’est pas une extension Discord autonome ni une version officielle d’Equicord ou de Vencord.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <header class="section-head">
+        <p class="eyebrow" data-i18n="faq.eyebrow">Questions fréquentes</p>
+        <h2 data-i18n="faq.title">Bon à savoir</h2>
+      </header>
+      <div class="faq-list">
+        <details class="card faq-item">
+          <summary data-i18n="faq.q1">SaruLingo est-il un plugin officiel ?</summary>
+          <p data-i18n="faq.a1">Non. C’est un plugin personnalisé pour Equicord et Vencord, basé sur leur plugin Translate. Ce n’est ni une extension Discord autonome, ni une version officielle de Discord, d’Equicord ou de Vencord.</p>
+        </details>
+        <details class="card faq-item">
+          <summary data-i18n="faq.q2">Où vont les messages traduits ?</summary>
+          <p data-i18n="faq.a2">Vers le service que tu choisis : Google Translate, DeepL ou Kagi. Le contenu protégé est masqué localement avant l’envoi. SaruLingo n’inclut pas de télémétrie et ne reconnaît pas le texte des images.</p>
+        </details>
+        <details class="card faq-item">
+          <summary data-i18n="faq.q3">Quelles langues sont prises en charge ?</summary>
+          <p data-i18n="faq.a3">L’interface, l’installateur et le guide existent en français, anglais, allemand, espagnol et portugais (Brésil). Les langues de traduction disponibles dépendent du service choisi.</p>
+        </details>
+        <details class="card faq-item">
+          <summary data-i18n="faq.q4">Mes réglages sont-ils conservés pendant une mise à jour ?</summary>
+          <p data-i18n="faq.a4">Oui. Une mise à jour de SaruLingo garde tes réglages, profils, mots protégés et glossaire. Tu peux aussi restaurer la dernière sauvegarde depuis l’installateur Windows.</p>
+        </details>
+        <details class="card faq-item">
+          <summary data-i18n="faq.q5">Comment signaler un problème ?</summary>
+          <p data-i18n="faq.a5">Ouvre un ticket sur GitHub avec ton mod (Equicord ou Vencord), ta version de Discord, les étapes et le comportement attendu. Retire les identifiants et les contenus privés.</p>
+          <p class="faq-link"><a class="text-link" href="https://github.com/SaruTeki/SaruLingo/issues" target="_blank" rel="noopener"><span data-i18n="faq.issueLink">Ouvrir un ticket sur GitHub</span> →</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="SaruLingo">
+        <img src="assets/img/logo.png" alt="" width="30" height="30">
+        <span class="brand-name">SaruLingo</span>
+        <span class="ver" data-release-version>v1.0.7</span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Traduis ton monde. Garde tes mots.</p>
+      <p data-i18n="footer.credit">Créé par SaruTeki_ · Discord 282203638540009482</p>
+      <p data-i18n="footer.based">Basé sur le plugin Translate de Vencord et Equicord. Licence GPL-3.0-or-later.</p>
+    </div>
+    <nav class="footer-links" aria-label="SaruLingo">
+      <a href="https://github.com/SaruTeki/SaruLingo" target="_blank" rel="noopener" data-i18n="footer.links.github">GitHub</a>
+      <a href="https://github.com/SaruTeki/SaruLingo/releases" target="_blank" rel="noopener" data-i18n="footer.links.releases">Versions</a>
+      <a href="https://github.com/SaruTeki/SaruLingo/releases/latest" target="_blank" rel="noopener" data-download="guide" data-i18n="footer.links.guide">Guide</a>
+      <a href="https://github.com/SaruTeki/SaruLingo/issues" target="_blank" rel="noopener" data-i18n="footer.links.issues">Tickets</a>
+      <a href="https://github.com/SaruTeki/SaruLingo/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.links.license">Licence</a>
+      <a href="https://github.com/SaruTeki/SaruLingo/blob/main/NOTICE.md" target="_blank" rel="noopener" data-i18n="footer.links.notice">Attribution</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p data-i18n="footer.disclaimer">Non affilié à Discord, Team Cherry, Equicord ou Vencord. Les masques Hollow Knight et Silksong sont © Team Cherry.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+  <div class="lightbox-bar">
+    <p id="lightbox-caption"></p>
+    <button type="button" class="btn btn-ghost btn-small" id="lightbox-close" data-i18n="ui.close">Fermer</button>
+  </div>
+  <img id="lightbox-img" alt="">
+</dialog>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -40,3 +40,11 @@ The local publish helper (`scripts/publish-private.ps1 -Name SaruLingo-private`)
 ## Guide updates
 
 Update docs/guide/locales in all five languages when behavior changes and replace the affected demonstration images in docs/guide/images (WebP, quality 95). The release build regenerates the HTML. Never add real chats, tokens or local user media to guide assets.
+
+## Website
+
+The GitHub Pages site lives in `site/` and is deployed by `.github/workflows/pages.yml` on every push to `main` that changes `site/`. Preview it locally with `python -m http.server 8123 --bind 127.0.0.1 --directory site`, then open `http://127.0.0.1:8123/`. Add `?lang=fr`, `en`, `de`, `es` or `pt-BR` to open a language directly.
+
+- `site/assets/img` holds copies of the guide screenshots, `installer/Brand.png` and `.github/social-preview.png`. Replace them there when those files change.
+- Theme names, order and colours follow `src/userplugins/saruTranslate/themes.ts`.
+- `pnpm test` runs `scripts/check-site.mjs`: the five languages, the French text in the HTML, the images and the theme list must match.
